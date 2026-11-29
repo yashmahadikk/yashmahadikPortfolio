@@ -7,6 +7,9 @@ export interface CaseStudyEntry {
   bgColor: string
   link: string
   contentClassification?: string
+  categories?: string[]
+  coverImage?: string
+  coverImageAlt?: string
   featured?: boolean
   pptLink?: string
 }
@@ -64,6 +67,19 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     bgColor: "bg-slate-50",
     link: "/case-studies/product-strategy-deep-dive",
     contentClassification: "Product strategy",
+  },
+  {
+    id: "instamart-pickup",
+    title: "Should Instamart offer store pickup?",
+    description: "Evidence-led product research into whether quick-commerce pickup can solve a meaningful top-up shopping problem in Mumbai, with market context, operational constraints, and unit economics.",
+    category: "product-strategy",
+    categoryLabel: "Product Strategy · Data & Analytics · Market Analysis",
+    bgColor: "bg-slate-50",
+    link: "/case-studies/instamart-pickup",
+    contentClassification: "Independent product research",
+    categories: ["strategy", "analytics", "market"],
+    coverImage: "/illustrations/instamart-pickup-cover.svg",
+    coverImageAlt: "Diagram showing Instamart order picking branching into doorstep delivery or shopper pickup at the store",
   },
   {
     id: "the-hindu",

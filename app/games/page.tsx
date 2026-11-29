@@ -1,31 +1,20 @@
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 import GamesHub from '@/components/games-hub'
-import { ArrowLeft } from 'lucide-react'
-import Link from 'next/link'
 
 export const metadata = {
   title: 'Games | Yash Mahadik',
-  description: 'Play classic arcade and strategy games, including AI-powered challenges.'
+  description: 'A personal arcade of original mini-games and timeless classics.',
 }
 
 export default function GamesPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-      
-      <section className="py-16 md:py-24 px-6 pt-32">
-        <div className="max-w-6xl mx-auto">
-          <Link href="/" className="inline-flex items-center text-primary hover:text-primary/80 transition-colors mb-8">
-            <ArrowLeft size={18} className="mr-2" />
-            Back
-          </Link>
-
-          <GamesHub />
-        </div>
-      </section>
-
+      <main className="mx-auto w-full max-w-[1600px] px-3 pb-10 pt-4 sm:px-6 sm:pb-16 lg:px-10 lg:pt-24 2xl:px-12">
+        <GamesHub />
+      </main>
       <Footer />
-    </main>
+    </div>
   )
 }

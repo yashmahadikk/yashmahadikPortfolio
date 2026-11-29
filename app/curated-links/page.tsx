@@ -315,9 +315,10 @@ function ResourceIcon({ resource }: { resource: Resource }) {
 function ResourceRow({ resource }: { resource: Resource }) {
   const content = (
     <>
-      <ResourceVisual resource={resource} className="w-[100px] shrink-0 self-start sm:w-[144px] xl:w-[120px] 2xl:w-[148px]" />
-      <div className="min-w-0 flex-1">
-        <div className="flex items-start gap-2">
+      <ResourceVisual resource={resource} className="w-full" />
+      <div className="pt-3">
+        <p className="break-words text-[10px] font-medium uppercase tracking-[.12em] text-muted-foreground">{resource.category}</p>
+        <div className="mt-1.5 flex min-w-0 items-start gap-2">
           <ResourceIcon resource={resource} />
           <h3 className="min-w-0 flex-1 break-words text-sm font-semibold leading-snug transition-colors group-hover:text-primary md:text-base">
             {resource.title}
@@ -334,7 +335,7 @@ function ResourceRow({ resource }: { resource: Resource }) {
       </div>
     </>
   )
-  const classes = "group flex min-w-0 items-start gap-3 border-b border-border px-1 py-5 transition-colors hover:bg-muted/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:gap-4 md:px-2 md:py-6"
+  const classes = "group block min-w-0 rounded-md border border-border bg-card/50 p-3 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-4"
   return resource.url ? (
     <a href={resource.url} target="_blank" rel="noopener noreferrer" className={classes} aria-label={`Open ${resource.title} in a new tab`}>
       {content}
@@ -382,7 +383,7 @@ export default async function CuratedLinksPage({ searchParams }: { searchParams:
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean)
   const filtered = resources.filter(r => (!active || r.category === active) && terms.every(t => [r.title,r.description,r.category,r.domain,r.url].join(" ").toLowerCase().includes(t)))
   const shownIds = new Set(filtered.map(r => r.id))
-  const visible = collections.map(([name, links], index) => ({ name, index, links: links.filter(r => shownIds.has(r.id)) })).filter(g => g.links.length)
+  const visible = collections.map(([name, links]) => ({ name, links: links.filter(r => shownIds.has(r.id)) })).filter(g => g.links.length)
   const valid = filtered.filter(r => r.url)
   const surprise = valid.find(r => r.id === first(params.surprise))
   const alternatives = valid.filter(r => r.id !== surprise?.id)
@@ -420,7 +421,7 @@ export default async function CuratedLinksPage({ searchParams }: { searchParams:
             </form>
             <div className="mt-4 flex items-center justify-between gap-3 border-b border-border pb-4"><div><p className="break-words whitespace-pre-wrap text-sm font-medium">{active || "All resources"}</p><p className="mt-1 text-xs text-muted-foreground">{filtered.length} {filtered.length===1 ? "resource" : "resources"}</p></div>{(active || query) && <Link href="/curated-links" prefetch={false} scroll={false} className="inline-flex min-h-10 shrink-0 items-center gap-1 text-xs text-muted-foreground"><X size={14}/> Clear filters</Link>}</div>
             {surprise && <SurpriseResource resource={surprise} nextHref={alternatives.length ? nextHref : undefined} dismissHref={href(active,query)} />}
-            {visible.length ? visible.map(group => <section key={group.name} className="pb-5 pt-6"><div className="mb-3 flex items-end justify-between gap-3"><div className="min-w-0"><p className="mb-2 text-[10px] uppercase tracking-[.16em] text-muted-foreground">{String(group.index+1).padStart(2,"0")} / Collection</p><h2 className="break-words whitespace-pre-wrap font-serif text-[26px] leading-tight tracking-tight md:text-[30px]">{group.name}</h2></div><span className="shrink-0 text-xs text-muted-foreground">{group.links.length} {group.links.length===1 ? "link" : "links"}</span></div><div className="grid grid-cols-1 gap-x-8 border-t border-border xl:grid-cols-2">{group.links.map(resource => <ResourceRow key={resource.id} resource={resource}/>)}</div></section>) : <div className="py-20 text-center">{error ? <CircleAlert size={30} className="mx-auto mb-4 text-muted-foreground"/> : <FolderOpen size={30} className="mx-auto mb-4 text-muted-foreground"/>}<h2 className="font-serif text-3xl">{error ? "The collection is unavailable." : resources.length ? "Nothing quite matches." : "Nothing bookmarked yet."}</h2><p className="mt-3 text-sm text-muted-foreground">{error ? "Please try reloading the collection." : resources.length ? "Try another search or category." : "New discoveries will appear here."}</p>{(error || resources.length>0) && <Link href="/curated-links" prefetch={false} className="mt-5 inline-flex min-h-11 items-center rounded border border-border px-4 text-sm">{error ? "Reload collection" : "View all resources"}</Link>}</div>}
+            {visible.length ? visible.map(group => <section key={group.name} className="pb-5 pt-6"><div className="mb-4 flex items-end justify-between gap-3"><div className="min-w-0"><p className="mb-2 text-[10px] uppercase tracking-[.16em] text-muted-foreground">Curated links</p><h2 className="break-words whitespace-pre-wrap font-serif text-[26px] leading-tight tracking-tight md:text-[30px]">{group.name}</h2></div><span className="shrink-0 text-xs text-muted-foreground">{group.links.length} {group.links.length===1 ? "link" : "links"}</span></div><div className="grid grid-cols-1 gap-3 border-t border-border pt-4 sm:grid-cols-2 xl:grid-cols-3 xl:gap-4">{group.links.map(resource => <ResourceRow key={resource.id} resource={resource}/>)}</div></section>) : <div className="py-20 text-center">{error ? <CircleAlert size={30} className="mx-auto mb-4 text-muted-foreground"/> : <FolderOpen size={30} className="mx-auto mb-4 text-muted-foreground"/>}<h2 className="font-serif text-3xl">{error ? "The collection is unavailable." : resources.length ? "Nothing quite matches." : "Nothing bookmarked yet."}</h2><p className="mt-3 text-sm text-muted-foreground">{error ? "Please try reloading the collection." : resources.length ? "Try another search or category." : "New discoveries will appear here."}</p>{(error || resources.length>0) && <Link href="/curated-links" prefetch={false} className="mt-5 inline-flex min-h-11 items-center rounded border border-border px-4 text-sm">{error ? "Reload collection" : "View all resources"}</Link>}</div>}
           </div>
         </div>
         <section className="grid items-center gap-6 border-t border-border py-10 md:py-14 lg:grid-cols-[1.5fr_1fr]">

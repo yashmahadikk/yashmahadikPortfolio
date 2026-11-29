@@ -30,7 +30,7 @@ export default function ChaseCaseStudyPage() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-20 md:pt-32 pb-8 md:pb-16 px-4 md:px-6 bg-[#002D6A] text-white">
+      <section className="pt-20 md:pt-32 pb-12 md:pb-16 px-4 md:px-6 bg-[#002D6A] text-white">
         <div className="max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 bg-[#B8912A]/20 border border-[#B8912A]/30 rounded-full px-2 md:px-4 py-1 md:py-1.5 text-xs md:text-sm text-[#F0D078] mb-4 md:mb-6">
             Product Case Study
@@ -141,7 +141,7 @@ export default function ChaseCaseStudyPage() {
       </section>
 
       {/* Section 2: Market & Segmentation */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-gray-50">
+      <section className="py-16 px-6 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-2">
             <span className="bg-[#002D6A] text-white px-2 py-0.5 rounded text-xs">02</span>
@@ -206,7 +206,7 @@ export default function ChaseCaseStudyPage() {
             </div>
           </div>
 
-          <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-4 gap-3 mb-6">
             <div className="border border-border rounded-lg p-4 bg-white">
               <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Transaction-Only</div>
               <div className="text-2xl font-serif text-[#002D6A]">47%</div>
@@ -236,7 +236,7 @@ export default function ChaseCaseStudyPage() {
       </section>
 
       {/* Section 3: User Research */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-white">
+      <section className="py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-2">
             <span className="bg-[#002D6A] text-white px-2 py-0.5 rounded text-xs">03</span>
@@ -332,7 +332,7 @@ export default function ChaseCaseStudyPage() {
       </section>
 
       {/* Section 4: Problem Framing */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-gray-50">
+      <section className="py-16 px-6 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-2">
             <span className="bg-[#002D6A] text-white px-2 py-0.5 rounded text-xs">04</span>
@@ -397,7 +397,7 @@ export default function ChaseCaseStudyPage() {
       </section>
 
       {/* Section 5: Solution */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-white">
+      <section className="py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-2">
             <span className="bg-[#002D6A] text-white px-2 py-0.5 rounded text-xs">05</span>
@@ -441,7 +441,7 @@ export default function ChaseCaseStudyPage() {
       </section>
 
       {/* Section 6: Prototyping */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-gray-50">
+      <section className="py-16 px-6 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-2">
             <span className="bg-[#002D6A] text-white px-2 py-0.5 rounded text-xs">06</span>
@@ -478,7 +478,7 @@ export default function ChaseCaseStudyPage() {
       </section>
 
       {/* Section 7: System Design */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-white">
+      <section className="py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-2">
             <span className="bg-[#002D6A] text-white px-2 py-0.5 rounded text-xs">07</span>
@@ -521,7 +521,7 @@ export default function ChaseCaseStudyPage() {
       </section>
 
       {/* Section 8: Metrics */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-gray-50">
+      <section className="py-16 px-6 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-2">
             <span className="bg-[#002D6A] text-white px-2 py-0.5 rounded text-xs">08</span>
@@ -601,7 +601,7 @@ export default function ChaseCaseStudyPage() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-white">
+      <section className="py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl font-serif italic text-foreground mb-4">Want to see the prototype?</h2>
           <p className="text-muted-foreground mb-6">Explore the live MVP of Chase Compass to experience the CompassGuide solution firsthand.</p>

@@ -17,7 +17,7 @@ export default function DataFlowProject() {
       </nav>
 
       {/* Hero */}
-      <section className="px-4 pt-20 pb-8 md:px-6 md:pt-32 md:pb-16">
+      <section className="pt-32 pb-16 px-6">
         <div className="max-w-4xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">
             DATA AUTOMATION
@@ -44,7 +44,7 @@ export default function DataFlowProject() {
       </section>
 
       {/* Impact */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-rose-50">
+      <section className="py-16 px-6 bg-rose-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">Impact</h2>
           <div className="grid md:grid-cols-3 gap-8">
@@ -65,7 +65,7 @@ export default function DataFlowProject() {
       </section>
 
       {/* Features */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">Key Features</h2>
           <div className="grid md:grid-cols-3 gap-8">
@@ -89,7 +89,7 @@ export default function DataFlowProject() {
       </section>
 
       {/* Role */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-slate-50 dark:bg-slate-900/20">
+      <section className="py-16 px-6 bg-slate-50 dark:bg-slate-900/20">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">My Role</h2>
           <div className="prose prose-lg text-muted-foreground">

@@ -18,7 +18,7 @@ export default function CredCaseStudy() {
       </nav>
 
       {/* Hero */}
-      <section className="pt-20 md:pt-32 pb-8 md:pb-16 px-4 md:px-6">
+      <section className="pt-20 md:pt-32 pb-12 md:pb-16 px-4 md:px-6">
         <div className="max-w-4xl mx-auto">
           <p className="text-primary text-xs md:text-sm font-semibold tracking-wider mb-3 md:mb-4">
             CRED | ENGAGEMENT & RETENTION
@@ -99,7 +99,7 @@ export default function CredCaseStudy() {
       </section>
 
       {/* Validated Hypotheses */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-slate-50">
+      <section className="py-16 px-6 bg-slate-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">Validated Hypotheses</h2>
           <div className="space-y-6">
@@ -140,7 +140,7 @@ export default function CredCaseStudy() {
       </section>
 
       {/* Solution */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-4">The Solution: CRED Pulse</h2>
           <p className="text-muted-foreground mb-8">A personalized daily engagement layer that gives every CRED member a compelling reason to open the app between bill dates.</p>
@@ -174,7 +174,7 @@ export default function CredCaseStudy() {
       </section>
 
       {/* Impact */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-primary/5">
+      <section className="py-16 px-6 bg-primary/5">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">Projected Impact</h2>
           <div className="grid md:grid-cols-2 gap-8">
@@ -198,7 +198,7 @@ export default function CredCaseStudy() {
       </section>
 
       {/* Key Contributions */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">Key Contributions</h2>
           <ul className="space-y-4">
@@ -220,7 +220,7 @@ export default function CredCaseStudy() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-slate-100">
+      <section className="py-16 px-6 bg-slate-100">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl font-bold text-foreground mb-4">Want to see the full case study?</h2>
           <p className="text-muted-foreground mb-8">Follow this link to see the complete deck with all screens, user stories, and success metrics.</p>

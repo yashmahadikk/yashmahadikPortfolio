@@ -4,7 +4,7 @@ import { Footer } from '@/components/footer'
 
 export const metadata = {
   title: 'Bucket List | Yash Mahadik',
-  description: 'Curated links and things I want to explore, experience, and build.',
+  description: 'A personal roadmap of places to go, things to build, and ideas to explore.',
 }
 
 export default function BucketListPage() {

@@ -89,7 +89,7 @@ export default function YeezyNEECaseStudy() {
         </div>
       </section>
 
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto">
           
           {/* The Paradox */}

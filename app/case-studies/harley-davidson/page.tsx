@@ -21,7 +21,7 @@ export default function HarleyDavidsonCaseStudy() {
       </nav>
 
       {/* Hero */}
-      <section className="pt-20 md:pt-32 pb-8 md:pb-16 px-4 md:px-6">
+      <section className="pt-20 md:pt-32 pb-12 md:pb-16 px-4 md:px-6">
         <div className="max-w-6xl mx-auto">
           <p className="text-primary text-xs md:text-sm font-semibold tracking-wider mb-3 md:mb-4">BRAND STRATEGY CASE STUDY</p>
           <h1 className="text-2xl sm:text-3xl md:text-6xl font-serif italic text-foreground mb-1 md:mb-2">
@@ -167,7 +167,7 @@ export default function HarleyDavidsonCaseStudy() {
       </section>
 
       {/* The Problem */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-red-50/50">
+      <section className="py-16 px-6 bg-red-50/50">
         <div className="max-w-6xl mx-auto">
           <p className="text-red-600 text-sm font-semibold tracking-wider mb-4">THE PROBLEM</p>
           <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-8">
@@ -217,7 +217,7 @@ export default function HarleyDavidsonCaseStudy() {
       </section>
 
       {/* The 30-Year Clock */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">THE ICE COUNTDOWN</p>
           <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-8">
@@ -251,7 +251,7 @@ export default function HarleyDavidsonCaseStudy() {
       </section>
 
       {/* Royal Enfield Threat */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-muted/30">
+      <section className="py-16 px-6 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">COMPETITIVE THREAT</p>
           <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-8">
@@ -303,7 +303,7 @@ export default function HarleyDavidsonCaseStudy() {
       </section>
 
       {/* Customer Segmentation */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">CUSTOMER SEGMENTATION</p>
           <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-8">
@@ -354,7 +354,7 @@ export default function HarleyDavidsonCaseStudy() {
       </section>
 
       {/* The Central Insight */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-primary/5">
+      <section className="py-16 px-6 bg-primary/5">
         <div className="max-w-6xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">THE CENTRAL INSIGHT</p>
           <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-8">
@@ -397,7 +397,7 @@ export default function HarleyDavidsonCaseStudy() {
       </section>
 
       {/* The Campaign */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">CAMPAIGN CONCEPT</p>
           <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-8">
@@ -444,7 +444,7 @@ export default function HarleyDavidsonCaseStudy() {
       </section>
 
       {/* Size & Impact */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-muted/30">
+      <section className="py-16 px-6 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">SIZE & IMPACT</p>
           <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-8">
@@ -488,7 +488,7 @@ export default function HarleyDavidsonCaseStudy() {
       </section>
 
       {/* Success Metrics */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-6xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">SUCCESS METRICS</p>
           <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-8">
@@ -550,7 +550,7 @@ export default function HarleyDavidsonCaseStudy() {
       </section>
 
       {/* Target Outcomes */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-primary/5">
+      <section className="py-16 px-6 bg-primary/5">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-8">
             Target Outcomes - 5 Year Window
@@ -579,7 +579,7 @@ export default function HarleyDavidsonCaseStudy() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-6">
             Interested in discussing this strategy?

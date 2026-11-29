@@ -103,7 +103,7 @@ export function AnimatedQuoteSection() {
   const currentQuote = quotes[currentQuoteIndex]
 
   return (
-    <section className="bg-background px-4 py-8 md:px-6 md:py-20">
+    <section className="py-16 md:py-20 px-6 bg-background">
       <div className="max-w-3xl mx-auto">
         <div className="text-center">
           {/* Animated Quote Text */}

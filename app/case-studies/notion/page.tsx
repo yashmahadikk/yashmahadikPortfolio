@@ -20,7 +20,7 @@ export default function NotionCaseStudyPage() {
       </nav>
 
       {/* Hero */}
-      <section className="px-4 pt-20 pb-8 md:px-6 md:pt-32 md:pb-16">
+      <section className="pt-32 pb-16 px-6">
         <div className="max-w-4xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">NOTION | PRODUCTIVITY SOFTWARE</p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-6 leading-tight">
@@ -44,7 +44,7 @@ export default function NotionCaseStudyPage() {
       </section>
 
       {/* Challenge */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-gray-50 dark:bg-gray-900/20">
+      <section className="py-16 px-6 bg-gray-50 dark:bg-gray-900/20">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">The Challenge</h2>
           
@@ -88,7 +88,7 @@ export default function NotionCaseStudyPage() {
       </section>
 
       {/* Strategy */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Feature Development Strategy</h2>
           
@@ -147,7 +147,7 @@ export default function NotionCaseStudyPage() {
       </section>
 
       {/* Impact */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-purple-50">
+      <section className="py-16 px-6 bg-purple-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Projected Impact</h2>
           
@@ -191,7 +191,7 @@ export default function NotionCaseStudyPage() {
       </section>
 
       {/* Competitive Landscape */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Competitive Positioning</h2>
           
@@ -217,7 +217,7 @@ export default function NotionCaseStudyPage() {
       </section>
 
       {/* Lessons */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-gray-50">
+      <section className="py-16 px-6 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Strategic Lessons</h2>
           
@@ -243,7 +243,7 @@ export default function NotionCaseStudyPage() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-muted-foreground mb-6">
             Notion's AI strategy shows how product companies can integrate emerging technologies without losing focus on their core value proposition. By making AI contextual and maintaining user control, Notion positioned itself as an AI-first workspace rather than a tool that bolted AI on as an afterthought.

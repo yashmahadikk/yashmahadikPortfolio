@@ -17,6 +17,7 @@ const primaryMobileLinks = [
   { label: "Work", href: "/work" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Blog", href: "/blog" },
+  { label: "Books", href: "/books" },
 ]
 
 const exploreLinks = [
@@ -36,6 +37,8 @@ export function Navigation() {
   const [isExploreOpen, setIsExploreOpen] = useState(false)
   const exploreTriggerRef = useRef<HTMLButtonElement>(null)
   const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null)
+  const stickyMenuTriggerRef = useRef<HTMLButtonElement>(null)
+  const menuOriginRef = useRef<"header" | "sticky">("header")
   const pathname = usePathname()
 
   useEffect(() => {
@@ -48,10 +51,18 @@ export function Navigation() {
   const linkClass = (active: boolean) =>
     `min-h-11 inline-flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${active ? "text-foreground underline decoration-2 underline-offset-8" : "text-muted-foreground hover:text-foreground"}`
 
+  const toggleMobileMenu = (origin: "header" | "sticky") => {
+    if (!isOpen) menuOriginRef.current = origin
+    setIsOpen((open) => !open)
+  }
+
   const closeOnEscape = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === "Escape") {
       if (isExploreOpen) exploreTriggerRef.current?.focus()
-      else if (isOpen) mobileMenuTriggerRef.current?.focus()
+      else if (isOpen) {
+        const trigger = menuOriginRef.current === "sticky" ? stickyMenuTriggerRef : mobileMenuTriggerRef
+        trigger.current?.focus()
+      }
       setIsExploreOpen(false)
       setIsOpen(false)
     }
@@ -64,11 +75,10 @@ export function Navigation() {
 
   return (
     <>
-      <header onKeyDown={closeOnEscape} className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm lg:fixed lg:inset-x-0 lg:top-0">
-        <nav aria-label="Main navigation" className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:px-5 lg:h-auto lg:gap-4 lg:px-6 lg:py-3">
-          <Link href="/" aria-label="Yash Mahadik home" className="inline-flex min-h-11 shrink-0 items-center font-bold tracking-wide text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <span className="lg:hidden">YM.</span>
-            <span className="hidden lg:inline">YASH MAHADIK</span>
+      <header onKeyDown={closeOnEscape} className="relative z-50 border-b border-border bg-background/95 backdrop-blur-sm lg:fixed lg:inset-x-0 lg:top-0">
+        <nav aria-label="Main navigation" className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 lg:h-auto lg:px-6 lg:py-3">
+          <Link href="/" className="inline-flex min-h-11 items-center font-bold tracking-wide text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            YASH MAHADIK
           </Link>
 
           <div className="hidden items-center gap-4 lg:flex xl:gap-6">
@@ -102,58 +112,73 @@ export function Navigation() {
             <ThemeToggle />
           </div>
 
-          <div className="flex min-w-0 items-center gap-0.5 lg:hidden">
-            {primaryMobileLinks.map((item) => {
-              const active = isActive(item.href)
-              return (
-                <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`inline-flex min-h-11 shrink-0 items-center justify-center px-1 text-xs font-medium leading-tight transition-colors min-[360px]:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "text-foreground underline decoration-2 underline-offset-4" : "text-muted-foreground hover:text-foreground"}`}>
-                  {item.label}
-                </Link>
-              )
-            })}
+          <div className="flex items-center gap-1 lg:hidden">
+            <ThemeToggle />
             <button
               type="button"
               ref={mobileMenuTriggerRef}
               aria-controls={isOpen ? "mobile-navigation" : undefined}
               aria-expanded={isOpen}
               aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-              onClick={() => setIsOpen((open) => !open)}
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              onClick={() => toggleMobileMenu("header")}
+              className="inline-flex size-11 items-center justify-center rounded text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {isOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
             </button>
           </div>
         </nav>
-        {isOpen && (
-          <div id="mobile-navigation" className="absolute left-0 right-0 top-full max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-border bg-background px-4 py-3 shadow-md sm:px-5">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Professional</p>
-            <div className="flex flex-col">
-              {professionalLinks.filter((item) => item.href === "/experience").map((item) => (
-                <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={linkClass(isActive(item.href))}>
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-            <p className="mb-1 mt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Explore</p>
-            <div className="grid grid-cols-2 gap-x-4">
-              {exploreLinks.map((item) => (
-                <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={linkClass(isActive(item.href))}>
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-            <div className="mt-3 flex min-h-11 items-center justify-between border-t border-border pt-2">
-              <span className="text-sm font-medium text-muted-foreground">Appearance</span>
-              <ThemeToggle />
-            </div>
-            <button type="button" onClick={openAssistant} className="inline-flex min-h-11 w-full items-center gap-2 border-t border-border pt-3 text-left font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <MessageCircle aria-hidden="true" size={18} />
-              Ask my portfolio
-            </button>
-          </div>
-        )}
+
       </header>
 
+      <nav aria-label="Quick navigation" onKeyDown={closeOnEscape} className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm lg:hidden">
+        <div className="relative mx-auto max-w-6xl">
+          <div className="grid h-12 grid-cols-[repeat(4,minmax(0,1fr))_2.75rem] items-center gap-0 px-3">
+          {primaryMobileLinks.map((item) => {
+            const active = isActive(item.href)
+            return (
+              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`flex min-h-11 min-w-0 items-center justify-center px-0.5 text-center text-[11px] font-medium leading-tight transition-colors min-[375px]:text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "text-foreground underline decoration-2 underline-offset-4" : "text-muted-foreground hover:text-foreground"}`}>
+                {item.label}
+              </Link>
+            )
+          })}
+          <button
+            type="button"
+            ref={stickyMenuTriggerRef}
+            aria-controls={isOpen ? "mobile-navigation" : undefined}
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => toggleMobileMenu("sticky")}
+            className="inline-flex size-11 items-center justify-center rounded text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
+          </button>
+          </div>
+          {isOpen && (
+            <div id="mobile-navigation" className="absolute left-0 right-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto border-t border-border bg-background px-5 py-4 shadow-md">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Professional</p>
+              <div className="flex flex-col">
+                {professionalLinks.map((item) => (
+                  <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={linkClass(isActive(item.href))}>
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+              <p className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Explore</p>
+              <div className="grid grid-cols-2 gap-x-4">
+                {exploreLinks.map((item) => (
+                  <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined} className={linkClass(isActive(item.href))}>
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+              <button type="button" onClick={openAssistant} className="mt-4 inline-flex min-h-11 w-full items-center gap-2 border-t border-border pt-3 text-left font-medium text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <MessageCircle aria-hidden="true" size={18} />
+                Ask my portfolio
+              </button>
+            </div>
+          )}
+        </div>
+      </nav>
     </>
   )
 }

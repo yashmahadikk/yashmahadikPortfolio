@@ -4,7 +4,7 @@ import { Footer } from '@/components/footer'
 
 export const metadata = {
   title: 'Books | Yash Mahadik',
-  description: 'Books I am reading, what I have read, and what I keep pretending I will read.',
+  description: 'A personal bookshelf of books I am reading, have read, and hope to read.',
 }
 
 export default function BooksPage() {

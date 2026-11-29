@@ -20,7 +20,7 @@ export default function ZeptoCaseStudyPage() {
       </nav>
 
       {/* Hero */}
-      <section className="px-4 pt-20 pb-8 md:px-6 md:pt-32 md:pb-16">
+      <section className="pt-32 pb-16 px-6">
         <div className="max-w-4xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">ZEPTO | QUICK COMMERCE</p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-6 leading-tight">
@@ -41,7 +41,7 @@ export default function ZeptoCaseStudyPage() {
       </section>
 
       {/* Business Overview */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-purple-50">
+      <section className="py-16 px-6 bg-purple-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Business Context</h2>
           
@@ -83,7 +83,7 @@ export default function ZeptoCaseStudyPage() {
 
           <div className="bg-white p-6 rounded-lg shadow-sm">
             <h3 className="font-semibold text-foreground mb-4">Market Share (Quick Commerce)</h3>
-            <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
+            <div className="grid grid-cols-4 gap-4 text-center">
               <div>
                 <p className="text-3xl font-bold text-emerald-600">43%</p>
                 <p className="text-sm text-muted-foreground">Blinkit</p>
@@ -106,7 +106,7 @@ export default function ZeptoCaseStudyPage() {
       </section>
 
       {/* User Personas */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">User Personas</h2>
           
@@ -177,7 +177,7 @@ export default function ZeptoCaseStudyPage() {
       </section>
 
       {/* User Journey */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-slate-50 dark:bg-slate-900/20">
+      <section className="py-16 px-6 bg-slate-50 dark:bg-slate-900/20">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">User Journey Mapping</h2>
           
@@ -208,7 +208,7 @@ export default function ZeptoCaseStudyPage() {
       </section>
 
       {/* Current State Analysis */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Current Notification Strategy Analysis</h2>
           
@@ -262,7 +262,7 @@ export default function ZeptoCaseStudyPage() {
       </section>
 
       {/* Recommendations */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-purple-50">
+      <section className="py-16 px-6 bg-purple-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Strategic Recommendations</h2>
           
@@ -319,7 +319,7 @@ export default function ZeptoCaseStudyPage() {
       </section>
 
       {/* Metrics Framework */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Metrics Framework</h2>
           
@@ -390,7 +390,7 @@ export default function ZeptoCaseStudyPage() {
       </section>
 
       {/* Tech Considerations */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-slate-50 dark:bg-slate-900/20">
+      <section className="py-16 px-6 bg-slate-50 dark:bg-slate-900/20">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Technical Considerations</h2>
           
@@ -434,7 +434,7 @@ export default function ZeptoCaseStudyPage() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl font-serif text-foreground mb-4">Interested in discussing this analysis?</h2>
           <p className="text-muted-foreground mb-8">I&apos;d love to walk you through the full teardown and strategic recommendations.</p>

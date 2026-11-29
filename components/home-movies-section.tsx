@@ -73,7 +73,7 @@ export function HomeMoviesSection() {
   }
 
   return (
-    <section className="px-4 py-8 md:px-6 md:py-24">
+    <section className="py-16 md:py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="mb-12">
           <h2 className="text-4xl md:text-5xl font-sans font-semibold text-foreground mb-4">

@@ -20,7 +20,7 @@ export default function SwigyCaseStudyPage() {
       </nav>
 
       {/* Hero */}
-      <section className="px-4 pt-20 pb-8 md:px-6 md:pt-32 md:pb-16">
+      <section className="pt-32 pb-16 px-6">
         <div className="max-w-4xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">SWIGGY | FOOD DELIVERY</p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-6 leading-tight">
@@ -41,7 +41,7 @@ export default function SwigyCaseStudyPage() {
       </section>
 
       {/* Overview */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-orange-50 dark:bg-orange-900/20">
+      <section className="py-16 px-6 bg-orange-50 dark:bg-orange-900/20">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Business Context</h2>
           <div className="grid md:grid-cols-3 gap-8">
@@ -65,7 +65,7 @@ export default function SwigyCaseStudyPage() {
       </section>
 
       {/* Why Reviews Matter */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Why Text Reviews Matter for Swiggy</h2>
           <div className="bg-slate-50 dark:bg-slate-900/20 p-8 rounded-lg mb-8">
@@ -96,7 +96,7 @@ export default function SwigyCaseStudyPage() {
       </section>
 
       {/* User Segmentation */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-slate-50">
+      <section className="py-16 px-6 bg-slate-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">User Segmentation & Impact Mapping</h2>
           
@@ -139,7 +139,7 @@ export default function SwigyCaseStudyPage() {
       </section>
 
       {/* Problem Identification */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Why Users Don&apos;t Write Reviews</h2>
           
@@ -187,7 +187,7 @@ export default function SwigyCaseStudyPage() {
       </section>
 
       {/* User Persona */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-orange-50">
+      <section className="py-16 px-6 bg-orange-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">User Persona</h2>
           
@@ -231,7 +231,7 @@ export default function SwigyCaseStudyPage() {
       </section>
 
       {/* Solution */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Proposed Solution: Lean Review with Voice + Hashtags</h2>
           
@@ -294,7 +294,7 @@ export default function SwigyCaseStudyPage() {
       </section>
 
       {/* Key Features */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-slate-50">
+      <section className="py-16 px-6 bg-slate-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Solution Design Highlights</h2>
           
@@ -337,7 +337,7 @@ export default function SwigyCaseStudyPage() {
       </section>
 
       {/* Metrics */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Success Metrics & Guardrails</h2>
           
@@ -387,7 +387,7 @@ export default function SwigyCaseStudyPage() {
       </section>
 
       {/* Impact */}
-      <section className="px-4 py-8 md:px-6 md:py-16 bg-primary/5">
+      <section className="py-16 px-6 bg-primary/5">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-serif text-foreground mb-8">Projected Impact</h2>
           
@@ -415,7 +415,7 @@ export default function SwigyCaseStudyPage() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 py-8 md:px-6 md:py-16">
+      <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-xl md:text-3xl font-serif italic text-foreground mb-6">
             Interested in discussing this strategy?

@@ -4,9 +4,9 @@ import { Mail, Linkedin, Twitter, Github, FileText } from 'lucide-react';
 export function Footer() {
   return (
     <footer className="bg-background border-t border-border">
-      <div className="px-6 py-20 max-w-7xl mx-auto">
+      <div className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-20">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div className="mb-10 grid grid-cols-1 gap-8 md:mb-16 md:grid-cols-4 md:gap-12">
           {/* Left Column - Bio and Social */}
           <div className="md:col-span-1">
             <h3 className="text-lg font-semibold text-foreground mb-2">Yash Mahadik</h3>

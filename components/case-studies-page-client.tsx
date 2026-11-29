@@ -60,14 +60,14 @@ export function CaseStudiesPageClient({ studies }: { studies: CaseStudyEntry[] }
             </div>
           </div>
 
-          <div role="group" aria-label="Filter case studies by category" className="mb-7 flex gap-2 overflow-x-auto pb-2">
+          <div role="group" aria-label="Filter case studies by category" className="mb-5 flex gap-2 overflow-x-auto pb-2 md:mb-7">
             {filters.map((filter) => (
               <button
                 key={filter.id}
                 type="button"
                 aria-pressed={activeFilter === filter.id}
                 onClick={() => setActiveFilter(filter.id)}
-                className={`min-h-10 shrink-0 rounded border px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${activeFilter === filter.id ? "border-foreground bg-foreground font-medium text-background" : "border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground"}`}
+                className={`min-h-11 shrink-0 rounded border px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${activeFilter === filter.id ? "border-foreground bg-foreground font-medium text-background" : "border-border bg-background text-muted-foreground hover:border-foreground hover:text-foreground"}`}
               >
                 {filter.label}
               </button>
@@ -75,7 +75,7 @@ export function CaseStudiesPageClient({ studies }: { studies: CaseStudyEntry[] }
           </div>
 
           {visibleStudies.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
               {visibleStudies.map((study) => (
                 <Link
                   key={study.link}

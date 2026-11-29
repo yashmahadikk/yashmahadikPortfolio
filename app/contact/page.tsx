@@ -10,7 +10,7 @@ export default function ContactPage() {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="py-16 md:py-24 px-6 pt-32">
+      <section className="px-4 py-6 md:px-6 md:py-24 md:pt-32">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-primary text-sm font-semibold tracking-wider mb-2">CONTACT</p>
           <h1 className="text-4xl md:text-6xl font-serif italic text-foreground mb-6">
@@ -23,11 +23,11 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 px-6 bg-muted/30">
+      <section className="bg-muted/30 px-4 py-8 md:px-6 md:py-20">
         <div className="max-w-4xl mx-auto">
           {/* Contact Methods */}
           <div className="grid md:grid-cols-2 gap-8 mb-16">
-            <div className="bg-background p-8 rounded-lg border border-border/50">
+            <div className="rounded-lg border border-border/50 bg-background p-4 md:p-8">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                   <Phone size={20} className="text-primary" />
@@ -40,7 +40,7 @@ export default function ContactPage() {
               <p className="text-sm text-muted-foreground mt-2">Direct line for calls and urgent inquiries</p>
             </div>
 
-            <div className="bg-background p-8 rounded-lg border border-border/50">
+            <div className="rounded-lg border border-border/50 bg-background p-4 md:p-8">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                   <Mail size={20} className="text-primary" />
@@ -77,7 +77,7 @@ export default function ContactPage() {
       </section>
 
       {/* Social Links */}
-      <section className="py-20 px-6">
+      <section className="px-4 py-8 md:px-6 md:py-20">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-muted-foreground mb-8">Connect with me on social platforms</p>
           <div className="flex items-center justify-center gap-6">

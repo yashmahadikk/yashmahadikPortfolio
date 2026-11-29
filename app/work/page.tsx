@@ -119,24 +119,25 @@ export default function WorkPage() {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="py-16 md:py-24 px-6 pt-32">
+      <section className="px-4 py-6 md:px-6 md:py-24 md:pt-32">
         <div className="max-w-6xl mx-auto">
-          <Link href="/" className="inline-flex items-center text-primary hover:text-primary/80 transition-colors mb-8">
-            <ArrowLeft size={18} className="mr-2" />
-            Back
-          </Link>
-          <p className="text-primary text-sm font-semibold tracking-wider mb-2">WORK</p>
-          <h1 className="text-4xl md:text-6xl font-serif italic text-foreground mb-6">
-            Selected Work
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl">
+          <p className="text-primary text-sm font-semibold tracking-wider mb-1">WORK</p>
+          <div className="mb-3 flex items-center gap-2">
+            <Link href="/" aria-label="Back to home" className="inline-flex size-11 shrink-0 items-center justify-center rounded text-primary transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <ArrowLeft aria-hidden="true" size={18} />
+            </Link>
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-serif italic text-foreground">
+              Selected Work
+            </h1>
+          </div>
+          <p className="text-base md:text-lg text-muted-foreground max-w-3xl leading-relaxed">
             A showcase of projects I've built and led. From product strategy to execution, focusing on impact and innovation.
           </p>
         </div>
       </section>
 
       {/* Work Grid */}
-      <section className="py-16 px-6 max-w-6xl mx-auto">
+      <section className="mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-16">
         {loading ? (
           <div className="text-center py-12">
             <p className="text-muted-foreground">Loading projects...</p>
@@ -146,12 +147,12 @@ export default function WorkPage() {
             <p className="text-muted-foreground">No projects yet.</p>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid gap-4 md:grid-cols-2 md:gap-8">
             {projects.map((project: any) => (
               <Link
                 key={project.project_id || project.id}
                 href={project.project_id === "electronic-soundbook" || project.id === "electronic-soundbook" ? "/case-studies/electronic-soundbook" : `/work/${project.project_id || project.id}`}
-                className={`${project.bg_color} dark:bg-card p-8 rounded-lg hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer group`}
+                className={`${project.bg_color} dark:bg-card rounded-lg p-4 md:p-8 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer group`}
               >
                 <div className="flex items-start gap-3 mb-4">
                   <div className="flex-1">

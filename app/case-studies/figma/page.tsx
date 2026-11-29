@@ -20,7 +20,7 @@ export default function FigmaCaseStudyPage() {
       </nav>
 
       {/* Hero */}
-      <section className="pt-32 pb-16 px-6">
+      <section className="px-4 pt-20 pb-8 md:px-6 md:pt-32 md:pb-16">
         <div className="max-w-4xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">FIGMA | DESIGN TOOLS</p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-6 leading-tight">
@@ -44,7 +44,7 @@ export default function FigmaCaseStudyPage() {
       </section>
 
       {/* Context */}
-      <section className="py-16 px-6 bg-pink-50 dark:bg-pink-950/30">
+      <section className="px-4 py-8 md:px-6 md:py-16 bg-pink-50 dark:bg-pink-950/30">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Market Context</h2>
           
@@ -95,7 +95,7 @@ export default function FigmaCaseStudyPage() {
 
           <div className="bg-white p-6 rounded-lg shadow-sm">
             <h3 className="font-semibold text-foreground mb-4">Market Share Evolution (Design Tools)</h3>
-            <div className="grid grid-cols-3 gap-4 text-center">
+            <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-3">
               <div>
                 <p className="text-3xl font-bold text-pink-600">32%</p>
                 <p className="text-sm text-muted-foreground">Figma</p>
@@ -114,7 +114,7 @@ export default function FigmaCaseStudyPage() {
       </section>
 
       {/* Strategy Section */}
-      <section className="py-16 px-6">
+      <section className="px-4 py-8 md:px-6 md:py-16">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Strategic Positioning</h2>
           
@@ -160,7 +160,7 @@ export default function FigmaCaseStudyPage() {
       </section>
 
       {/* Competitive Analysis */}
-      <section className="py-16 px-6 bg-gray-50">
+      <section className="px-4 py-8 md:px-6 md:py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Why Competitors Lost</h2>
           
@@ -188,7 +188,7 @@ export default function FigmaCaseStudyPage() {
       </section>
 
       {/* Key Takeaways */}
-      <section className="py-16 px-6">
+      <section className="px-4 py-8 md:px-6 md:py-16">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Key Strategic Insights</h2>
           
@@ -214,7 +214,7 @@ export default function FigmaCaseStudyPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 px-6 bg-pink-50">
+      <section className="px-4 py-8 md:px-6 md:py-16 bg-pink-50">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-muted-foreground mb-6">
             Figma's story is one of how a well-timed product with network effects, smart pricing, and bottoms-up distribution can reshape an entire industry. The design tools landscape fundamentally changed when Figma proved that collaboration and accessibility could be features, not afterthoughts.

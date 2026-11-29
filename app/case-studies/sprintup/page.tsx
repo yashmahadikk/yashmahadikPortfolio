@@ -11,7 +11,7 @@ export default function SprintUpPage() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="py-16 md:py-24 px-6 pt-32">
+      <section className="px-4 py-6 md:px-6 md:py-24 md:pt-32">
         <div className="max-w-4xl mx-auto">
           <p className="text-sm font-semibold tracking-wider text-primary mb-2">SPRINTUP | PRD</p>
           <h1 className="text-4xl md:text-5xl font-serif italic text-foreground mb-6">
@@ -45,7 +45,7 @@ export default function SprintUpPage() {
       </section>
 
       {/* Main Content */}
-      <section className="py-16 px-6 bg-muted/30">
+      <section className="px-4 py-8 md:px-6 md:py-16 bg-muted/30">
         <div className="max-w-4xl mx-auto space-y-12">
 
           {/* Problem Statement */}

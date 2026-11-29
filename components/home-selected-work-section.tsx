@@ -29,7 +29,7 @@ const featuredProjects = [
 
 export function HomeSelectedWorkSection() {
   return (
-    <section className="border-b border-border px-5 py-10 lg:px-6 lg:py-24">
+    <section className="border-b border-border px-4 py-8 lg:px-6 lg:py-24">
       <div className="mx-auto max-w-4xl">
         <header className="mb-6 lg:mb-8">
           <h2 className="mb-3 text-3xl font-semibold text-foreground lg:text-4xl">Selected Work</h2>

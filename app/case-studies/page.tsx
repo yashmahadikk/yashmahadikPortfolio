@@ -86,16 +86,17 @@ export default async function CaseStudiesPage() {
   return (
     <main className="min-h-screen bg-background">
       <Navigation />
-      <section className="px-6 pb-14 pt-32 md:pb-20">
+      <section className="px-4 pb-8 pt-6 md:px-6 md:pb-20 md:pt-32">
         <div className="mx-auto max-w-6xl">
-          <Link href="/" className="mb-8 inline-flex min-h-11 items-center gap-2 text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <ArrowLeft aria-hidden="true" size={18} />
-            Back
-          </Link>
-          <p className="mb-2 text-sm font-semibold tracking-wider text-primary">CASE STUDIES</p>
-          <h1 className="mb-5 max-w-4xl text-balance font-serif text-4xl text-foreground md:text-6xl">
-            Strategic Product & Market Analysis
-          </h1>
+          <p className="mb-1 text-sm font-semibold tracking-wider text-primary">CASE STUDIES</p>
+          <div className="mb-3 flex items-center gap-2">
+            <Link href="/" aria-label="Back to home" className="inline-flex size-11 shrink-0 items-center justify-center rounded text-primary transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <ArrowLeft aria-hidden="true" size={18} />
+            </Link>
+            <h1 className="max-w-4xl text-balance font-serif text-2xl text-foreground sm:text-3xl md:text-6xl">
+              Strategic Product & Market Analysis
+            </h1>
+          </div>
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
             In-depth explorations of product strategy, market positioning, and digital transformation across industry leaders.
           </p>

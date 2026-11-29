@@ -17,7 +17,7 @@ export default function AgarProject() {
       </nav>
 
       {/* Hero */}
-      <section className="pt-32 pb-16 px-6">
+      <section className="px-4 pt-20 pb-8 md:px-6 md:pt-32 md:pb-16">
         <div className="max-w-4xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">
             AI ENTERTAINMENT
@@ -67,7 +67,7 @@ export default function AgarProject() {
       </section>
 
       {/* Features */}
-      <section className="py-16 px-6 bg-cyan-50 dark:bg-cyan-900/20">
+      <section className="px-4 py-8 md:px-6 md:py-16 bg-cyan-50 dark:bg-cyan-900/20">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">Key Features</h2>
           <div className="grid md:grid-cols-3 gap-8">
@@ -91,7 +91,7 @@ export default function AgarProject() {
       </section>
 
       {/* Role */}
-      <section className="py-16 px-6">
+      <section className="px-4 py-8 md:px-6 md:py-16">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">My Role</h2>
           <div className="prose prose-lg text-muted-foreground">

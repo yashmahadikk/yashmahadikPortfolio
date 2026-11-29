@@ -104,13 +104,13 @@ export function BooksSection() {
   }
 
   return (
-    <section className="py-16 md:py-24 px-6">
+    <section className="px-4 py-6 sm:px-6 md:py-24">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-6 md:mb-12">
           <div className="flex items-center gap-3 mb-4">
             <span className="text-3xl">📚</span>
-            <h1 className="text-4xl md:text-5xl font-sans font-semibold text-foreground">Books</h1>
+            <h1 className="text-3xl font-serif font-semibold text-foreground md:font-sans md:text-5xl">Books</h1>
           </div>
           <p className="text-lg text-muted-foreground max-w-2xl">
             What I am reading, what I have read, and what I keep pretending I will read.
@@ -119,7 +119,7 @@ export function BooksSection() {
 
         {/* Search and Filter */}
         <div className="mb-8 space-y-4">
-          <div className="flex gap-4 items-center">
+          <div className="flex items-center gap-2">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={20} />
               <input
@@ -127,12 +127,12 @@ export function BooksSection() {
                 placeholder="Search books, topics, notes..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                className="min-h-11 w-full pl-10 pr-4 py-2 bg-card border border-border rounded-lg text-base text-foreground placeholder-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary md:text-sm"
               />
             </div>
-            <button className="flex items-center gap-2 px-4 py-2 border border-border rounded-lg text-foreground hover:bg-card transition-colors">
-              <Sliders size={18} />
-              Filter & Sort
+            <button aria-label="Filter and sort books" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-border px-3 py-2 text-foreground transition-colors hover:bg-card sm:px-4">
+              <Sliders size={18} aria-hidden="true" />
+              <span className="hidden sm:inline">Filter &amp; Sort</span>
             </button>
           </div>
 
@@ -142,7 +142,7 @@ export function BooksSection() {
               <button
                 key={status}
                 onClick={() => setSelectedStatus(selectedStatus === status ? null : status)}
-                className={`px-3 py-1 rounded-full text-sm font-medium transition-colors ${
+                className={`min-h-11 px-3 py-1 rounded-full text-sm font-medium transition-colors ${
                   selectedStatus === status
                     ? 'bg-primary text-primary-foreground'
                     : 'bg-muted text-muted-foreground hover:bg-card'
@@ -160,7 +160,7 @@ export function BooksSection() {
                 <button
                   key={genre}
                   onClick={() => setSelectedGenre(selectedGenre === genre ? null : genre)}
-                  className={`px-3 py-1 rounded-full text-sm font-medium transition-colors ${
+                  className={`min-h-11 px-3 py-1 rounded-full text-sm font-medium transition-colors ${
                     selectedGenre === genre
                       ? 'bg-primary text-primary-foreground'
                       : 'bg-muted text-muted-foreground hover:bg-card'
@@ -182,7 +182,7 @@ export function BooksSection() {
                   setItemsPerPage(count)
                   setCurrentPage(1)
                 }}
-                className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
+                className={`min-h-11 px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
                   itemsPerPage === count
                     ? 'bg-primary text-primary-foreground'
                     : 'bg-muted text-muted-foreground hover:bg-card'
@@ -196,7 +196,7 @@ export function BooksSection() {
                 setItemsPerPage(allFilteredBooks.length)
                 setCurrentPage(1)
               }}
-              className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
+              className={`min-h-11 px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
                 itemsPerPage === allFilteredBooks.length
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-muted text-muted-foreground hover:bg-card'
@@ -214,12 +214,12 @@ export function BooksSection() {
           </div>
         ) : filteredBooks.length > 0 ? (
           <>
-          <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-1 sm:gap-4">
             {filteredBooks.map(book => (
-              <div key={book.id} className="group flex flex-col sm:flex-row gap-4 sm:gap-6 p-4 sm:p-6 border border-border rounded-lg hover:border-primary/50 transition-colors">
+              <div key={book.id} className="group flex min-w-0 flex-col gap-3 rounded-lg border border-border p-3 transition-colors hover:border-primary/50 sm:flex-row sm:gap-6 sm:p-6">
                 {/* Book Cover - Left Side */}
                 <div className="flex-shrink-0 self-start">
-                  <div className="w-24 sm:w-28 h-auto bg-gradient-to-br from-primary/20 to-primary/5 rounded-lg flex items-center justify-center overflow-hidden">
+                  <div className="w-16 sm:w-28 h-auto bg-gradient-to-br from-primary/20 to-primary/5 rounded-lg flex items-center justify-center overflow-hidden">
                     {book.cover_url ? (
                       <img
                         src={book.cover_url}

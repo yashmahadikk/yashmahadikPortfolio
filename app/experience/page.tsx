@@ -14,16 +14,16 @@ export default function ExperiencePage() {
   return (
     <main className="min-h-screen bg-background">
       <Navigation />
-      <div className="px-6 pb-20 pt-32 md:pb-24">
+      <div className="px-4 pb-10 pt-6 md:px-6 md:pb-24 md:pt-32">
         <div className="mx-auto max-w-4xl">
-          <Link href="/" className="mb-8 inline-flex min-h-11 items-center gap-2 text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <ArrowLeft aria-hidden="true" size={18} />
-            Back to Home
-          </Link>
-
-          <header className="mb-10">
-            <h1 className="mb-4 text-4xl font-semibold text-foreground md:text-5xl">Experience</h1>
-            <p className="text-lg leading-relaxed text-muted-foreground">
+          <header className="mb-8">
+            <div className="flex items-center gap-2">
+              <Link href="/" aria-label="Back to home" className="inline-flex size-11 shrink-0 items-center justify-center rounded text-primary transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <ArrowLeft aria-hidden="true" size={18} />
+              </Link>
+              <h1 className="text-3xl font-serif font-semibold text-foreground md:font-sans md:text-5xl">Experience</h1>
+            </div>
+            <p className="ml-13 text-base leading-relaxed text-muted-foreground md:text-lg">
               My professional journey in product management, strategy, and operations.
             </p>
           </header>

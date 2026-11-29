@@ -20,7 +20,7 @@ export default function NetflixCaseStudyPage() {
       </nav>
 
       {/* Hero */}
-      <section className="pt-32 pb-16 px-6">
+      <section className="px-4 pt-20 pb-8 md:px-6 md:pt-32 md:pb-16">
         <div className="max-w-4xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-4">NETFLIX | STREAMING ENTERTAINMENT</p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-6 leading-tight">
@@ -44,7 +44,7 @@ export default function NetflixCaseStudyPage() {
       </section>
 
       {/* Problem Statement */}
-      <section className="py-16 px-6 bg-red-50 dark:bg-red-900/20">
+      <section className="px-4 py-8 md:px-6 md:py-16 bg-red-50 dark:bg-red-900/20">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">The Core Problem</h2>
           
@@ -84,7 +84,7 @@ export default function NetflixCaseStudyPage() {
       </section>
 
       {/* Analytics Framework */}
-      <section className="py-16 px-6">
+      <section className="px-4 py-8 md:px-6 md:py-16">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Netflix's Analytics Framework</h2>
           
@@ -142,7 +142,7 @@ export default function NetflixCaseStudyPage() {
       </section>
 
       {/* Data Infrastructure */}
-      <section className="py-16 px-6 bg-gray-50">
+      <section className="px-4 py-8 md:px-6 md:py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Data Infrastructure at Scale</h2>
           
@@ -181,7 +181,7 @@ export default function NetflixCaseStudyPage() {
       </section>
 
       {/* Business Impact */}
-      <section className="py-16 px-6">
+      <section className="px-4 py-8 md:px-6 md:py-16">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Measurable Business Impact</h2>
           
@@ -220,7 +220,7 @@ export default function NetflixCaseStudyPage() {
       </section>
 
       {/* Competitive Advantage */}
-      <section className="py-16 px-6 bg-gray-50">
+      <section className="px-4 py-8 md:px-6 md:py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Why Netflix's Recommendations Win</h2>
           
@@ -246,7 +246,7 @@ export default function NetflixCaseStudyPage() {
       </section>
 
       {/* Key Lessons */}
-      <section className="py-16 px-6">
+      <section className="px-4 py-8 md:px-6 md:py-16">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Strategic Insights for Product Teams</h2>
           
@@ -272,7 +272,7 @@ export default function NetflixCaseStudyPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 px-6 bg-red-50">
+      <section className="px-4 py-8 md:px-6 md:py-16 bg-red-50">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-muted-foreground mb-6">
             Netflix's recommendation engine is a masterclass in how data analytics creates defensible competitive advantage. By combining scale, talent, infrastructure, and relentless measurement, Netflix transformed recommendation technology from a feature into a strategic moat that competitors still struggle to match.

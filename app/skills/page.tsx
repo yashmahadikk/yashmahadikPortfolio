@@ -107,7 +107,7 @@ export default function SkillsPage() {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="py-16 md:py-24 px-6 pt-32">
+      <section className="px-4 py-6 md:px-6 md:py-24 md:pt-32">
         <div className="max-w-6xl mx-auto">
           <p className="text-primary text-sm font-semibold tracking-wider mb-2">SKILLS</p>
           <h1 className="text-4xl md:text-6xl font-serif italic text-foreground mb-6">
@@ -120,7 +120,7 @@ export default function SkillsPage() {
       </section>
 
       {/* Work Experience Section */}
-      <section className="py-20 px-6 bg-muted/30">
+      <section className="px-4 py-10 md:px-6 md:py-20 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <div className="mb-12">
             <p className="text-primary text-sm font-semibold tracking-wider mb-2">EXPERIENCE</p>
@@ -129,9 +129,9 @@ export default function SkillsPage() {
             </h2>
           </div>
 
-          <div className="space-y-8">
+          <div className="flex flex-col gap-6 md:gap-8">
             {workExperience.map((exp, index) => (
-              <div key={index} className="bg-background rounded-lg p-8 border border-border/50 hover:border-primary/50 transition-colors">
+              <div key={index} className="bg-background rounded-lg p-4 border md:p-8 border-border/50 hover:border-primary/50 transition-colors">
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                   <div>
                     <h3 className="text-2xl font-semibold text-foreground">{exp.role}</h3>
@@ -166,13 +166,13 @@ export default function SkillsPage() {
       </section>
 
       {/* Skills Categories */}
-      <section className="py-20 px-6 bg-muted/30">
+      <section className="px-4 py-10 md:px-6 md:py-20 bg-muted/30">
         <div className="max-w-6xl mx-auto">
-          <div className="space-y-16">
+          <div className="flex flex-col gap-8 md:gap-16">
             {skillCategories.map((category, index) => {
               const IconComponent = category.icon
               return (
-                <div key={index} className="bg-background rounded-lg p-8 md:p-12 border border-border/50">
+                <div key={index} className="bg-background rounded-lg p-4 sm:p-6 md:p-12 border border-border/50">
                   <div className="flex items-center gap-4 mb-8">
                     <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
                       <IconComponent size={24} className="text-primary" />
@@ -201,7 +201,7 @@ export default function SkillsPage() {
       </section>
 
       {/* Tools & Platforms */}
-      <section className="py-20 px-6">
+      <section className="px-4 py-10 md:px-6 md:py-20">
         <div className="max-w-6xl mx-auto">
           <div className="mb-12">
             <p className="text-primary text-sm font-semibold tracking-wider mb-2">TOOLS & PLATFORMS</p>

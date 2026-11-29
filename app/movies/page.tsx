@@ -198,9 +198,9 @@ export default function MoviesPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Navigation />
-      <section className="px-4 pb-16 pt-28 sm:px-6 md:pb-20 md:pt-36">
+      <section className="px-4 pb-10 pt-6 sm:px-6 sm:pt-8 md:pb-20 lg:pt-36">
         <div className="mx-auto max-w-7xl">
-          <header className="mb-9 flex items-center justify-between gap-8 md:mb-12">
+          <header className="mb-6 flex items-center justify-between gap-4 md:mb-12 md:gap-8">
             <div className="max-w-3xl">
               <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">My Film Diary</p>
               <h1 className="text-balance font-serif text-[2.45rem] leading-[1.12] tracking-[-0.035em] sm:text-5xl md:text-6xl">
@@ -213,12 +213,12 @@ export default function MoviesPage() {
             <div className="hidden shrink-0 items-center justify-center md:flex"><FilmstripIllustration /></div>
           </header>
 
-          <section aria-label="Collection overview" className="mb-9">
+          <section aria-label="Collection overview" className="mb-6 md:mb-9">
             <div className="grid grid-cols-4">
               {statistics.map(({ label, value }, index) => (
                 <div key={label} className={`flex flex-col gap-1 py-3 ${index > 0 ? 'border-l border-border pl-3 sm:pl-6' : ''} ${index < 3 ? 'pr-2 sm:pr-6' : ''}`}>
                   <span className="font-serif text-2xl leading-none sm:text-3xl">{value}</span>
-                  <span className="text-[10px] text-muted-foreground sm:text-xs">{label}</span>
+                  <span className="text-xs text-muted-foreground sm:text-sm">{label}</span>
                 </div>
               ))}
             </div>
@@ -236,10 +236,10 @@ export default function MoviesPage() {
               <label className="flex min-w-0 flex-1 items-center gap-3 border-b border-border py-2 focus-within:border-primary">
                 <Search aria-hidden="true" size={17} className="shrink-0 text-muted-foreground" />
                 <span className="sr-only">Search films</span>
-                <input value={search} onChange={(event) => { setSearch(event.target.value); setVisibleCount(24) }} placeholder="Search films, genres, thoughts..." className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground" />
+                <input value={search} onChange={(event) => { setSearch(event.target.value); setVisibleCount(24) }} placeholder="Search films, genres, thoughts..." className="min-h-11 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm" />
               </label>
               <div className="relative">
-                <button type="button" aria-expanded={showSort} onClick={() => setShowSort((shown) => !shown)} className="inline-flex h-full items-center gap-2 px-3 text-sm text-muted-foreground transition-colors hover:text-foreground">
+                <button type="button" aria-label="Filter and sort films" aria-expanded={showSort} onClick={() => setShowSort((shown) => !shown)} className="inline-flex min-h-11 items-center gap-2 px-3 text-sm text-muted-foreground transition-colors hover:text-foreground">
                   <Filter size={16} aria-hidden="true" /> <span className="hidden sm:inline">Filter &amp; Sort</span>
                 </button>
                 {showSort && <div className="absolute right-0 top-full z-10 mt-2 flex min-w-44 flex-col border border-border bg-background p-2 shadow-sm" role="group" aria-label="Sort films">
@@ -255,11 +255,11 @@ export default function MoviesPage() {
             <div className="mb-5 flex items-center justify-between gap-3 border-b border-border">
               <nav aria-label="Film status" className="flex min-w-0 gap-4 overflow-x-auto sm:gap-7">
                 {statusTabs.map((tab) => (
-                  <button key={tab} type="button" onClick={() => { setActiveStatus(tab); setVisibleCount(24) }} className={`shrink-0 border-b-2 px-0.5 pb-2.5 text-xs transition-colors sm:text-sm ${activeStatus === tab ? 'border-primary font-medium text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`} aria-current={activeStatus === tab ? 'page' : undefined}>{tab}</button>
+                  <button key={tab} type="button" onClick={() => { setActiveStatus(tab); setVisibleCount(24) }} className={`min-h-11 shrink-0 border-b-2 px-0.5 pb-2.5 text-sm transition-colors ${activeStatus === tab ? 'border-primary font-medium text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'}`} aria-current={activeStatus === tab ? 'page' : undefined}>{tab}</button>
                 ))}
               </nav>
               <div className="mb-2 flex shrink-0 items-center border-l border-border pl-2" aria-label="View mode">
-                <button type="button" aria-label="Grid view" aria-pressed={view === 'grid'} onClick={() => setView('grid')} className={`rounded-sm p-1.5 ${view === 'grid' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}><Grid2X2 size={16} /></button>
+                <button type="button" aria-label="Grid view" aria-pressed={view === 'grid'} onClick={() => setView('grid')} className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm p-1.5 ${view === 'grid' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}><Grid2X2 size={16} /></button>
                 <button type="button" aria-label="List view" aria-pressed={view === 'list'} onClick={() => setView('list')} className={`rounded-sm p-1.5 ${view === 'list' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}><List size={17} /></button>
               </div>
             </div>
@@ -267,7 +267,7 @@ export default function MoviesPage() {
             {loading ? <p className="py-12 text-center text-sm text-muted-foreground">Loading films...</p> : visibleMovies.length > 0 ? (
               <>
                 {view === 'grid' ? (
-                  <div className="grid grid-cols-2 gap-x-3 gap-y-6 min-[375px]:grid-cols-3 sm:grid-cols-4 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-6">
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-6">
                     {visibleMovies.map((movie) => (
                       <button key={movie.id} type="button" onClick={() => setSelectedMovie(movie)} className="group min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                         <span className="mb-2 block aspect-[2/3] overflow-hidden rounded-[5px] bg-muted">

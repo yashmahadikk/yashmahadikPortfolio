@@ -68,9 +68,9 @@ export default function BlogPage() {
       <Navigation />
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="py-16 md:py-32 px-4 sm:px-6">
+        <section className="px-4 py-6 sm:px-6 md:py-32">
           <div className="max-w-6xl mx-auto">
-            <div className="mb-12 sm:mb-20">
+            <div className="mb-6 sm:mb-20">
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-foreground mb-4 sm:mb-6">
                 Blog & Insights
               </h1>
@@ -88,7 +88,7 @@ export default function BlogPage() {
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Search blog posts..."
-                className="w-full rounded-lg border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
+                className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary md:text-sm"
               />
             </div>
 
@@ -102,7 +102,7 @@ export default function BlogPage() {
                     setItemsPerPage(count)
                     setCurrentPage(1)
                   }}
-                  className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
+                  className={`min-h-11 px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
                     itemsPerPage === count
                       ? 'bg-primary text-primary-foreground'
                       : 'bg-muted text-muted-foreground hover:bg-card'
@@ -116,7 +116,7 @@ export default function BlogPage() {
                   setItemsPerPage(filteredPosts.length || 999999)
                   setCurrentPage(1)
                 }}
-                className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
+                className={`min-h-11 px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
                   filteredPosts.length > 0 && itemsPerPage >= filteredPosts.length
                     ? 'bg-primary text-primary-foreground'
                     : 'bg-muted text-muted-foreground hover:bg-card'
@@ -144,15 +144,15 @@ export default function BlogPage() {
                     >
                       <article className="border border-border rounded-lg overflow-hidden hover:border-primary transition-all hover:bg-card/30">
                         {/* Large Thumbnail */}
-                        <div className="bg-muted h-48 sm:h-64 md:h-80 lg:h-96 flex items-center justify-center overflow-hidden">
+                        <div className="flex items-center justify-center overflow-hidden bg-muted">
                           {post.thumbnail_url ? (
-                            <img 
-                              src={post.thumbnail_url} 
+                            <img
+                              src={post.thumbnail_url}
                               alt={post.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                              className="block h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
                             />
                           ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
+                            <div className="flex aspect-video w-full items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5">
                               <span className="text-muted-foreground text-lg font-medium">{post.title.charAt(0)}</span>
                             </div>
                           )}

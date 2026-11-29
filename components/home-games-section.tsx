@@ -3,9 +3,9 @@ import { ArrowUpRight } from 'lucide-react'
 
 export function HomeGamesSection() {
   return (
-    <section className="py-16 md:py-24 px-6">
+    <section className="px-4 py-8 md:px-6 md:py-24">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-12">
+        <div className="mb-6 md:mb-12">
           <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-3">Games</h2>
           <p className="text-muted-foreground">
             Play interactive games with AI. Challenge yourself with strategic experiences.
@@ -13,9 +13,9 @@ export function HomeGamesSection() {
         </div>
 
         {/* Games Preview */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
+        <div className="mb-6 grid gap-4 md:mb-8 md:grid-cols-2 md:gap-6">
           {/* Infinite Tic Tac Toe Preview */}
-          <div className="border border-border rounded-lg p-6 hover:border-primary/50 transition-colors">
+          <div className="rounded-lg border border-border p-4 transition-colors hover:border-primary/50 md:p-6">
             <div className="mb-4">
               <h3 className="text-xl font-semibold text-foreground mb-2">♟️ Infinite Tic Tac Toe</h3>
               <p className="text-sm text-muted-foreground">
@@ -32,7 +32,7 @@ export function HomeGamesSection() {
           </div>
 
           {/* Tetris Preview */}
-          <div className="border border-border rounded-lg p-6 hover:border-primary/50 transition-colors">
+          <div className="rounded-lg border border-border p-4 transition-colors hover:border-primary/50 md:p-6">
             <div className="mb-4">
               <h3 className="text-xl font-semibold text-foreground mb-2">Tetris</h3>
               <p className="text-sm text-muted-foreground">

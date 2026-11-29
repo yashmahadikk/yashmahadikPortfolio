@@ -15,9 +15,12 @@ interface BucketListItem {
   created_at: string
 }
 
+type BucketStatus = 'To Do' | 'In Progress' | 'Done'
+
 export function BucketListSection() {
   const [items, setItems] = useState<BucketListItem[]>([])
   const [loading, setLoading] = useState(true)
+  const [mobileStatus, setMobileStatus] = useState<BucketStatus>('To Do')
 
   // Fetch items on mount
   useEffect(() => {
@@ -61,16 +64,16 @@ export function BucketListSection() {
     items: BucketListItem[]
     columnColor: string
   }) => (
-    <div className="flex-1 min-w-0">
-      <div className={`${columnColor} rounded-lg p-4 mb-4`}>
+    <div className="min-w-0 flex-1">
+      <div className={`${columnColor} mb-3 rounded-lg p-3 sm:mb-4 sm:p-4`}>
         <h3 className="font-semibold text-sm">{title}</h3>
         <p className="text-xs text-muted-foreground mt-1">{items.length} items</p>
       </div>
-      <div className="space-y-3 min-h-96">
+      <div className="flex flex-col gap-3">
         {items.map(item => (
           <div
             key={item.id}
-            className="p-4 bg-card border border-border rounded-lg hover:border-primary transition-all hover:shadow-md"
+            className="rounded-lg border border-border bg-card p-3 transition-all hover:border-primary hover:shadow-md sm:p-4"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex-1 min-w-0">
@@ -117,15 +120,15 @@ export function BucketListSection() {
   )
 
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6">
+    <section className="px-4 py-6 sm:px-6 md:py-24">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-12">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="text-3xl">✨</span>
-            <h1 className="text-4xl md:text-5xl font-sans font-semibold text-foreground">Bucket List</h1>
+        <div className="mb-6 md:mb-12">
+          <div className="flex items-center gap-3 mb-2 md:mb-4">
+            <span className="text-2xl md:text-3xl">✨</span>
+            <h1 className="text-3xl font-serif font-semibold text-foreground md:font-sans md:text-5xl">Bucket List</h1>
           </div>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
             Things I want to explore, experience, and build.
           </p>
         </div>
@@ -136,23 +139,35 @@ export function BucketListSection() {
             <p className="text-muted-foreground">Loading...</p>
           </div>
         ) : items.length > 0 ? (
-          <div className="flex gap-6 overflow-x-auto pb-4">
-            <KanbanColumn 
-              title="To Do" 
-              items={toDoItems}
-              columnColor="bg-slate-100 dark:bg-slate-900"
-            />
-            <KanbanColumn 
-              title="In Progress" 
-              items={inProgressItems}
-              columnColor="bg-blue-100 dark:bg-blue-950"
-            />
-            <KanbanColumn 
-              title="Done" 
-              items={doneItems}
-              columnColor="bg-green-100 dark:bg-green-950"
-            />
+          <>
+          <div className="lg:hidden">
+            <nav aria-label="Bucket list status" className="mb-4 flex gap-2 border-b border-border pb-2">
+              {([
+                { status: 'To Do' as const, count: toDoItems.length },
+                { status: 'In Progress' as const, count: inProgressItems.length },
+                { status: 'Done' as const, count: doneItems.length },
+              ]).map(({ status, count }) => (
+                <button
+                  key={status}
+                  type="button"
+                  aria-pressed={mobileStatus === status}
+                  onClick={() => setMobileStatus(status)}
+                  className={`min-h-11 flex-1 rounded-md border px-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mobileStatus === status ? 'border-foreground bg-foreground text-background' : 'border-border text-muted-foreground hover:text-foreground'}`}
+                >
+                  {status} <span className="opacity-70">{count}</span>
+                </button>
+              ))}
+            </nav>
+            {mobileStatus === 'To Do' && <KanbanColumn title="To Do" items={toDoItems} columnColor="bg-slate-100 dark:bg-slate-900" />}
+            {mobileStatus === 'In Progress' && <KanbanColumn title="In Progress" items={inProgressItems} columnColor="bg-blue-100 dark:bg-blue-950" />}
+            {mobileStatus === 'Done' && <KanbanColumn title="Done" items={doneItems} columnColor="bg-green-100 dark:bg-green-950" />}
           </div>
+          <div className="hidden gap-6 lg:flex">
+            <KanbanColumn title="To Do" items={toDoItems} columnColor="bg-slate-100 dark:bg-slate-900" />
+            <KanbanColumn title="In Progress" items={inProgressItems} columnColor="bg-blue-100 dark:bg-blue-950" />
+            <KanbanColumn title="Done" items={doneItems} columnColor="bg-green-100 dark:bg-green-950" />
+          </div>
+          </>
         ) : (
           <div className="text-center py-12">
             <p className="text-muted-foreground">No bucket list items yet. Add one to get started!</p>

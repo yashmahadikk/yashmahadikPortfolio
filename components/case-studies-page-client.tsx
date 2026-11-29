@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from "react"
 
 import Link from "next/link"
+import Image from "next/image"
 
 import {
   ArrowUpRight,
@@ -115,6 +116,10 @@ function getCategory(study: CaseStudyEntry) {
       item.aliases.includes(category)
     )?.id || `other:${category}`
   )
+}
+
+function getCategories(study: CaseStudyEntry) {
+  return Array.from(new Set([getCategory(study), ...(study.categories || [])]))
 }
 
 function getCategoryLabel(category: string) {
@@ -1934,34 +1939,42 @@ function StudyVisual({
         backgroundColor: `${identity.color}16`,
       }}
     >
-
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-[0.1]"
-        style={{
-          backgroundImage:
-            "radial-gradient(currentColor 0.7px, transparent 0.7px)",
-          backgroundSize: "15px 15px",
-        }}
-      />
-
-      <svg
-        viewBox="0 0 380 200"
-        preserveAspectRatio="xMidYMid meet"
-        fill="currentColor"
-        role="img"
-        aria-label={`Conceptual research illustration for ${study.title}`}
-        className="relative block h-full w-full p-2 transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transform-none"
-      >
-
-        <g transform="translate(10 10)">
-          <StudyIllustration
-            type={identity.visual}
-            color={identity.color}
+      {study.coverImage ? (
+        <Image
+          src={study.coverImage}
+          alt={study.coverImageAlt || `Cover image for ${study.title}`}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transform-none"
+        />
+      ) : (
+        <>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 opacity-[0.1]"
+            style={{
+              backgroundImage:
+                "radial-gradient(currentColor 0.7px, transparent 0.7px)",
+              backgroundSize: "15px 15px",
+            }}
           />
-        </g>
-
-      </svg>
+          <svg
+            viewBox="0 0 380 200"
+            preserveAspectRatio="xMidYMid meet"
+            fill="currentColor"
+            role="img"
+            aria-label={`Conceptual research illustration for ${study.title}`}
+            className="relative block h-full w-full p-2 transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transform-none"
+          >
+            <g transform="translate(10 10)">
+              <StudyIllustration
+                type={identity.visual}
+                color={identity.color}
+              />
+            </g>
+          </svg>
+        </>
+      )}
 
       <ArrowUpRight
         size={14}
@@ -2359,7 +2372,7 @@ function ResearchArchive({
         category.id === "all"
           ? studies.length
           : studies.filter(
-              (study) => getCategory(study) === category.id
+              (study) => getCategories(study).includes(category.id)
             ).length,
     }))
 
@@ -2401,7 +2414,7 @@ function ResearchArchive({
     return studies.filter((study) => {
       const matchesCategory =
         active === "all" ||
-        getCategory(study) === active
+        getCategories(study).includes(active)
 
       const searchableText = [
         study.title,

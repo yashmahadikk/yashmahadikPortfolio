@@ -35,6 +35,7 @@ import {
 
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { ScrollCue } from "@/components/scroll-cue"
 
 /* =========================================================
    TYPES
@@ -414,6 +415,7 @@ function MoviesHero() {
           <CinemaIllustration />
         </div>
       </div>
+      <ScrollCue href="#collection" label="movie collection" />
     </section>
   )
 }

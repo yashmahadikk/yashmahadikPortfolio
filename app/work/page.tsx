@@ -11,6 +11,7 @@ import {
 
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { ScrollCue } from "@/components/scroll-cue"
 
 interface Project {
   id: string
@@ -1338,6 +1339,8 @@ function WorkHero() {
         </a>
 
       </div>
+
+      <ScrollCue href="#section-01" label="selected work" />
 
     </section>
   )

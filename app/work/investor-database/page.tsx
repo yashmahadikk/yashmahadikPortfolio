@@ -1,673 +1,181 @@
-"use client";
+'use client'
 
-import { useMemo, useState } from "react";
+import {useEffect,useId,useMemo,useState} from 'react'
+import Link from 'next/link'
+import {ArrowLeft,ArrowUpRight,Bookmark,ChevronDown,Download,Search,SlidersHorizontal,X,Landmark} from 'lucide-react'
 
-/* ------------------------------------------------------------------ */
-/*  Data                                                               */
-/* ------------------------------------------------------------------ */
+import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
 
-type Region = "IN" | "INT" | "SEA";
-type Fit = "strong" | "good" | "moderate";
+type Region = 'IN' | 'INT' | 'SEA'
+type Recommendation = 'strong' | 'recommended' | 'explore'
+type Investor = {name:string; geography:string; region:Region; stage:string; check:string; thesis:string; url:string; original:boolean; recommendation:Recommendation; sectors:string[]}
+// Original 76 entries from app/work/investor-database/page.tsx. Historical claims retained, not re-verified.
+const legacy = `Creator Ventures|London, UK|INT|Pre-Seed / Seed|$200K–$2.5M|AI-native consumer apps and creative production infrastructure. Portfolio: ElevenLabs, Creatify AI, Sync Labs, Unreal Labs. Global mandate.|strong|https://www.creator.ventures
+Advancit Capital|Boston / NYC, US|INT|Seed / Early-stage|Variable|Co-founded by Shari Redstone (Paramount). Media, entertainment and technology exclusively. 171 investments incl. The Athletic, Wondery, Mux.|strong|https://www.advancitcapital.com
+Spark Capital|Boston / SF, US|INT|Seed → Series A|$500K–$5M|Anti-thesis, non-consensus bets. Explicitly invests in AI, consumer, media and future of work. $2.3B AUM. 45 unicorns.|strong|https://www.sparkcapital.com
+Founders Factory|London, UK (global)|INT|Pre-Seed / Accelerator|£250K–£1M|Dedicated media and entertainment vertical (partners: Sky, Global Media). Consumer and AI tracks. Builds companies alongside founders.|strong|https://foundersfactory.com
+Conviction (Sarah Guo)|San Francisco, US|INT|Seed → Series A|$1M–$25M|AI-native "Software 3.0". $230M Fund II (2025). Portfolio: Mistral, HeyGen, Pika, Sierra, Harvey, Cognition.|strong|https://www.conviction.com
+Betaworks|New York, US|INT|Seed / Studio|Studio model|Next-gen internet, generative AI, media and consumer apps. Runs AI Camp accelerator. Deep media and entertainment DNA since founding.|strong|https://betaworks.com/camp
+Eximius Ventures|India|IN|Pre-Seed|$500K–$1M|India's only fund explicitly backing Media & Gaming alongside FinTech, SaaS and HealthTech. First institutional cheque specialist.|strong|https://eximiusvc.com
+Sound Ventures|Beverly Hills, US|INT|Seed / Series A|$100K–$10M|Ashton Kutcher + Guy Oseary. $240M AI Fund. "AI in entertainment, an industry we know well." Portfolio: OpenAI, Anthropic, StabilityAI.|strong|https://www.soundventures.com
+Huddle Ventures|India (Gurugram)|IN|Pre-Seed / Seed|Up to $1M|Sector-agnostic. Invests pre-revenue and pre-launch. First institutional check specialist. 83+ investments across India.|good|https://huddleventures.vc
+Merak Ventures|India (Delhi)|IN|Pre-Seed / Seed|$500K–$1.5M|Explicitly lists creator economy as a focus sector alongside AI and emerging tech. Sector-agnostic early-stage fund.|good|https://merakventures.com
+Antler India|India (Bengaluru)|IN|Pre-Seed|~₹4 Cr for 11%|Backs founders before product exists. 2-week Bengaluru residency. Decision in 3 weeks. AI-first cohort 2025. INR 2L grant + $1M+ in perks.|good|https://www.antler.co/residency/india
+Blume Ventures|India|IN|Pre-Seed → Series A|$500K–$3M|$175M Fund V (Oct 2025). AI, B2B SaaS, consumer, health. Operator-style guidance from day one. One of India's most active early-stage funds.|good|https://blume.vc
+NFX|San Francisco, US|INT|Pre-Seed / Seed|$1M–$5M|$325M Fund IV (Oct 2025). Network effects thesis. Consumer AI, AI agents. 25 unicorns. Submit via fast.nfx.com.|good|https://fast.nfx.com
+Lerer Hippeau|New York, US|INT|Pre-Seed / Seed|$1.1M–$1.6M|$200M Fund IX (Apr 2025). Consumer and enterprise. Founder-friendly equity terms. Fast decision cycles.|good|https://lererhippeau.com
+Gradient Ventures|Palo Alto, US|INT|Pre-Seed / Seed|AI-standard seed|Google's AI-only fund. $220M Fund V (Mar 2026). AI applications, agentic platforms. Portfolio: Lambda, Writer, Krea, CentML.|good|https://gradient.com
+Y Combinator|Global (US)|INT|Seed / Accelerator|$500K standard|40% of W2024 batch was AI. 3-month program + Demo Day access to top VCs. Open applications twice a year.|good|https://www.ycombinator.com/apply
+Menlo Ventures|San Francisco, US|INT|Seed → Series A|Variable|Co-led Suno's $250M round. AI creator tools and enterprise apps. Launched $100M Anthology Fund with Anthropic.|good|https://menlovc.com
+AI Seed|Europe (EU + North America)|INT|Pre-Seed → Series A|Seed range|Pure-play AI only. Founded by founders with successful exits. Bridges EU and Silicon Valley. 27 active portfolio companies.|good|https://aiseed.co
+First Round Capital|San Francisco, US|INT|Pre-Seed / Seed|~$2M avg|Pioneered founder-friendly seed terms. Extensive operational support. Consumer AI, developer tools, vertical enterprise AI.|good|https://firstround.com
+Kae Capital|India (Mumbai)|IN|Seed → Series A|$1.11M avg seed|14+ years India early-stage investing. Explicitly backs AI/ML, Consumer/Social, Enterprise. 116 companies. Backed Tata 1MG.|good|https://kae-capital.com
+BoxGroup|New York, US|INT|Seed|$500K–$1M|NYC's most prolific seed firm. High conviction on consumer and consumer-social. Lean partner-only structure. Fast decisions.|good|https://www.boxgroup.com
+Kindred Ventures|San Francisco, US|INT|Seed / Studio|$500K–$2M|Concentrated portfolio. Led Creatify's seed round. Partners are founders' first call. AI consumer and creative tech focus.|good|https://kindredventures.co
+Village Global|San Francisco, US|INT|Pre-Seed / Seed|Pre-seed range|LP network includes Bezos and Zuckerberg. Broad tech. 2-3 week decisions. Strong network for follow-on rounds.|good|https://www.villageglobal.com
+Pear VC|San Francisco, US|INT|Pre-Seed / Seed|$500K–$2M|Pre-seed specialist. Consumer and AI thesis. Finds founders before ideas are polished. PearX structured program.|good|https://pear.vc
+Northzone|Stockholm / London / NYC|INT|Seed → Series A|$500K–$5M|European-US crossover. Consumer internet, media, fintech, AI. Backed Spotify early, iZettle, Trustpilot, Kahoot.|good|https://northzone.com
+M13 Company|Los Angeles, US|INT|Seed / Series A|Variable|$1.9B AUM. Consumer + creator economy + AI. 200+ investments. Backed Lyft, Ring, Pinterest. TIME's Top 100 US VCs 2025.|good|https://www.m13.co
+Floodgate|Menlo Park, US|INT|Seed|$150K–$1M|Pioneered micro-VC. "Thunder lizards" + "pattern breakers" thesis. AI, consumer. Backed Twitter, Twitch, Refinery29, Lyft.|good|https://www.floodgate.com
+Jungle Ventures|Singapore + India|SEA|Seed → Growth|$500K–$20M|$1B AUM. Consumer + B2B. Backed Pratilipi (India's #1 storytelling platform, 30M readers) and BookMyShow SEA.|good|https://www.jungle.vc
+Initialized Capital|San Francisco, US|INT|Seed|$600K–$1.1M|Garry Tan (ex-YC president) + Alexis Ohanian. AI applications and consumer. 13 AI seed checks in 2025–26.|good|https://initialized.com
+Homebrew VC|San Francisco, US|INT|Seed|$500K–$2M|Satya Patel (ex-Google, ex-Twitter) + Hunter Walk (ex-YouTube PM). Consumer + AI. Product-led founding teams.|good|https://www.homebrew.co
+Lakestar|Zurich / London / Berlin|INT|Seed → Series B|$500K–$10M|Klaus Hommels. Backed Spotify and Airbnb early. Consumer internet, AI and media. European HQ, global mandate.|good|https://www.lakestar.com
+Titan Capital|India|IN|Seed → Series A|$250K–$1.5M|Kunal Shah (CRED founder) backed. Consumer brands and social platforms. Insurgent brands thesis. Fast decision-making.|good|https://titancap.in
+Goodwater Capital|San Francisco, US|INT|Seed → Series A|$500K–$5M|Global consumer tech. Backed LINE, KakaoTalk, Paytm, Twitter early. Consumer platforms across 20+ countries incl. India.|good|https://www.goodwatercap.com
+3one4 Capital|India (Bengaluru)|IN|Seed → Series A|$500K–$5M|Data-driven, ESG-first. SaaS, consumer, fintech, AI. Fund I DPI leads Indian VC benchmarks. 22 investments in 2025 alone.|moderate|https://3one4.com
+100X.VC|India|IN|Pre-Seed|₹1.25 Cr (~$150K)|First VC to use India SAFE notes. AI, consumer, enterprise, fintech. Very early-stage conviction across 9 investment classes.|moderate|https://www.100x.vc
+India Quotient|India|IN|Pre-Seed / Seed|Small institutional|India-first consumer, vernacular internet, D2C. Backed ShareChat, Sugar Cosmetics. First or early institutional investor.|moderate|https://iqfund.in
+BeyondSeed|Singapore / India|IN|Seed|Avg ~$263K|Growth engine from seed to Series A. Consumer, D2C, enterprise. 53-company portfolio. Active India deal flow.|moderate|https://beyondseed.com
+Stellaris Venture Partners|India|IN|Seed → Series A|Up to $10M|Consumer internet, enterprise software, fintech, healthcare. Deep AI conviction from PMF stage.|moderate|https://stellarisvp.com
+Fireside Ventures|India|IN|Seed → Series A|Variable|Consumer brands and D2C. Backed boAt, Mamaearth, Yoga Bar. Rs 600 crore Fund III closed Aug 2025.|moderate|https://firesideventures.com
+Peak XV Partners|India / SEA|IN|Seed → Growth|Up to $5M seed|$1.3B raised (2025). AI, fintech, consumer. 450+ portfolio cos, 35 IPOs. Surge program for early stage founders.|moderate|https://surge.peakxv.com
+General Catalyst|Global (US + India)|INT|Seed → Growth|$2M–$8M seed|Merged with Venture Highway (India). Backed Anthropic. Healthcare AI, enterprise AI agents, financial services AI.|moderate|https://generalcatalyst.com
+Khosla Ventures|Menlo Park, US|INT|Seed → Series A|$650M seed fund|AI healthcare, robotics, frontier models. Backed Sarvam AI (India). High conviction with large early checks.|moderate|https://khoslaventures.com
+Accel|Global (US + India)|INT|Seed → Series A|Variable|India + US cross-border. PLG AI products, developer tools. Co-led Cursor $2.3B Series D. Active Accel India office.|moderate|https://accel.com
+WaterBridge Ventures|India (Delhi)|IN|Seed → Series A|INR 1–10 Cr|Backed Eloelo (social media platform), Atlan, Magicpin. Consumer-facing mobile apps in media and telecom.|moderate|https://waterbridge.vc
+Kalaari Capital|India (Bengaluru)|IN|Seed → Series A|$500K–$5M|$160M fund. Backed ScoopWhoop (media), Dream11, Cure.fit. Mobile and technology. Hands-on mentorship and market access.|moderate|https://kalaari.com
+Chiratae Ventures|India|IN|Seed → Series A|$500K–$2M|Chiratae Sonic: 48-hour turnaround on seed checks. $150M Fund V. Consumer media, healthtech, AI, robotics.|moderate|https://www.chiratae.com
+YourNest Venture Capital|India|IN|Seed|INR 300 Cr fund|AI, IoT, SaaS, Robotics. Backed Uniphore ($140M Series D), Locus, myGate. INR 300 crore Fund II actively deploying.|moderate|https://yournest.in
+Axilor Ventures|India|IN|Seed / Accelerator|$250K–$500K|Infosys co-founders backed. 1,000+ ideas per year, backs 8–12. 60+ portfolio. Enterprise tech, B2B commerce.|moderate|https://axilor.com
+Global Founders Capital|Berlin, Germany (global)|INT|Seed → Growth|Avg $4.88M seed|Rocket Internet-backed. Stage-agnostic, global. 613 portfolio companies. 28 unicorns. Backed Canva, Slack, Revolut.|moderate|https://www.globalfounderscapital.com
+Monk's Hill Ventures|Singapore / SEA|SEA|Seed → Series A|$1M–$5M|~$1B AUM. AI, fintech, consumer. 56 companies. SEA-focused. India gateway. Scout program for pre-seed deals.|moderate|https://monkshill.com
+Golden Gate Ventures|Singapore / SEA|SEA|Seed → Series A|$1M–$3M|$250M. Consumer internet, entertainment (backed Gojek GoPlay). SEA and India gateway. 124+ investments.|moderate|https://goldengate.vc
+Wavemaker Partners|Singapore / LA, US|SEA|Pre-Seed → Series A|$500K–$2M|$600M+ AUM. Enterprise, deep tech, SEA. 400+ investments. India coverage. Wavemaker Ventures fund.|moderate|https://wavemakerpartners.com
+500 Global|Global (Palo Alto, US)|INT|Seed|$100K–$500K|Truly global. 5,000+ companies in 80+ countries. Backed Grab, Bukalapak. SEA and India active. Fast turnaround.|moderate|https://500.co
+BEENEXT|Singapore (India + SEA + Japan)|SEA|Seed|$500K–$2M|Founder-first VC. India, SEA, Japan, US cross-border. Consumer internet, fintech, SaaS. $15B+ portfolio value.|moderate|https://beenext.com
+East Ventures|Singapore / Jakarta|SEA|Seed → Growth|Seed range|Sector-agnostic. 300+ companies across SEA and Japan. India gateway. Backed Tokopedia, Kopi Kenangan.|moderate|https://east.vc
+SpeedInvest|Vienna, Austria (global)|INT|Pre-Seed / Seed|€250K–€2M|European HQ, global mandate. Consumer internet, AI, fintech, deep tech. Portfolio: Spendesk, Refurbed, GoStudent.|moderate|https://speedinvest.com
+Techstars|Global (Denver, US)|INT|Seed / Accelerator|$220K standard|World's largest pre-seed accelerator. 3,700+ portfolio companies. Industry programs incl. media. Active in India.|moderate|https://www.techstars.com/accelerators
+Lightspeed India|India / SEA / US|IN|Seed → Growth|$1M–$15M|$500M+ India fund. Consumer, enterprise, health. Backed Oyo, Udaan, ShareChat. India-first but global reach.|moderate|https://lsvp.com
+Unicorn India Ventures|India|IN|Seed → Series A|Variable|IIT Madras anchor fund (₹600 crore). Bridges lab-to-market. Tech, AI, consumer. Active deployment.|moderate|https://www.unicornivc.com
+Nexus Venture Partners|US + India|IN|Seed → Series A|$250K–$10M|$700M Fund VIII (Dec 2025). Half for US AI, half for India consumer and fintech. 35 investments in 2025 alone.|moderate|https://nexusvp.com
+Precursor Ventures|San Francisco, US|INT|Pre-Seed / Seed|Up to $5M|Invests before product exists. People-first thesis. 400+ companies. $66M Fund V (Apr 2025). Backs first-time founders.|moderate|https://precursorvc.com
+100Unicorns / VCats|India (Mumbai)|IN|Seed / Accelerator|INR 6–50M|India's largest accelerator VC. $200M Fund II. 127 portfolio cos. VideoVerse exit (BlackRock-funded). Global Demo Days.|moderate|https://100unicorns.in
+DSG Consumer Partners|India + SEA|IN|Seed → Series A|$1M–$5M|Deepak Shahdadpuri. 60+ consumer brands. D2C focus. Backed Good Glamm Group, Mamaearth, Paper Boat.|moderate|https://dsgcp.com
+Saama Capital|India (Bengaluru)|IN|Seed → Series A|Variable|Consumer and retail focus. 91 portfolio companies. Backed BlueStone (IPO 2025), Snapdeal. Patient long-term India investor.|moderate|https://saama.vc
+Entrepreneur First (EF)|Global (London / Singapore)|INT|Pre-Seed / Talent|~$250K|Backs individuals before companies. Idea-to-funded in 12 weeks. Global portfolio across 8 cities. $3B+ portfolio value.|moderate|https://joinef.com
+RTP Global|NYC / London / Mumbai|INT|Seed → Series B|$1M–$15M|Borderless, 16 cities incl. Mumbai. AI, consumer, fintech. Active in India. Ex-founders with exits as GPs.|moderate|https://rtp.global
+Vertex Ventures SEA & India|Singapore + India|SEA|Seed → Series A|$1M–$10M|Temasek Holdings backed. AI, fintech, consumer. Active India vertical. Regional champion builder.|moderate|https://vertex.vc
+Quest Ventures|Singapore|SEA|Pre-Seed / Seed|$500K–$2M|Consumer internet and digital commerce in SEA. Backed ShopBack, Carousell. Pre-seed to seed. Fast decisions.|moderate|https://questventures.vc
+Info Edge Ventures|India|IN|Seed → Series A|$500K–$2M|Investment arm of Naukri.com/Info Edge. $100M fund. Consumer internet and SaaS. Backed Zomato early.|moderate|https://infoedgeventures.com
+Hustle Fund|San Francisco, US|INT|Pre-Seed|$25K–$500K|Pre-seed specialist. Responses within days. Consumer and tech. "Unglamorous hustle" thesis. Rolling open applications.|moderate|https://www.hustlefund.vc
+Alpha JWC Ventures|Indonesia / SEA|SEA|Seed → Series B|$1M–$5M|Indonesia-first, broader SEA. Consumer and fintech. Backed OVO, Julo, many SEA consumer leaders.|moderate|https://www.alphajwc.com
+IAN Fund|India|IN|Seed|$250K–$1.5M|Indian Angel Network's institutional arm. 200+ HNI angels. Sector-agnostic. Fast India-first decisions.|moderate|https://www.ianfund.in
+Z47 (ex-Matrix India)|India|IN|Seed → Series A|$500K–$5M|Rebranded from Matrix Partners India in 2024. Backed Razorpay, Ola, Country Delight. Consumer, fintech, B2B.|moderate|https://z47.com
+Gobi Ventures|Hong Kong / Asia|INT|Seed → Growth|$1M–$10M|17 funds, 380+ startups across Asia. AI, consumer, fintech. Active India and SEA presence. Asian consumer platform focus.|moderate|https://gobivc.com
+Artha India Ventures|India|IN|Seed|$250K–$500K|Angel network-backed seed fund. Consumer and fintech. 250+ investments. Emerging India consumer brands.|moderate|https://arthaindia.com
+Seedcamp|London, UK (Europe)|INT|Pre-Seed / Seed|€100K–€2M|Europe's leading early-stage fund. Backed Wise (TransferWise), Revolut, UiPath early. Broad tech mandate, global reach.|moderate|https://seedcamp.com`
+// Dollar signs in template literals are literal unless followed by {.
+const additions = `All In Capital|India|IN|Pre-Seed / Seed|Not confirmed|Early-stage backing for founders building from India; public pitch application available.|strong|https://www.allincapital.vc/apply_now
+Better Capital|India / Global|IN|Pre-Seed / Seed|Not confirmed|Day-zero backing for technology founders across multiple industries.|strong|https://bettercapital.vc/
+2AM VC|India|IN|Early-stage|Not confirmed|Early-stage investor backing Indian founders building category-defining companies.|recommended|https://www.2amvc.com/
+WEH Ventures|India|IN|Seed|Not confirmed|India-first technology and consumer businesses, with thematic early-stage investing.|recommended|https://www.wehventures.com/
+Prime Venture Partners|India|IN|Early-stage|Not confirmed|Early-stage technology businesses, including fintech and enterprise software.|recommended|https://www.primevp.in/
+Athera Venture Partners|India|IN|Early-stage|Not confirmed|Technology companies founded in India with potential to scale.|recommended|https://www.atheravp.com/
+Endiya Partners|India|IN|Early-stage|Not confirmed|AI, deep tech and healthcare startups.|explore|https://www.endiya.com/
+Elevation Capital|India|IN|Seed / Early-stage|Not confirmed|Consumer technology, enterprise AI and other technology businesses.|recommended|https://www.elevationcapital.com/
+Arkam Ventures|India|IN|Seed → Series B|Not confirmed|Early-stage technology companies serving Indian markets, including fintech and software.|recommended|https://arkamvc.com/
+pi Ventures|India|IN|Early-stage|Not confirmed|Deep tech and AI companies solving real-world problems.|explore|https://www.piventures.in/
+Speciale Invest|India|IN|Pre-Seed / Seed|Not confirmed|Science-led and deep tech companies at the earliest stages.|explore|https://www.specialeinvest.com/
+Ankur Capital|India|IN|Early-stage|Not confirmed|Deep science and technology-led innovation, including agriculture and climate.|explore|https://www.ankurcapital.com/
+Arali Ventures|India|IN|Pre-Seed / Seed|Not confirmed|Enterprise technology and B2B startups at pre-seed and seed.|explore|https://www.araliventures.in/
+Whiteboard Capital|India|IN|Early-stage|Not confirmed|Early-stage businesses across consumer and technology sectors.|recommended|https://www.whiteboardcap.com/
+SucSEED Indovation|India|IN|Seed / Early-stage|Not confirmed|Emerging technology businesses, from MVP through revenue and growth.|recommended|https://sucseedindovation.com/get-funded/
+Good Capital|India / Global|IN|Early-stage|Not confirmed|Technology-enabled businesses, including those serving underserved Indian markets.|recommended|https://www.goodcapital.vc/
+Java Capital|India|IN|Pre-Seed / Seed|Not confirmed|Deep tech and climate technology companies at formative stages.|explore|https://www.javacapital.co/
+Sauce VC|India|IN|Early-stage|Not confirmed|Consumer brands and India's domestic consumption opportunity.|explore|https://sauce.vc/
+Together Fund|India / US|IN|Early-stage|Not confirmed|Operator-led investing in AI-first companies building for global markets, including SaaS.|explore|https://www.together.fund/
+Avaana Capital|India|IN|Early-stage|Not confirmed|Climate and deep tech innovation.|explore|https://avaanacapital.com/
+Bessemer Venture Partners|Global / US / India|INT|Seed → Growth|Not confirmed|Multi-stage technology investing, including AI and cloud software.|recommended|https://www.bvp.com/
+Andreessen Horowitz|United States / Global|INT|Seed → Growth|Not confirmed|Multi-stage technology investing across AI, enterprise, consumer and gaming.|recommended|https://a16z.com/
+South Park Commons|United States / India|INT|Pre-idea / Pre-Seed / Seed|Not confirmed|Founder fellowship and investment support from idea exploration onward.|strong|https://www.southparkcommons.com/
+Afore Capital|United States|INT|Pre-Seed|$500K–$2M+ (site)|Pre-seed investing in founders before meaningful traction, including technical teams.|strong|https://www.afore.vc/
+Uncork Capital|United States|INT|Seed|Not confirmed|Seed-stage technology investor backing founders at formative stages.|strong|https://uncorkcapital.com/
+Susa Ventures|United States|INT|Early-stage|Not confirmed|Early-stage technology venture investing.|recommended|https://susaventures.com/
+Slow Ventures|United States|INT|Early-stage|Not confirmed|Generalist early-stage venture firm, including consumer and creator economy.|recommended|https://slow.co/
+Chapter One|United States|INT|Seed|Not confirmed|Product-focused seed investing in technology companies.|strong|https://chapterone.com/
+Haystack|United States|INT|Early-stage|Not confirmed|Early-stage technology venture capital.|recommended|https://haystack.vc/
+Long Journey Ventures|United States|INT|Early-stage|Not confirmed|Early-stage investments with a long-term founder partnership approach.|recommended|https://www.longjourney.vc/
+Liquid 2 Ventures|United States|INT|Pre-Seed / Seed|Not confirmed|Early-stage venture backing and founder support.|strong|https://www.liquid2.vc/
+Soma Capital|United States / Global|INT|Early-stage|Not confirmed|Technology startup investments and a founder fellowship program.|recommended|https://somacap.com/`
+const regionLabels:Record<Region,string> = {IN:'India',INT:'International',SEA:'Singapore / SEA'}
+const recommendationLabels:Record<Recommendation,string> = {strong:'Strongly Recommended',recommended:'Recommended',explore:'Worth Exploring'}
+const specialistNames = new Set(['Creator Ventures','Advancit Capital','Conviction (Sarah Guo)','Betaworks','Sound Ventures','Gradient Ventures','AI Seed','Goodwater Capital','Fireside Ventures','Khosla Ventures','YourNest Venture Capital','DSG Consumer Partners'])
+const priorityNames = new Set(['Huddle Ventures','Merak Ventures','Antler India','Blume Ventures','NFX','Lerer Hippeau','Y Combinator','First Round Capital','BoxGroup','Village Global','Pear VC','Floodgate','100X.VC','India Quotient','Precursor Ventures','Entrepreneur First (EF)','Hustle Fund','Seedcamp','SpeedInvest','Techstars','Eximius Ventures'])
+const patterns: [string,RegExp][] = [['AI',/\bAI\b|artificial intelligence|agentic/i],['SaaS / Enterprise',/saas|enterprise|b2b|cloud software/i],['Consumer',/consumer|\bd2c\b|retail/i],['Fintech',/fintech|financial services/i],['Media / Gaming',/media|entertainment|gaming|creator|creative/i],['Deep tech',/deep[ -]tech|robotics|frontier|deep science|\biot\b/i],['Healthcare',/health|biotech/i],['Climate',/climate|\besg\b/i]]
+function parse(text:string, original:boolean):Investor[]{return text.trim().split('\n').map(line=>{const [name,geography,region,stage,check,thesis,rank,url]=line.split('|');const sectors=patterns.filter(([,pattern])=>pattern.test(thesis)).map(([label])=>label);return {name,geography,region:region as Region,stage,check,thesis,url,original,recommendation:original?(specialistNames.has(name)?'explore':priorityNames.has(name)?'strong':'recommended'):rank as Recommendation,sectors:sectors.length?sectors:['General / Other']}})}
+const investors = [...parse(legacy,true),...parse(additions,false)]
+const sectors = [...patterns.map(([label])=>label),'General / Other']
+const recommendationOrder:Recommendation[] = ['strong','recommended','explore']
+function displayCheque(f:Investor){return /\bfund\b/i.test(f.check)?'Not confirmed':f.check}
+function matchesStage(f:Investor,stage:string){return stage==='All stages'||(stage==='Seed'?/\bseed\b/i.test(f.stage.replace(/pre-seed/ig,'')):stage==='Pre-seed'?/pre-seed|pre-idea/i.test(f.stage):stage==='Early-stage'?/early-stage|pre-seed|\bseed\b/i.test(f.stage):f.stage.toLowerCase().includes(stage.toLowerCase()))}
+function csvFor(rows:Investor[]){const quote=(s:string)=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replace(/"/g,'""')+'"';return [['Investor','Geography','Region','Stage','Indicative cheque','Recommendation','Sectors','Investment thesis','Website','Data status'],...rows.map(f=>[f.name,f.geography,regionLabels[f.region],f.stage,displayCheque(f),recommendationLabels[f.recommendation],f.sectors.join('; '),f.thesis,f.url,f.original?'Original research; verify before outreach':'New research; verify terms before outreach'])].map(row=>row.map(quote).join(',')).join('\r\n')}
 
-interface Fund {
-  name: string;
-  geography: string;
-  region: Region;
-  stage: string;
-  check: string;
-  thesis: string;
-  fit: Fit;
-  url: string;
+
+const control='min-h-11 w-full rounded-sm border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+const button='inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-border bg-background px-3 text-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40'
+const eyebrow='text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground'
+
+function CapitalIllustration(){const pattern=useId();return <svg viewBox="0 0 340 200" className="h-auto w-full" aria-hidden="true"><defs><pattern id={pattern} width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".7" fill="currentColor" opacity=".14"/></pattern></defs><rect x="1" y="1" width="338" height="198" rx="3" fill={`url(#${pattern})`} stroke="currentColor" strokeOpacity=".1"/><g stroke="currentColor" strokeOpacity=".28" fill="none"><circle cx="170" cy="100" r="66" strokeDasharray="3 5"/><circle cx="170" cy="100" r="83" strokeDasharray="1 6"/><path d="M56 43L170 100 284 43M56 157L170 100 284 157M56 43H284M56 157H284"/></g>{[[56,43,'#879c91','SEED'],[284,43,'#8299ad','AI'],[56,157,'#b8a087','INDIA'],[284,157,'#b395a3','GLOBAL']].map(([x,y,c,label])=><g key={String(label)} transform={`translate(${x} ${y})`}><rect x="-35" y="-19" width="70" height="38" rx="3" fill={String(c)} fillOpacity=".18" stroke={String(c)}/><path d="M-24 -6H23M-24 0H12" stroke="currentColor" strokeOpacity=".45"/><text y="12" textAnchor="middle" fontSize="8" fill="currentColor" fontFamily="monospace">{label}</text></g>)}<rect x="141" y="71" width="58" height="58" rx="4" fill="#879c91"/><text x="170" y="111" textAnchor="middle" fontFamily="Georgia,serif" fontSize="34" fill="#172a20">₹</text></svg>}
+function Initials({name}:{name:string}){return <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-sm border border-border bg-muted/40 font-serif text-sm">{name.split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase()}</span>}
+function Rec({value}:{value:Recommendation}){return <span className="inline-flex items-center gap-2 text-xs leading-snug"><span className={`size-1.5 shrink-0 rounded-full ${value==='strong'?'bg-emerald-600 dark:bg-emerald-400':value==='recommended'?'bg-sky-600 dark:bg-sky-400':'bg-muted-foreground/50'}`}/>{recommendationLabels[value]}</span>}
+function Filter({label,value,onChange,options}:{label:string;value:string;onChange:(v:string)=>void;options:{value:string;label:string}[]}){return <label className="min-w-0 space-y-1"><span className={eyebrow}>{label}</span><select className={control} value={value} onChange={e=>onChange(e.target.value)}>{options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select></label>}
+function Profile({fund}:{fund:Investor}){return <div className="grid gap-4 border-t border-border bg-muted/20 px-4 py-5 md:grid-cols-[1.5fr_1fr] md:px-6"><div><p className={eyebrow}>Investment thesis</p><p className="mt-2 text-sm leading-relaxed">{fund.thesis}</p><div className="mt-3 flex flex-wrap gap-1.5">{fund.sectors.map(s=><span className="rounded-sm border border-border px-2 py-1 text-xs text-muted-foreground" key={s}>{s}</span>)}</div></div><div className="space-y-3"><div><p className={eyebrow}>Research notes</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{fund.original?'Retained from the original research. Historical figures and portfolio claims have not been re-verified.':'New directory entry. Confirm current stage, cheque and investment mandate with the fund.'} Recommendation is editorial, not a prediction of funding success.</p>{displayCheque(fund)!==fund.check&&<p className="mt-1 text-xs text-muted-foreground">Original research recorded fund size, not a cheque size: {fund.check}.</p>}</div><a href={fund.url} target="_blank" rel="noopener noreferrer" className={button}>Investor website <ArrowUpRight size={15}/></a></div></div>}
+
+function InvestorDatabase(){
+ const [query,setQuery]=useState(''),[region,setRegion]=useState('all'),[stage,setStage]=useState('All stages'),[sector,setSector]=useState('all'),[recommendation,setRecommendation]=useState('all'),[sort,setSort]=useState('priority'),[savedOnly,setSavedOnly]=useState(false),[saved,setSaved]=useState<string[]>([]),[expanded,setExpanded]=useState<string|null>(null),[showFilters,setShowFilters]=useState(false),[limit,setLimit]=useState(24)
+ useEffect(()=>{setLimit(24);setExpanded(null)},[query,region,stage,sector,recommendation,sort,savedOnly])
+ const result=useMemo(()=>{const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);return investors.filter(f=>(!savedOnly||saved.includes(f.name))&&(region==='all'||f.region===region)&&(sector==='all'||f.sectors.includes(sector))&&(recommendation==='all'||f.recommendation===recommendation)&&matchesStage(f,stage)&&terms.every(t=>[f.name,f.geography,regionLabels[f.region],f.stage,f.check,f.thesis,...f.sectors,recommendationLabels[f.recommendation]].join(' ').toLowerCase().includes(t))).sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):recommendationOrder.indexOf(a.recommendation)-recommendationOrder.indexOf(b.recommendation)||a.name.localeCompare(b.name))},[query,region,stage,sector,recommendation,sort,savedOnly,saved])
+ const stats=[{label:'Investors',value:investors.length},{label:'India category',value:investors.filter(f=>f.region==='IN').length},{label:'International & SEA',value:investors.filter(f=>f.region!=='IN').length},{label:'Strongly recommended',value:investors.filter(f=>f.recommendation==='strong').length}]
+ const active=[region!=='all',stage!=='All stages',sector!=='all',recommendation!=='all'].filter(Boolean).length
+ const reset=()=>{setQuery('');setRegion('all');setStage('All stages');setSector('all');setRecommendation('all');setSort('priority');setSavedOnly(false)}
+ const toggle=(name:string)=>setSaved(old=>old.includes(name)?old.filter(x=>x!==name):[...old,name])
+ function download(){const blob=new Blob(['\ufeff',csvFor(result)],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=savedOnly?'investor-shortlist.csv':'investor-directory.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ const choices=(values:string[])=>values.map(value=>({value,label:value}))
+ return <div className="mx-auto w-full max-w-[1600px] px-3 pb-12 pt-24 sm:px-5 md:px-8 md:pt-28 lg:px-12 2xl:px-16">
+ <Link href="/work" className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={16}/> Back to work</Link>
+ <header className="grid items-center gap-5 border-b border-border pb-6 lg:grid-cols-[1fr_280px] xl:grid-cols-[1fr_340px]"><div><p className={`${eyebrow} mb-3 flex items-center gap-2`}><Landmark size={14}/> Research / The capital directory</p><h1 className="font-serif text-[36px] font-normal leading-[1.08] tracking-[-.035em] sm:text-[46px] lg:text-[clamp(44px,4vw,60px)]">Good ideas need the right people.<span className="block italic text-muted-foreground">And a little capital.</span></h1><p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">A curated investor directory for founders. Explore early-stage venture capital firms, accelerators and specialist funds across India and beyond.</p></div><div className="hidden lg:block"><CapitalIllustration/></div></header>
+ <div className="grid grid-cols-2 divide-x divide-border border-b border-border py-3 sm:grid-cols-4">{stats.map((s,i)=><div key={s.label} className={`min-w-0 px-3 py-2 ${i===2?'max-sm:!border-l-0':''}`}><p className="font-serif text-3xl tabular-nums md:text-4xl">{s.value}</p><p className="mt-1 text-xs text-muted-foreground">{s.label}</p></div>)}</div>
+ <section aria-label="Investor directory" className="mt-6"><div className="flex flex-wrap items-end justify-between gap-3"><div><p className={eyebrow}>Explore the collection</p><h2 className="mt-1 font-serif text-[28px] tracking-tight md:text-[34px]">The directory</h2></div><button className={button} onClick={download} disabled={!result.length}><Download size={15}/> Export CSV</button></div>
+ <div className="mt-4 flex flex-wrap items-center gap-2 border-b border-border pb-3"><button className={`${button} ${!savedOnly?'border-foreground bg-muted':''}`} aria-pressed={!savedOnly} onClick={()=>setSavedOnly(false)}>All investors</button><button className={`${button} ${savedOnly?'border-foreground bg-muted':''}`} aria-pressed={savedOnly} onClick={()=>setSavedOnly(true)}><Bookmark size={15}/> Saved ({saved.length})</button><span className="ml-auto text-xs text-muted-foreground">{result.length} matches</span></div>
+ <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,230px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,260px)_minmax(0,1fr)]"><aside className="min-w-0"><div className="flex items-center justify-between gap-2 lg:hidden"><button className={button} aria-expanded={showFilters} aria-controls="investor-filters" onClick={()=>setShowFilters(v=>!v)}><SlidersHorizontal size={16}/> Filters{active?` (${active})`:''}<ChevronDown size={14}/></button><button className="min-h-11 px-2 text-xs text-muted-foreground underline" onClick={reset}>Reset all</button></div><div id="investor-filters" className={`${showFilters?'grid':'hidden'} mt-3 gap-3 rounded-sm border border-border p-3 lg:mt-0 lg:grid lg:sticky lg:top-24`}><div className="hidden items-center justify-between lg:flex"><p className={eyebrow}>Refine results</p><button onClick={reset} className="min-h-11 text-xs text-muted-foreground underline">Reset</button></div><Filter label="Region" value={region} onChange={setRegion} options={[{value:'all',label:'All regions'},...Object.entries(regionLabels).map(([value,label])=>({value,label}))]}/><Filter label="Funding stage" value={stage} onChange={setStage} options={choices(['All stages','Pre-seed','Seed','Early-stage','Series A','Series B','Growth','Accelerator'])}/><Filter label="Industry" value={sector} onChange={setSector} options={[{value:'all',label:'All sectors'},...choices(sectors)]}/><Filter label="Recommendation" value={recommendation} onChange={setRecommendation} options={[{value:'all',label:'All recommendations'},...recommendationOrder.map(value=>({value,label:recommendationLabels[value]}))]}/><p className="border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">Sector tags are derived from research notes. Region categories are directory groupings, not exclusive investment mandates.</p></div></aside>
+ <div className="min-w-0"><div className="flex flex-col gap-2 sm:flex-row"><label className="relative min-w-0 flex-1"><Search className="absolute left-3 top-3.5 text-muted-foreground" size={16}/><input type="search" aria-label="Search investors" className={`${control} pl-9 pr-10`} placeholder="Search funds, sectors, locations…" value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button aria-label="Clear search" onClick={()=>setQuery('')} className="absolute right-0 top-0 grid size-11 place-items-center"><X size={16}/></button>}</label><select aria-label="Sort investors" value={sort} onChange={e=>setSort(e.target.value)} className={`${control} sm:w-48`}><option value="priority">Recommendation first</option><option value="name">Name A–Z</option></select></div>
+ <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"><span>Showing {Math.min(limit,result.length)} of {result.length} investors</span><span>Indicative data · verify before outreach</span></div>
+ <div className="mt-3 overflow-hidden rounded-sm border border-border"><div className="hidden grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,.85fr)_minmax(0,1fr)_44px] gap-3 bg-muted/40 px-3 py-3 text-[10px] uppercase tracking-wider text-muted-foreground xl:grid"><span>Investor</span><span>Funding stage</span><span>Cheque size</span><span>Recommendation</span><span className="sr-only">Save</span></div>{result.slice(0,limit).map(f=>{const open=expanded===f.name;return <article key={f.name} className="border-b border-border last:border-b-0"><div className="flex items-start gap-2 px-3 py-3"><button type="button" className="grid min-w-0 flex-1 grid-cols-2 items-center gap-x-3 gap-y-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,.85fr)_minmax(0,1fr)]" aria-expanded={open} onClick={()=>setExpanded(open?null:f.name)}><div className="col-span-2 flex min-w-0 items-center gap-3 xl:col-span-1"><Initials name={f.name}/><div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold">{f.name}</p><p className="mt-0.5 break-words text-xs text-muted-foreground">{f.geography}</p></div><ChevronDown className={`shrink-0 text-muted-foreground transition-transform ${open?'rotate-180':''}`} size={16}/></div><div className="min-w-0"><p className={`${eyebrow} xl:hidden`}>Funding stage</p><p className="break-words text-xs leading-relaxed">{f.stage}</p></div><div className="min-w-0"><p className={`${eyebrow} xl:hidden`}>Indicative cheque</p><p className="break-words text-xs font-medium leading-relaxed">{displayCheque(f)}</p></div><div className="col-span-2 xl:col-span-1"><Rec value={f.recommendation}/></div></button><button className="grid size-11 shrink-0 place-items-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={()=>toggle(f.name)} aria-pressed={saved.includes(f.name)} aria-label={`${saved.includes(f.name)?'Remove':'Save'} ${f.name}`}><Bookmark size={18} fill={saved.includes(f.name)?'currentColor':'none'}/></button></div>{open&&<Profile fund={f}/>}</article>})}{!result.length&&<div className="p-8 text-center"><Globe2 className="mx-auto mb-3 text-muted-foreground" size={25}/><h3 className="font-serif text-2xl">{savedOnly&&!saved.length?'Your shortlist is empty.':'Nothing quite matches.'}</h3><p className="mt-2 text-sm text-muted-foreground">{savedOnly&&!saved.length?'Save funds you want to revisit.':'Try another search or adjust the filters.'}</p><button className={`${button} mt-4`} onClick={reset}>View all investors</button></div>}</div>
+ {limit<result.length&&<div className="mt-5 flex justify-center"><button className={button} onClick={()=>setLimit(v=>v+24)}>Load more investors <ChevronDown size={15}/></button></div>}
+ <details className="mt-5 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground"><summary className="min-h-11 cursor-pointer font-medium text-foreground">How recommendations work</summary><p>Strongly Recommended highlights editorial priority for early-stage founders, including pre-seed and seed investors and selected accelerator programs. Recommended covers other relevant early-stage and multi-stage firms. Worth Exploring highlights specialist mandates. These are discovery labels, not independent due diligence, an assessment of fund quality, a guarantee of funding or investment advice. Earlier data has not been comprehensively refreshed. Confirm current terms directly with each investor.</p></details></div></div></section>
+ <section className="mt-12 border-t border-border py-10 text-center"><p className={eyebrow}>A note from the curator</p><h2 className="mt-3 font-serif text-3xl tracking-tight md:text-[40px]">More than just a cheque.<span className="block italic text-muted-foreground">Find people who believe in what you're building.</span></h2><p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">Originally researched while building a startup, shared as a starting point for other founders.</p></section></div>
 }
 
-const FUNDS: Fund[] = [
-  { name: `Creator Ventures`, geography: `London, UK`, region: `INT`, stage: `Pre-Seed / Seed`, check: `$200K–$2.5M`, thesis: `AI-native consumer apps and creative production infrastructure. Portfolio: ElevenLabs, Creatify AI, Sync Labs, Unreal Labs. Global mandate.`, fit: `strong`, url: `https://www.creator.ventures` },
-  { name: `Advancit Capital`, geography: `Boston / NYC, US`, region: `INT`, stage: `Seed / Early-stage`, check: `Variable`, thesis: `Co-founded by Shari Redstone (Paramount). Media, entertainment and technology exclusively. 171 investments incl. The Athletic, Wondery, Mux.`, fit: `strong`, url: `https://www.advancitcapital.com` },
-  { name: `Spark Capital`, geography: `Boston / SF, US`, region: `INT`, stage: `Seed → Series A`, check: `$500K–$5M`, thesis: `Anti-thesis, non-consensus bets. Explicitly invests in AI, consumer, media and future of work. $2.3B AUM. 45 unicorns.`, fit: `strong`, url: `https://www.sparkcapital.com` },
-  { name: `Founders Factory`, geography: `London, UK (global)`, region: `INT`, stage: `Pre-Seed / Accelerator`, check: `£250K–£1M`, thesis: `Dedicated media and entertainment vertical (partners: Sky, Global Media). Consumer and AI tracks. Builds companies alongside founders.`, fit: `strong`, url: `https://foundersfactory.com` },
-  { name: `Conviction (Sarah Guo)`, geography: `San Francisco, US`, region: `INT`, stage: `Seed → Series A`, check: `$1M–$25M`, thesis: `AI-native "Software 3.0". $230M Fund II (2025). Portfolio: Mistral, HeyGen, Pika, Sierra, Harvey, Cognition.`, fit: `strong`, url: `https://www.conviction.com` },
-  { name: `Betaworks`, geography: `New York, US`, region: `INT`, stage: `Seed / Studio`, check: `Studio model`, thesis: `Next-gen internet, generative AI, media and consumer apps. Runs AI Camp accelerator. Deep media and entertainment DNA since founding.`, fit: `strong`, url: `https://betaworks.com/camp` },
-  { name: `Eximius Ventures`, geography: `India`, region: `IN`, stage: `Pre-Seed`, check: `$500K–$1M`, thesis: `India's only fund explicitly backing Media & Gaming alongside FinTech, SaaS and HealthTech. First institutional cheque specialist.`, fit: `strong`, url: `https://eximiusvc.com` },
-  { name: `Sound Ventures`, geography: `Beverly Hills, US`, region: `INT`, stage: `Seed / Series A`, check: `$100K–$10M`, thesis: `Ashton Kutcher + Guy Oseary. $240M AI Fund. "AI in entertainment, an industry we know well." Portfolio: OpenAI, Anthropic, StabilityAI.`, fit: `strong`, url: `https://www.soundventures.com` },
-  { name: `Huddle Ventures`, geography: `India (Gurugram)`, region: `IN`, stage: `Pre-Seed / Seed`, check: `Up to $1M`, thesis: `Sector-agnostic. Invests pre-revenue and pre-launch. First institutional check specialist. 83+ investments across India.`, fit: `good`, url: `https://huddleventures.vc` },
-  { name: `Merak Ventures`, geography: `India (Delhi)`, region: `IN`, stage: `Pre-Seed / Seed`, check: `$500K–$1.5M`, thesis: `Explicitly lists creator economy as a focus sector alongside AI and emerging tech. Sector-agnostic early-stage fund.`, fit: `good`, url: `https://merakventures.com` },
-  { name: `Antler India`, geography: `India (Bengaluru)`, region: `IN`, stage: `Pre-Seed`, check: `~₹4 Cr for 11%`, thesis: `Backs founders before product exists. 2-week Bengaluru residency. Decision in 3 weeks. AI-first cohort 2025. INR 2L grant + $1M+ in perks.`, fit: `good`, url: `https://www.antler.co/residency/india` },
-  { name: `Blume Ventures`, geography: `India`, region: `IN`, stage: `Pre-Seed → Series A`, check: `$500K–$3M`, thesis: `$175M Fund V (Oct 2025). AI, B2B SaaS, consumer, health. Operator-style guidance from day one. One of India's most active early-stage funds.`, fit: `good`, url: `https://blume.vc` },
-  { name: `NFX`, geography: `San Francisco, US`, region: `INT`, stage: `Pre-Seed / Seed`, check: `$1M–$5M`, thesis: `$325M Fund IV (Oct 2025). Network effects thesis. Consumer AI, AI agents. 25 unicorns. Submit via fast.nfx.com.`, fit: `good`, url: `https://fast.nfx.com` },
-  { name: `Lerer Hippeau`, geography: `New York, US`, region: `INT`, stage: `Pre-Seed / Seed`, check: `$1.1M–$1.6M`, thesis: `$200M Fund IX (Apr 2025). Consumer and enterprise. Founder-friendly equity terms. Fast decision cycles.`, fit: `good`, url: `https://lererhippeau.com` },
-  { name: `Gradient Ventures`, geography: `Palo Alto, US`, region: `INT`, stage: `Pre-Seed / Seed`, check: `AI-standard seed`, thesis: `Google's AI-only fund. $220M Fund V (Mar 2026). AI applications, agentic platforms. Portfolio: Lambda, Writer, Krea, CentML.`, fit: `good`, url: `https://gradient.com` },
-  { name: `Y Combinator`, geography: `Global (US)`, region: `INT`, stage: `Seed / Accelerator`, check: `$500K standard`, thesis: `40% of W2024 batch was AI. 3-month program + Demo Day access to top VCs. Open applications twice a year.`, fit: `good`, url: `https://www.ycombinator.com/apply` },
-  { name: `Menlo Ventures`, geography: `San Francisco, US`, region: `INT`, stage: `Seed → Series A`, check: `Variable`, thesis: `Co-led Suno's $250M round. AI creator tools and enterprise apps. Launched $100M Anthology Fund with Anthropic.`, fit: `good`, url: `https://menlovc.com` },
-  { name: `AI Seed`, geography: `Europe (EU + North America)`, region: `INT`, stage: `Pre-Seed → Series A`, check: `Seed range`, thesis: `Pure-play AI only. Founded by founders with successful exits. Bridges EU and Silicon Valley. 27 active portfolio companies.`, fit: `good`, url: `https://aiseed.co` },
-  { name: `First Round Capital`, geography: `San Francisco, US`, region: `INT`, stage: `Pre-Seed / Seed`, check: `~$2M avg`, thesis: `Pioneered founder-friendly seed terms. Extensive operational support. Consumer AI, developer tools, vertical enterprise AI.`, fit: `good`, url: `https://firstround.com` },
-  { name: `Kae Capital`, geography: `India (Mumbai)`, region: `IN`, stage: `Seed → Series A`, check: `$1.11M avg seed`, thesis: `14+ years India early-stage investing. Explicitly backs AI/ML, Consumer/Social, Enterprise. 116 companies. Backed Tata 1MG.`, fit: `good`, url: `https://kae-capital.com` },
-  { name: `BoxGroup`, geography: `New York, US`, region: `INT`, stage: `Seed`, check: `$500K–$1M`, thesis: `NYC's most prolific seed firm. High conviction on consumer and consumer-social. Lean partner-only structure. Fast decisions.`, fit: `good`, url: `https://www.boxgroup.com` },
-  { name: `Kindred Ventures`, geography: `San Francisco, US`, region: `INT`, stage: `Seed / Studio`, check: `$500K–$2M`, thesis: `Concentrated portfolio. Led Creatify's seed round. Partners are founders' first call. AI consumer and creative tech focus.`, fit: `good`, url: `https://kindredventures.co` },
-  { name: `Village Global`, geography: `San Francisco, US`, region: `INT`, stage: `Pre-Seed / Seed`, check: `Pre-seed range`, thesis: `LP network includes Bezos and Zuckerberg. Broad tech. 2-3 week decisions. Strong network for follow-on rounds.`, fit: `good`, url: `https://www.villageglobal.com` },
-  { name: `Pear VC`, geography: `San Francisco, US`, region: `INT`, stage: `Pre-Seed / Seed`, check: `$500K–$2M`, thesis: `Pre-seed specialist. Consumer and AI thesis. Finds founders before ideas are polished. PearX structured program.`, fit: `good`, url: `https://pear.vc` },
-  { name: `Northzone`, geography: `Stockholm / London / NYC`, region: `INT`, stage: `Seed → Series A`, check: `$500K–$5M`, thesis: `European-US crossover. Consumer internet, media, fintech, AI. Backed Spotify early, iZettle, Trustpilot, Kahoot.`, fit: `good`, url: `https://northzone.com` },
-  { name: `M13 Company`, geography: `Los Angeles, US`, region: `INT`, stage: `Seed / Series A`, check: `Variable`, thesis: `$1.9B AUM. Consumer + creator economy + AI. 200+ investments. Backed Lyft, Ring, Pinterest. TIME's Top 100 US VCs 2025.`, fit: `good`, url: `https://www.m13.co` },
-  { name: `Floodgate`, geography: `Menlo Park, US`, region: `INT`, stage: `Seed`, check: `$150K–$1M`, thesis: `Pioneered micro-VC. "Thunder lizards" + "pattern breakers" thesis. AI, consumer. Backed Twitter, Twitch, Refinery29, Lyft.`, fit: `good`, url: `https://www.floodgate.com` },
-  { name: `Jungle Ventures`, geography: `Singapore + India`, region: `SEA`, stage: `Seed → Growth`, check: `$500K–$20M`, thesis: `$1B AUM. Consumer + B2B. Backed Pratilipi (India's #1 storytelling platform, 30M readers) and BookMyShow SEA.`, fit: `good`, url: `https://www.jungle.vc` },
-  { name: `Initialized Capital`, geography: `San Francisco, US`, region: `INT`, stage: `Seed`, check: `$600K–$1.1M`, thesis: `Garry Tan (ex-YC president) + Alexis Ohanian. AI applications and consumer. 13 AI seed checks in 2025–26.`, fit: `good`, url: `https://initialized.com` },
-  { name: `Homebrew VC`, geography: `San Francisco, US`, region: `INT`, stage: `Seed`, check: `$500K–$2M`, thesis: `Satya Patel (ex-Google, ex-Twitter) + Hunter Walk (ex-YouTube PM). Consumer + AI. Product-led founding teams.`, fit: `good`, url: `https://www.homebrew.co` },
-  { name: `Lakestar`, geography: `Zurich / London / Berlin`, region: `INT`, stage: `Seed → Series B`, check: `$500K–$10M`, thesis: `Klaus Hommels. Backed Spotify and Airbnb early. Consumer internet, AI and media. European HQ, global mandate.`, fit: `good`, url: `https://www.lakestar.com` },
-  { name: `Titan Capital`, geography: `India`, region: `IN`, stage: `Seed → Series A`, check: `$250K–$1.5M`, thesis: `Kunal Shah (CRED founder) backed. Consumer brands and social platforms. Insurgent brands thesis. Fast decision-making.`, fit: `good`, url: `https://titancap.in` },
-  { name: `Goodwater Capital`, geography: `San Francisco, US`, region: `INT`, stage: `Seed → Series A`, check: `$500K–$5M`, thesis: `Global consumer tech. Backed LINE, KakaoTalk, Paytm, Twitter early. Consumer platforms across 20+ countries incl. India.`, fit: `good`, url: `https://www.goodwatercap.com` },
-  { name: `3one4 Capital`, geography: `India (Bengaluru)`, region: `IN`, stage: `Seed → Series A`, check: `$500K–$5M`, thesis: `Data-driven, ESG-first. SaaS, consumer, fintech, AI. Fund I DPI leads Indian VC benchmarks. 22 investments in 2025 alone.`, fit: `moderate`, url: `https://3one4.com` },
-  { name: `100X.VC`, geography: `India`, region: `IN`, stage: `Pre-Seed`, check: `₹1.25 Cr (~$150K)`, thesis: `First VC to use India SAFE notes. AI, consumer, enterprise, fintech. Very early-stage conviction across 9 investment classes.`, fit: `moderate`, url: `https://www.100x.vc` },
-  { name: `India Quotient`, geography: `India`, region: `IN`, stage: `Pre-Seed / Seed`, check: `Small institutional`, thesis: `India-first consumer, vernacular internet, D2C. Backed ShareChat, Sugar Cosmetics. First or early institutional investor.`, fit: `moderate`, url: `https://iqfund.in` },
-  { name: `BeyondSeed`, geography: `Singapore / India`, region: `IN`, stage: `Seed`, check: `Avg ~$263K`, thesis: `Growth engine from seed to Series A. Consumer, D2C, enterprise. 53-company portfolio. Active India deal flow.`, fit: `moderate`, url: `https://beyondseed.com` },
-  { name: `Stellaris Venture Partners`, geography: `India`, region: `IN`, stage: `Seed → Series A`, check: `Up to $10M`, thesis: `Consumer internet, enterprise software, fintech, healthcare. Deep AI conviction from PMF stage.`, fit: `moderate`, url: `https://stellarisvp.com` },
-  { name: `Fireside Ventures`, geography: `India`, region: `IN`, stage: `Seed → Series A`, check: `Variable`, thesis: `Consumer brands and D2C. Backed boAt, Mamaearth, Yoga Bar. Rs 600 crore Fund III closed Aug 2025.`, fit: `moderate`, url: `https://firesideventures.com` },
-  { name: `Peak XV Partners`, geography: `India / SEA`, region: `IN`, stage: `Seed → Growth`, check: `Up to $5M seed`, thesis: `$1.3B raised (2025). AI, fintech, consumer. 450+ portfolio cos, 35 IPOs. Surge program for early stage founders.`, fit: `moderate`, url: `https://surge.peakxv.com` },
-  { name: `General Catalyst`, geography: `Global (US + India)`, region: `INT`, stage: `Seed → Growth`, check: `$2M–$8M seed`, thesis: `Merged with Venture Highway (India). Backed Anthropic. Healthcare AI, enterprise AI agents, financial services AI.`, fit: `moderate`, url: `https://generalcatalyst.com` },
-  { name: `Khosla Ventures`, geography: `Menlo Park, US`, region: `INT`, stage: `Seed → Series A`, check: `$650M seed fund`, thesis: `AI healthcare, robotics, frontier models. Backed Sarvam AI (India). High conviction with large early checks.`, fit: `moderate`, url: `https://khoslaventures.com` },
-  { name: `Accel`, geography: `Global (US + India)`, region: `INT`, stage: `Seed → Series A`, check: `Variable`, thesis: `India + US cross-border. PLG AI products, developer tools. Co-led Cursor $2.3B Series D. Active Accel India office.`, fit: `moderate`, url: `https://accel.com` },
-  { name: `WaterBridge Ventures`, geography: `India (Delhi)`, region: `IN`, stage: `Seed → Series A`, check: `INR 1–10 Cr`, thesis: `Backed Eloelo (social media platform), Atlan, Magicpin. Consumer-facing mobile apps in media and telecom.`, fit: `moderate`, url: `https://waterbridge.vc` },
-  { name: `Kalaari Capital`, geography: `India (Bengaluru)`, region: `IN`, stage: `Seed → Series A`, check: `$500K–$5M`, thesis: `$160M fund. Backed ScoopWhoop (media), Dream11, Cure.fit. Mobile and technology. Hands-on mentorship and market access.`, fit: `moderate`, url: `https://kalaari.com` },
-  { name: `Chiratae Ventures`, geography: `India`, region: `IN`, stage: `Seed → Series A`, check: `$500K–$2M`, thesis: `Chiratae Sonic: 48-hour turnaround on seed checks. $150M Fund V. Consumer media, healthtech, AI, robotics.`, fit: `moderate`, url: `https://www.chiratae.com` },
-  { name: `YourNest Venture Capital`, geography: `India`, region: `IN`, stage: `Seed`, check: `INR 300 Cr fund`, thesis: `AI, IoT, SaaS, Robotics. Backed Uniphore ($140M Series D), Locus, myGate. INR 300 crore Fund II actively deploying.`, fit: `moderate`, url: `https://yournest.in` },
-  { name: `Axilor Ventures`, geography: `India`, region: `IN`, stage: `Seed / Accelerator`, check: `$250K–$500K`, thesis: `Infosys co-founders backed. 1,000+ ideas per year, backs 8–12. 60+ portfolio. Enterprise tech, B2B commerce.`, fit: `moderate`, url: `https://axilor.com` },
-  { name: `Global Founders Capital`, geography: `Berlin, Germany (global)`, region: `INT`, stage: `Seed → Growth`, check: `Avg $4.88M seed`, thesis: `Rocket Internet-backed. Stage-agnostic, global. 613 portfolio companies. 28 unicorns. Backed Canva, Slack, Revolut.`, fit: `moderate`, url: `https://www.globalfounderscapital.com` },
-  { name: `Monk's Hill Ventures`, geography: `Singapore / SEA`, region: `SEA`, stage: `Seed → Series A`, check: `$1M–$5M`, thesis: `~$1B AUM. AI, fintech, consumer. 56 companies. SEA-focused. India gateway. Scout program for pre-seed deals.`, fit: `moderate`, url: `https://monkshill.com` },
-  { name: `Golden Gate Ventures`, geography: `Singapore / SEA`, region: `SEA`, stage: `Seed → Series A`, check: `$1M–$3M`, thesis: `$250M. Consumer internet, entertainment (backed Gojek GoPlay). SEA and India gateway. 124+ investments.`, fit: `moderate`, url: `https://goldengate.vc` },
-  { name: `Wavemaker Partners`, geography: `Singapore / LA, US`, region: `SEA`, stage: `Pre-Seed → Series A`, check: `$500K–$2M`, thesis: `$600M+ AUM. Enterprise, deep tech, SEA. 400+ investments. India coverage. Wavemaker Ventures fund.`, fit: `moderate`, url: `https://wavemakerpartners.com` },
-  { name: `500 Global`, geography: `Global (Palo Alto, US)`, region: `INT`, stage: `Seed`, check: `$100K–$500K`, thesis: `Truly global. 5,000+ companies in 80+ countries. Backed Grab, Bukalapak. SEA and India active. Fast turnaround.`, fit: `moderate`, url: `https://500.co` },
-  { name: `BEENEXT`, geography: `Singapore (India + SEA + Japan)`, region: `SEA`, stage: `Seed`, check: `$500K–$2M`, thesis: `Founder-first VC. India, SEA, Japan, US cross-border. Consumer internet, fintech, SaaS. $15B+ portfolio value.`, fit: `moderate`, url: `https://beenext.com` },
-  { name: `East Ventures`, geography: `Singapore / Jakarta`, region: `SEA`, stage: `Seed → Growth`, check: `Seed range`, thesis: `Sector-agnostic. 300+ companies across SEA and Japan. India gateway. Backed Tokopedia, Kopi Kenangan.`, fit: `moderate`, url: `https://east.vc` },
-  { name: `SpeedInvest`, geography: `Vienna, Austria (global)`, region: `INT`, stage: `Pre-Seed / Seed`, check: `€250K–€2M`, thesis: `European HQ, global mandate. Consumer internet, AI, fintech, deep tech. Portfolio: Spendesk, Refurbed, GoStudent.`, fit: `moderate`, url: `https://speedinvest.com` },
-  { name: `Techstars`, geography: `Global (Denver, US)`, region: `INT`, stage: `Seed / Accelerator`, check: `$220K standard`, thesis: `World's largest pre-seed accelerator. 3,700+ portfolio companies. Industry programs incl. media. Active in India.`, fit: `moderate`, url: `https://www.techstars.com/accelerators` },
-  { name: `Lightspeed India`, geography: `India / SEA / US`, region: `IN`, stage: `Seed → Growth`, check: `$1M–$15M`, thesis: `$500M+ India fund. Consumer, enterprise, health. Backed Oyo, Udaan, ShareChat. India-first but global reach.`, fit: `moderate`, url: `https://lsvp.com` },
-  { name: `Unicorn India Ventures`, geography: `India`, region: `IN`, stage: `Seed → Series A`, check: `Variable`, thesis: `IIT Madras anchor fund (₹600 crore). Bridges lab-to-market. Tech, AI, consumer. Active deployment.`, fit: `moderate`, url: `https://www.unicornivc.com` },
-  { name: `Nexus Venture Partners`, geography: `US + India`, region: `IN`, stage: `Seed → Series A`, check: `$250K–$10M`, thesis: `$700M Fund VIII (Dec 2025). Half for US AI, half for India consumer and fintech. 35 investments in 2025 alone.`, fit: `moderate`, url: `https://nexusvp.com` },
-  { name: `Precursor Ventures`, geography: `San Francisco, US`, region: `INT`, stage: `Pre-Seed / Seed`, check: `Up to $5M`, thesis: `Invests before product exists. People-first thesis. 400+ companies. $66M Fund V (Apr 2025). Backs first-time founders.`, fit: `moderate`, url: `https://precursorvc.com` },
-  { name: `100Unicorns / VCats`, geography: `India (Mumbai)`, region: `IN`, stage: `Seed / Accelerator`, check: `INR 6–50M`, thesis: `India's largest accelerator VC. $200M Fund II. 127 portfolio cos. VideoVerse exit (BlackRock-funded). Global Demo Days.`, fit: `moderate`, url: `https://100unicorns.in` },
-  { name: `DSG Consumer Partners`, geography: `India + SEA`, region: `IN`, stage: `Seed → Series A`, check: `$1M–$5M`, thesis: `Deepak Shahdadpuri. 60+ consumer brands. D2C focus. Backed Good Glamm Group, Mamaearth, Paper Boat.`, fit: `moderate`, url: `https://dsgcp.com` },
-  { name: `Saama Capital`, geography: `India (Bengaluru)`, region: `IN`, stage: `Seed → Series A`, check: `Variable`, thesis: `Consumer and retail focus. 91 portfolio companies. Backed BlueStone (IPO 2025), Snapdeal. Patient long-term India investor.`, fit: `moderate`, url: `https://saama.vc` },
-  { name: `Entrepreneur First (EF)`, geography: `Global (London / Singapore)`, region: `INT`, stage: `Pre-Seed / Talent`, check: `~$250K`, thesis: `Backs individuals before companies. Idea-to-funded in 12 weeks. Global portfolio across 8 cities. $3B+ portfolio value.`, fit: `moderate`, url: `https://joinef.com` },
-  { name: `RTP Global`, geography: `NYC / London / Mumbai`, region: `INT`, stage: `Seed → Series B`, check: `$1M–$15M`, thesis: `Borderless, 16 cities incl. Mumbai. AI, consumer, fintech. Active in India. Ex-founders with exits as GPs.`, fit: `moderate`, url: `https://rtp.global` },
-  { name: `Vertex Ventures SEA & India`, geography: `Singapore + India`, region: `SEA`, stage: `Seed → Series A`, check: `$1M–$10M`, thesis: `Temasek Holdings backed. AI, fintech, consumer. Active India vertical. Regional champion builder.`, fit: `moderate`, url: `https://vertex.vc` },
-  { name: `Quest Ventures`, geography: `Singapore`, region: `SEA`, stage: `Pre-Seed / Seed`, check: `$500K–$2M`, thesis: `Consumer internet and digital commerce in SEA. Backed ShopBack, Carousell. Pre-seed to seed. Fast decisions.`, fit: `moderate`, url: `https://questventures.vc` },
-  { name: `Info Edge Ventures`, geography: `India`, region: `IN`, stage: `Seed → Series A`, check: `$500K–$2M`, thesis: `Investment arm of Naukri.com/Info Edge. $100M fund. Consumer internet and SaaS. Backed Zomato early.`, fit: `moderate`, url: `https://infoedgeventures.com` },
-  { name: `Hustle Fund`, geography: `San Francisco, US`, region: `INT`, stage: `Pre-Seed`, check: `$25K–$500K`, thesis: `Pre-seed specialist. Responses within days. Consumer and tech. "Unglamorous hustle" thesis. Rolling open applications.`, fit: `moderate`, url: `https://www.hustlefund.vc` },
-  { name: `Alpha JWC Ventures`, geography: `Indonesia / SEA`, region: `SEA`, stage: `Seed → Series B`, check: `$1M–$5M`, thesis: `Indonesia-first, broader SEA. Consumer and fintech. Backed OVO, Julo, many SEA consumer leaders.`, fit: `moderate`, url: `https://www.alphajwc.com` },
-  { name: `IAN Fund`, geography: `India`, region: `IN`, stage: `Seed`, check: `$250K–$1.5M`, thesis: `Indian Angel Network's institutional arm. 200+ HNI angels. Sector-agnostic. Fast India-first decisions.`, fit: `moderate`, url: `https://www.ianfund.in` },
-  { name: `Z47 (ex-Matrix India)`, geography: `India`, region: `IN`, stage: `Seed → Series A`, check: `$500K–$5M`, thesis: `Rebranded from Matrix Partners India in 2024. Backed Razorpay, Ola, Country Delight. Consumer, fintech, B2B.`, fit: `moderate`, url: `https://z47.com` },
-  { name: `Gobi Ventures`, geography: `Hong Kong / Asia`, region: `INT`, stage: `Seed → Growth`, check: `$1M–$10M`, thesis: `17 funds, 380+ startups across Asia. AI, consumer, fintech. Active India and SEA presence. Asian consumer platform focus.`, fit: `moderate`, url: `https://gobivc.com` },
-  { name: `Artha India Ventures`, geography: `India`, region: `IN`, stage: `Seed`, check: `$250K–$500K`, thesis: `Angel network-backed seed fund. Consumer and fintech. 250+ investments. Emerging India consumer brands.`, fit: `moderate`, url: `https://arthaindia.com` },
-  { name: `Seedcamp`, geography: `London, UK (Europe)`, region: `INT`, stage: `Pre-Seed / Seed`, check: `€100K–€2M`, thesis: `Europe's leading early-stage fund. Backed Wise (TransferWise), Revolut, UiPath early. Broad tech mandate, global reach.`, fit: `moderate`, url: `https://seedcamp.com` },
-];
 
-/* ------------------------------------------------------------------ */
-/*  Static config                                                      */
-/* ------------------------------------------------------------------ */
-
-type TabId = "all" | Region | Fit;
-
-const TABS: { id: TabId; label: string }[] = [
-  { id: "all", label: `All ${FUNDS.length} Funds` },
-  { id: "IN", label: "India" },
-  { id: "INT", label: "International" },
-  { id: "SEA", label: "Singapore / SEA" },
-  { id: "strong", label: "Strong Fit" },
-  { id: "good", label: "Good Fit" },
-  { id: "moderate", label: "Moderate" },
-];
-
-const FIT_META: Record<Fit, { label: string }> = {
-  strong: { label: "Strong AGAR fit" },
-  good: { label: "Good fit" },
-  moderate: { label: "Moderate fit" },
-};
-
-const FIT_SECTION_COPY: Record<Fit, string> = {
-  strong: "Strong AGAR fit — AI-native consumer or media thesis",
-  good: "Good fit — AI or consumer tech focus",
-  moderate: "Moderate fit — broad tech, worth targeting",
-};
-
-const REGION_META: Record<Region, { label: string }> = {
-  IN: { label: "India" },
-  INT: { label: "International" },
-  SEA: { label: "SEA" },
-};
-
-/* ------------------------------------------------------------------ */
-/*  Small presentational pieces                                        */
-/* ------------------------------------------------------------------ */
-
-function FitBadge({ fit }: { fit: Fit }) {
-  return <span className={`ic-fitbadge ic-fitbadge--${fit}`}>{FIT_META[fit].label}</span>;
-}
-
-function RegionTag({ region }: { region: Region }) {
-  return <span className="ic-region">{REGION_META[region].label}</span>;
-}
-
-function ArrowIcon() {
+export default function InvestorDatabasePage() {
   return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" strokeLinejoin="miter" />
-    </svg>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/*  Main component                                                     */
-/* ------------------------------------------------------------------ */
-
-export default function InvestorDatabase() {
-  const [query, setQuery] = useState("");
-  const [tab, setTab] = useState<TabId>("all");
-
-  const metrics = useMemo(
-    () => [
-      { label: "Total Funds", value: FUNDS.length },
-      { label: "India", value: FUNDS.filter((f) => f.region === "IN").length },
-      { label: "International", value: FUNDS.filter((f) => f.region === "INT").length },
-      { label: "Singapore / SEA", value: FUNDS.filter((f) => f.region === "SEA").length },
-      { label: "Strong AGAR Fit", value: FUNDS.filter((f) => f.fit === "strong").length },
-    ],
-    []
-  );
-
-  const filtered = useMemo(() => {
-    let result = FUNDS;
-    if (tab === "IN" || tab === "INT" || tab === "SEA") {
-      result = result.filter((f) => f.region === tab);
-    } else if (tab !== "all") {
-      result = result.filter((f) => f.fit === tab);
-    }
-    const q = query.trim().toLowerCase();
-    if (q) {
-      result = result.filter((f) =>
-        `${f.name} ${f.geography} ${f.thesis} ${f.stage} ${f.check}`.toLowerCase().includes(q)
-      );
-    }
-    return result;
-  }, [tab, query]);
-
-  const grouped = useMemo(() => {
-    const buckets: Record<Fit, Fund[]> = { strong: [], good: [], moderate: [] };
-    filtered.forEach((f) => buckets[f.fit].push(f));
-    return buckets;
-  }, [filtered]);
-
-  const order: Fit[] = ["strong", "good", "moderate"];
-
-  return (
-    <div className="ic-root">
-      {/* ---------------------------------------------------------- */}
-      {/* Hero                                                        */}
-      {/* ---------------------------------------------------------- */}
-      <header className="ic-hero">
-        <p className="ic-eyebrow">Investor Dossier</p>
-        <h1 className="ic-title">The Investor Database</h1>
-        <p className="ic-subtitle">
-          {FUNDS.length} seed and pre-seed funds across India, SEA, and beyond — ranked by fit for AGAR.
-        </p>
-      </header>
-
-      {/* ---------------------------------------------------------- */}
-      {/* Stat panels                                                 */}
-      {/* ---------------------------------------------------------- */}
-      <div className="ic-stats">
-        {metrics.map((m) => (
-          <div className="ic-stat-panel" key={m.label}>
-            <span className="ic-stat-value">{m.value}</span>
-            <span className="ic-stat-label">{m.label}</span>
-          </div>
-        ))}
-      </div>
-
-      {/* ---------------------------------------------------------- */}
-      {/* Controls                                                    */}
-      {/* ---------------------------------------------------------- */}
-      <div className="ic-controls">
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by name, thesis, or geography"
-          className="ic-search"
-          aria-label="Search funds by name, thesis, or geography"
-        />
-        <div className="ic-pills" role="tablist" aria-label="Filter funds">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              role="tab"
-              aria-selected={tab === t.id}
-              className={`ic-pill${tab === t.id ? " is-active" : ""}`}
-              onClick={() => setTab(t.id)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="ic-legend">
-        {order.map((fit) => (
-          <div className="ic-legend-item" key={fit}>
-            <span className={`ic-legend-dot ic-legend-dot--${fit}`} />
-            {FIT_SECTION_COPY[fit]}
-          </div>
-        ))}
-      </div>
-
-      <p className="ic-count">
-        Showing {filtered.length} fund{filtered.length !== 1 ? "s" : ""}
-      </p>
-
-      {/* ---------------------------------------------------------- */}
-      {/* Results                                                     */}
-      {/* ---------------------------------------------------------- */}
-      {filtered.length === 0 ? (
-        <div className="ic-empty">
-          <p className="ic-empty-title">No results</p>
-          <p>No funds match your search. Try another term or filter.</p>
-        </div>
-      ) : (
-        order.map((fit) =>
-          grouped[fit].length === 0 ? null : (
-            <section key={fit} className="ic-section">
-              <div className="ic-banner">
-                <span>{FIT_SECTION_COPY[fit]}</span>
-              </div>
-              <div className="ic-grid">
-                {grouped[fit].map((fund) => (
-                  <article className="ic-card" key={fund.name}>
-                    <div className="ic-card-top">
-                      <h3 className="ic-card-name">{fund.name}</h3>
-                      <RegionTag region={fund.region} />
-                    </div>
-                    <FitBadge fit={fund.fit} />
-                    <div className="ic-card-meta">
-                      <span className="ic-meta-stage">{fund.stage}</span>
-                      <span className="ic-meta-check">{fund.check}</span>
-                    </div>
-                    <p className="ic-card-geo">{fund.geography}</p>
-                    <p className="ic-card-thesis">{fund.thesis}</p>
-                    <a
-                      className="ic-card-link"
-                      href={fund.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Visit site <ArrowIcon />
-                    </a>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )
-        )
-      )}
-
-      {/* ---------------------------------------------------------- */}
-      {/* Styles                                                      */}
-      {/* ---------------------------------------------------------- */}
-      <style jsx>{`
-        @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500;700&display=swap");
-
-        .ic-root {
-          --ink: #111111;
-          --paper: #ffffff;
-          --line: #111111;
-          --muted: #6b6b6b;
-          --hairline: #dcdcdc;
-          --panel: #fafafa;
-          font-family: "Roboto", "Segoe UI", sans-serif;
-          color: var(--ink);
-          background-color: var(--paper);
-          padding: 3rem 1.5rem 4rem;
-          max-width: 1280px;
-          margin: 0 auto;
-          border: 1px solid var(--line);
-        }
-
-        /* ---------- Hero ---------- */
-        .ic-hero {
-          border-bottom: 1px solid var(--line);
-          padding-bottom: 1.75rem;
-          margin-bottom: 2rem;
-        }
-        .ic-eyebrow {
-          font-family: "Roboto Mono", monospace;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          font-size: 0.7rem;
-          font-weight: 700;
-          color: var(--muted);
-          margin: 0 0 0.9rem;
-        }
-        .ic-title {
-          font-weight: 900;
-          letter-spacing: -0.01em;
-          font-size: clamp(2rem, 5vw, 3.25rem);
-          line-height: 1.05;
-          margin: 0 0 0.9rem;
-          color: var(--ink);
-        }
-        .ic-subtitle {
-          max-width: 620px;
-          font-size: 0.95rem;
-          font-weight: 400;
-          color: var(--muted);
-          margin: 0;
-          line-height: 1.55;
-        }
-
-        /* ---------- Stats ---------- */
-        .ic-stats {
-          display: grid;
-          grid-template-columns: repeat(5, 1fr);
-          gap: 0;
-          margin: 0 0 2rem;
-          border: 1px solid var(--line);
-        }
-        .ic-stat-panel {
-          background: var(--paper);
-          padding: 1rem 0.9rem;
-          text-align: left;
-          display: flex;
-          flex-direction: column;
-          gap: 3px;
-          border-right: 1px solid var(--line);
-        }
-        .ic-stat-panel:last-child {
-          border-right: none;
-        }
-        .ic-stat-value {
-          font-weight: 900;
-          font-size: 1.9rem;
-          line-height: 1;
-          color: var(--ink);
-        }
-        .ic-stat-label {
-          font-family: "Roboto Mono", monospace;
-          font-size: 0.62rem;
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-          color: var(--muted);
-        }
-
-        /* ---------- Controls ---------- */
-        .ic-controls {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-          align-items: center;
-          margin-bottom: 1rem;
-        }
-        .ic-search {
-          flex: 1;
-          min-width: 220px;
-          max-width: 340px;
-          font-family: "Roboto", sans-serif;
-          font-weight: 400;
-          font-size: 0.85rem;
-          padding: 0.6rem 0.9rem;
-          border: 1px solid var(--line);
-          border-radius: 0;
-          background: var(--paper);
-          outline: none;
-          color: var(--ink);
-        }
-        .ic-search::placeholder {
-          color: #9a9a9a;
-        }
-        .ic-search:focus-visible {
-          outline: 2px solid var(--ink);
-          outline-offset: 1px;
-        }
-        .ic-pills {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px;
-        }
-        .ic-pill {
-          font-family: "Roboto Mono", monospace;
-          font-weight: 500;
-          font-size: 0.68rem;
-          text-transform: uppercase;
-          letter-spacing: 0.03em;
-          background: var(--paper);
-          border: 1px solid var(--line);
-          border-radius: 0;
-          padding: 6px 12px;
-          cursor: pointer;
-          color: var(--ink);
-        }
-        .ic-pill:hover {
-          background: var(--panel);
-        }
-        .ic-pill.is-active {
-          background: var(--ink);
-          color: var(--paper);
-        }
-        .ic-pill:focus-visible {
-          outline: 2px solid var(--ink);
-          outline-offset: 2px;
-        }
-
-        /* ---------- Legend ---------- */
-        .ic-legend {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 18px;
-          margin-bottom: 0.6rem;
-        }
-        .ic-legend-item {
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          font-size: 0.7rem;
-          font-weight: 400;
-          color: var(--muted);
-        }
-        .ic-legend-dot {
-          width: 8px;
-          height: 8px;
-          border: 1px solid var(--ink);
-          flex-shrink: 0;
-        }
-        .ic-legend-dot--strong {
-          background: var(--ink);
-        }
-        .ic-legend-dot--good {
-          background: #808080;
-        }
-        .ic-legend-dot--moderate {
-          background: var(--paper);
-        }
-        .ic-count {
-          font-family: "Roboto Mono", monospace;
-          font-size: 0.7rem;
-          color: var(--muted);
-          margin: 0 0 1.4rem;
-        }
-
-        /* ---------- Sections ---------- */
-        .ic-section {
-          margin-bottom: 2rem;
-        }
-        .ic-banner {
-          border-top: 1px solid var(--line);
-          border-bottom: 1px solid var(--line);
-          padding: 0.55rem 0;
-          margin: 0 0 1.1rem;
-        }
-        .ic-banner span {
-          font-weight: 700;
-          letter-spacing: 0.01em;
-          font-size: 0.85rem;
-          text-transform: uppercase;
-          color: var(--ink);
-        }
-
-        .ic-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-          gap: 1px;
-          background: var(--hairline);
-          border: 1px solid var(--hairline);
-        }
-
-        /* ---------- Card ---------- */
-        .ic-card {
-          position: relative;
-          background: var(--paper);
-          border: none;
-          border-radius: 0;
-          padding: 1.1rem 1.1rem 1rem;
-          display: flex;
-          flex-direction: column;
-          gap: 7px;
-        }
-        .ic-card:hover {
-          background: var(--panel);
-        }
-
-        .ic-card-top {
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-start;
-          gap: 8px;
-        }
-        .ic-card-name {
-          font-weight: 700;
-          font-size: 1rem;
-          line-height: 1.2;
-          margin: 0;
-          letter-spacing: -0.005em;
-        }
-        .ic-region {
-          flex-shrink: 0;
-          font-family: "Roboto Mono", monospace;
-          font-size: 0.58rem;
-          font-weight: 500;
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
-          color: var(--muted);
-          border: 1px solid var(--line);
-          padding: 2px 7px;
-          white-space: nowrap;
-        }
-
-        .ic-fitbadge {
-          align-self: flex-start;
-          font-family: "Roboto Mono", monospace;
-          font-size: 0.58rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
-          padding: 2px 7px;
-          border: 1px solid var(--ink);
-        }
-        .ic-fitbadge--strong {
-          background: var(--ink);
-          color: var(--paper);
-        }
-        .ic-fitbadge--good {
-          background: #808080;
-          color: var(--paper);
-          border-color: #808080;
-        }
-        .ic-fitbadge--moderate {
-          background: var(--paper);
-          color: var(--ink);
-        }
-
-        .ic-card-meta {
-          display: flex;
-          gap: 8px;
-          flex-wrap: wrap;
-          align-items: baseline;
-        }
-        .ic-meta-stage {
-          font-size: 0.68rem;
-          font-weight: 500;
-          color: var(--ink);
-          border-bottom: 1px solid var(--line);
-          padding-bottom: 1px;
-        }
-        .ic-meta-check {
-          font-family: "Roboto Mono", monospace;
-          font-size: 0.68rem;
-          color: var(--muted);
-        }
-        .ic-card-geo {
-          font-size: 0.72rem;
-          font-weight: 500;
-          color: var(--muted);
-          margin: 0;
-        }
-        .ic-card-thesis {
-          font-size: 0.8rem;
-          line-height: 1.5;
-          margin: 0;
-          color: #333333;
-          display: -webkit-box;
-          -webkit-line-clamp: 3;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-        .ic-card-link {
-          margin-top: auto;
-          padding-top: 6px;
-          align-self: flex-start;
-          display: inline-flex;
-          align-items: center;
-          gap: 4px;
-          font-family: "Roboto", sans-serif;
-          font-weight: 500;
-          font-size: 0.76rem;
-          color: var(--ink);
-          text-decoration: none;
-          border-bottom: 1px solid var(--ink);
-        }
-        .ic-card-link:hover {
-          opacity: 0.6;
-        }
-
-        /* ---------- Empty state ---------- */
-        .ic-empty {
-          text-align: left;
-          padding: 3rem 0;
-          border-top: 1px solid var(--line);
-        }
-        .ic-empty-title {
-          font-weight: 700;
-          font-size: 1.1rem;
-          margin: 0 0 0.4rem;
-        }
-        .ic-empty p {
-          font-weight: 400;
-          color: var(--muted);
-          margin: 0;
-        }
-
-        /* ---------- Responsive ---------- */
-        @media (max-width: 720px) {
-          .ic-stats {
-            grid-template-columns: repeat(2, 1fr);
-          }
-          .ic-stat-panel {
-            border-bottom: 1px solid var(--line);
-          }
-          .ic-root {
-            padding: 2rem 1rem 3rem;
-          }
-        }
-        @media (max-width: 420px) {
-          .ic-stats {
-            grid-template-columns: 1fr 1fr;
-          }
-        }
-      `}</style>
-    </div>
-  );
+    <main className="min-h-screen bg-background text-foreground">
+      <Navigation />
+      <InvestorDatabase />
+      <Footer />
+    </main>
+  )
 }

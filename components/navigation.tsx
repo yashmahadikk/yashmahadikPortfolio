@@ -36,9 +36,7 @@ export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
   const [isExploreOpen, setIsExploreOpen] = useState(false)
   const exploreTriggerRef = useRef<HTMLButtonElement>(null)
-  const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null)
   const stickyMenuTriggerRef = useRef<HTMLButtonElement>(null)
-  const menuOriginRef = useRef<"header" | "sticky">("header")
   const pathname = usePathname()
 
   useEffect(() => {
@@ -51,18 +49,14 @@ export function Navigation() {
   const linkClass = (active: boolean) =>
     `min-h-11 inline-flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${active ? "text-foreground underline decoration-2 underline-offset-8" : "text-muted-foreground hover:text-foreground"}`
 
-  const toggleMobileMenu = (origin: "header" | "sticky") => {
-    if (!isOpen) menuOriginRef.current = origin
+  const toggleMobileMenu = () => {
     setIsOpen((open) => !open)
   }
 
   const closeOnEscape = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === "Escape") {
       if (isExploreOpen) exploreTriggerRef.current?.focus()
-      else if (isOpen) {
-        const trigger = menuOriginRef.current === "sticky" ? stickyMenuTriggerRef : mobileMenuTriggerRef
-        trigger.current?.focus()
-      }
+      else if (isOpen) stickyMenuTriggerRef.current?.focus()
       setIsExploreOpen(false)
       setIsOpen(false)
     }
@@ -114,17 +108,6 @@ export function Navigation() {
 
           <div className="flex items-center gap-1 lg:hidden">
             <ThemeToggle />
-            <button
-              type="button"
-              ref={mobileMenuTriggerRef}
-              aria-controls={isOpen ? "mobile-navigation" : undefined}
-              aria-expanded={isOpen}
-              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-              onClick={() => toggleMobileMenu("header")}
-              className="inline-flex size-11 items-center justify-center rounded text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {isOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
-            </button>
           </div>
         </nav>
 
@@ -147,7 +130,7 @@ export function Navigation() {
             aria-controls={isOpen ? "mobile-navigation" : undefined}
             aria-expanded={isOpen}
             aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-            onClick={() => toggleMobileMenu("sticky")}
+            onClick={toggleMobileMenu}
             className="inline-flex size-11 items-center justify-center rounded text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}

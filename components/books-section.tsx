@@ -40,6 +40,7 @@ import {
 } from "lucide-react"
 
 import { createClient } from "@/lib/supabase/client"
+import { ScrollCue } from "@/components/scroll-cue"
 
 /* =========================================================
    TYPES
@@ -354,6 +355,7 @@ function BooksHero() {
           <BookshelfIllustration />
         </div>
       </div>
+      <ScrollCue href="#bookshelf" label="bookshelf" />
     </section>
   )
 }

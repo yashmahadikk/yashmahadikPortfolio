@@ -16,6 +16,7 @@ import {
 
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { ScrollCue } from "@/components/scroll-cue"
 import { createClient } from "@/lib/supabase/client"
 
 /*
@@ -927,6 +928,7 @@ function BlogHero() {
           <JournalIllustration />
         </div>
       </div>
+      <ScrollCue href="#blog-articles" label="blog articles" />
     </section>
   )
 }
@@ -1138,7 +1140,7 @@ export default function BlogPage() {
               SEARCH
           ============================================== */}
 
-          <div className="relative mb-5">
+          <div id="blog-articles" className="relative mb-5 scroll-mt-24">
             <Search
               size={17}
               className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"

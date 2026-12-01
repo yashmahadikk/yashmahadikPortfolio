@@ -20,6 +20,7 @@ export interface CaseStudyEntry {
   categories?: string[]
   coverImage?: string
   coverImageAlt?: string
+  coverImageFit?: "contain" | "cover"
   featured?: boolean
   featuredRank?: number
   pptLink?: string
@@ -360,6 +361,23 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Proposed retention investigation",
     evidenceNote: "No live-user activity, retention results, transcripts, or private deployment details are disclosed.",
     categories: ["research", "voice", "privacy"],
+  },
+  {
+    id: "wispr-flow-gtm",
+    title: "The microphone was already there",
+    description: "How Wispr Flow turns voice input into a habit, and why desktop, mobile, creators and one subscription belong in the same GTM story.",
+    category: "strategy-essay",
+    categoryLabel: "Strategy essay",
+    bgColor: "bg-slate-50",
+    link: "/case-studies/wispr-flow-gtm",
+    contentClassification: "Strategy essay",
+    contentType: "Strategy essay",
+    projectStage: "Independent product and go-to-market analysis",
+    evidenceNote: "Public product and campaign evidence with strategic interpretation; no internal attribution, revenue, retention, or campaign-spend data is claimed.",
+    categories: ["voice", "go-to-market", "product-strategy"],
+    coverImage: "/illustrations/wispr-flow-hero.svg",
+    coverImageAlt: "Speech waveform becomes structured writing on a desktop and phone",
+    coverImageFit: "contain",
   },
 ]
 

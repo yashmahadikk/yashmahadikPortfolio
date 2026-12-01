@@ -149,6 +149,8 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Product analysis and experiment proposal",
     evidenceNote: "Traffic and conversion assumptions are not verified audience measurements; proposed tests are unrun.",
     categories: ["media", "subscriptions", "experimentation"],
+    featured: true,
+    featuredRank: 4,
   },
   {
     id: "swiggy",
@@ -163,6 +165,8 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Product analysis and experiment proposal",
     evidenceNote: "Research percentages lack full sample and method details; no causal GOV lift is claimed.",
     categories: ["marketplace", "reviews", "trust"],
+    featured: true,
+    featuredRank: 5,
   },
   {
     id: "netflix",
@@ -290,8 +294,6 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Product decision and evaluation design",
     evidenceNote: "97% is a project target; no benchmark or production-index access is claimed.",
     categories: ["saleshandy", "data-quality", "evaluation"],
-    featured: true,
-    featuredRank: 3,
     prototypeUrl: "https://emaillookup.vercel.app",
     prdUrl: "/work/saleshandy-email-lookup/prd",
   },
@@ -308,8 +310,6 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Retrospective; dates and outcome evidence limited to existing project materials",
     evidenceNote: "The shutdown rationale is author-reported; pilot percentages are not treated as verified outcomes.",
     categories: ["sprintup", "founder-learning", "ai"],
-    featured: true,
-    featuredRank: 5,
     prdUrl: "/case-studies/sprintup",
     relatedSlugs: ["sprintup"],
   },
@@ -342,8 +342,6 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Product design and PRD; shipped status not assumed",
     evidenceNote: "Import/matching are described as free in the current product brief; no activation lift is claimed.",
     categories: ["saleshandy", "csv", "activation"],
-    featured: true,
-    featuredRank: 4,
     prototypeUrl: "https://csvelf.vercel.app",
     prdUrl: "/work/saleshandy-import-list/prd",
     relatedSlugs: ["email-lookup-confidence"],
@@ -378,6 +376,8 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     coverImage: "/illustrations/wispr-flow-hero.svg",
     coverImageAlt: "Speech waveform becomes structured writing on a desktop and phone",
     coverImageFit: "contain",
+    featured: true,
+    featuredRank: 3,
   },
 ]
 

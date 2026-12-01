@@ -1,7 +1,12 @@
+import Image from "next/image"
+
 type HomePortfolioCoverProps = {
   id: string
   title: string
   compact?: boolean
+  coverImage?: string
+  coverImageAlt?: string
+  coverImageFit?: "contain" | "cover"
 }
 
 const workAccents: Record<string, string> = {
@@ -14,6 +19,10 @@ const studyIdentities: Record<string, { color: string; visual: string }> = {
   "amazon-prime": { color: "#819BB8", visual: "streaming" },
   sprintup: { color: "#B5A078", visual: "voice" },
   "electronic-soundbook": { color: "#83A6A5", visual: "soundbook" },
+  "the-hindu": { color: "#B88A83", visual: "subscription" },
+  swiggy: { color: "#C79A76", visual: "reviews" },
+  instamart: { color: "#C79A76", visual: "pickup" },
+  "wispr-flow-gtm": { color: "#202D27", visual: "voice" },
 }
 
 function BrowserFrame({ title }: { title: string }) {
@@ -149,6 +158,40 @@ function StudyArtwork({ id, color }: { id: string; color: string }) {
     )
   }
 
+  if (id === "the-hindu") {
+    return (
+      <g>
+        {["Monthly visitors", "Engaged readers", "Paywall exposure", "Subscribers"].map((label, i) => {
+          const width = 270 - i * 57
+          return <StudyNode key={label} x={(360 - width) / 2} y={12 + i * 37} w={width} h={29} label={label} color={color} />
+        })}
+        <text x="180" y="181" textAnchor="middle" fontSize="8" letterSpacing="1.3" fill="currentColor" opacity=".6">CONCEPTUAL SUBSCRIPTION FUNNEL</text>
+      </g>
+    )
+  }
+
+  if (id === "swiggy") {
+    return (
+      <g>
+        <StudyFrame title="Customer reviews" />
+        {[0, 1].map((i) => (
+          <g key={i}>
+            <circle cx="34" cy={58 + i * 50} r="9" fill={color} opacity=".4" />
+            <text x="50" y={60 + i * 50} fontSize="13" fill={color}>★★★★★</text>
+            <TextLines x={50} y={70 + i * 50} width={145} />
+          </g>
+        ))}
+        <Connection d="M218 90 H242" color={color} />
+        {["Review quality", "Customer trust", "Conversion"].map((label, i) => (
+          <g key={label}>
+            <StudyNode x={242} y={24 + i * 48} w={108} label={label} color={color} />
+            {i < 2 && <Connection d={`M296 ${56 + i * 48} V${72 + i * 48}`} color={color} />}
+          </g>
+        ))}
+      </g>
+    )
+  }
+
   if (id === "sprintup") {
     return (
       <g>
@@ -196,9 +239,33 @@ function StudyArtwork({ id, color }: { id: string; color: string }) {
   )
 }
 
-export function HomePortfolioCover({ id, title, compact = false }: HomePortfolioCoverProps) {
+export function HomePortfolioCover({
+  id,
+  title,
+  compact = false,
+  coverImage,
+  coverImageAlt,
+  coverImageFit = "cover",
+}: HomePortfolioCoverProps) {
   const workAccent = workAccents[id]
   const study = studyIdentities[id]
+
+  if (coverImage) {
+    return (
+      <div
+        className={`relative isolate flex w-full items-center justify-center overflow-hidden border-b border-border ${compact ? "aspect-[4/3] w-20 shrink-0 rounded-sm border" : "aspect-[1.85/1]"}`}
+        style={{ backgroundColor: `${study?.color ?? "#9A9A9A"}16` }}
+      >
+        <Image
+          src={coverImage}
+          alt={coverImageAlt || `Cover image for ${title}`}
+          fill
+          sizes={compact ? "80px" : "(max-width: 768px) 100vw, 50vw"}
+          className={`${coverImageFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transform-none`}
+        />
+      </div>
+    )
+  }
 
   if (workAccent) {
     return (

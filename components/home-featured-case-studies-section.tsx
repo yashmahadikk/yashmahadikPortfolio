@@ -30,7 +30,13 @@ export function HomeFeaturedCaseStudiesSection() {
                   onClick={trackClick}
                   className={`${study.bgColor} dark:bg-card group flex h-full flex-col overflow-hidden rounded-md border border-border transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2`}
                 >
-                  <HomePortfolioCover id={study.id} title={study.title} />
+                  <HomePortfolioCover
+                    id={study.id}
+                    title={study.title}
+                    coverImage={study.coverImage}
+                    coverImageAlt={study.coverImageAlt}
+                    coverImageFit={study.coverImageFit}
+                  />
                   <div className="flex flex-1 flex-col p-4 lg:p-6">
                     <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:mb-3">{study.categoryLabel}</p>
                     <h3 className="mb-2 text-xl font-serif leading-snug text-foreground transition-colors group-hover:text-primary lg:mb-3 lg:text-2xl">{study.title}</h3>
@@ -54,7 +60,14 @@ export function HomeFeaturedCaseStudiesSection() {
                   onClick={trackClick}
                   className="group flex min-h-20 items-center justify-between gap-4 border-b border-border py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
                 >
-                  <HomePortfolioCover id={study.id} title={study.title} compact />
+                  <HomePortfolioCover
+                    id={study.id}
+                    title={study.title}
+                    coverImage={study.coverImage}
+                    coverImageAlt={study.coverImageAlt}
+                    coverImageFit={study.coverImageFit}
+                    compact
+                  />
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{study.categoryLabel}</span>
                     <span className="text-base font-serif leading-snug text-foreground group-hover:text-primary">{study.title}</span>
@@ -66,7 +79,13 @@ export function HomeFeaturedCaseStudiesSection() {
                   onClick={trackClick}
                   className={`${study.bgColor} dark:bg-card group hidden h-full flex-col overflow-hidden rounded-md border border-border transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:flex`}
                 >
-                  <HomePortfolioCover id={study.id} title={study.title} />
+                  <HomePortfolioCover
+                    id={study.id}
+                    title={study.title}
+                    coverImage={study.coverImage}
+                    coverImageAlt={study.coverImageAlt}
+                    coverImageFit={study.coverImageFit}
+                  />
                   <div className="flex flex-1 flex-col p-6">
                     <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{study.categoryLabel}</p>
                     <h3 className="mb-3 text-2xl font-serif leading-snug text-foreground transition-colors group-hover:text-primary">{study.title}</h3>

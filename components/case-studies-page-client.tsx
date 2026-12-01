@@ -1788,8 +1788,10 @@ function StudyIllustration({
 
 function StudyVisual({
   study,
+  priority = false,
 }: {
   study: CaseStudyEntry
+  priority?: boolean
 }) {
   const identity = getIdentity(study)
 
@@ -1806,6 +1808,7 @@ function StudyVisual({
           alt={study.coverImageAlt || `Cover image for ${study.title}`}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
+          priority={priority}
           className="object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transform-none"
         />
       ) : (
@@ -1863,8 +1866,10 @@ function trackStudy(study: CaseStudyEntry) {
 
 function StudyCard({
   study,
+  priority = false,
 }: {
   study: CaseStudyEntry
+  priority?: boolean
 }) {
   const identity = getIdentity(study)
 
@@ -1879,7 +1884,7 @@ function StudyCard({
 
         {/* Every case study has a visual cover. */}
 
-        <StudyVisual study={study} />
+        <StudyVisual study={study} priority={priority} />
 
         <div className="flex flex-1 flex-col pt-4">
 
@@ -2135,6 +2140,7 @@ function FeaturedResearch({
           <StudyCard
             key={study.link}
             study={study}
+            priority={study.id === "instamart-pickup"}
           />
         ))}
 

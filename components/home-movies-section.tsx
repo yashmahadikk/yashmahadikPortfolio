@@ -10,10 +10,20 @@ interface Movie {
   title: string
   url: string
   rating: string
-  genre: string
+  genre: string | string[] | null
   photo_url: string
   my_thoughts: string
   status: string
+}
+
+function getMovieGenres(genre: Movie['genre']): string[] {
+  const genres = Array.isArray(genre)
+    ? genre
+    : typeof genre === 'string'
+      ? genre.split(',')
+      : []
+
+  return [...new Set(genres.map((value) => value.trim()).filter(Boolean))]
 }
 
 export function HomeMoviesSection() {
@@ -167,11 +177,11 @@ export function HomeMoviesSection() {
                   </div>
 
                   {/* Genres */}
-                  {movie.genre && movie.genre.length > 0 && (
+                  {getMovieGenres(movie.genre).length > 0 && (
                     <div className="flex flex-wrap gap-2 mb-3">
-                      {movie.genre.map(g => (
-                        <span key={g} className="text-xs px-2.5 py-1 bg-muted text-muted-foreground rounded-full">
-                          {g}
+                      {getMovieGenres(movie.genre).map((genre) => (
+                        <span key={genre} className="text-xs px-2.5 py-1 bg-muted text-muted-foreground rounded-full">
+                          {genre}
                         </span>
                       ))}
                     </div>

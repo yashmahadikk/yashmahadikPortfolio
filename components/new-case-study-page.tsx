@@ -56,7 +56,7 @@ export function NewCaseStudyPage({ study }: { study: NewCaseStudy }) {
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-primary">{study.contentType} · {study.projectStage}</p>
             <h1 className="max-w-4xl text-balance font-serif text-4xl leading-tight tracking-tight sm:text-5xl lg:text-6xl">{study.title}</h1>
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">{study.description}</p>
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">Evidence boundary:</span> {study.evidenceNote}</p>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">Evidence boundary:</span>{" "}{study.evidenceNote}</p>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
               {study.references.map((reference) => <a key={reference.href} href={reference.href} target={reference.href.startsWith("http") ? "_blank" : undefined} rel={reference.href.startsWith("http") ? "noopener noreferrer" : undefined} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{reference.label}<ArrowUpRight aria-hidden="true" size={15} /></a>)}
             </div>

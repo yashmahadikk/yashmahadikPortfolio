@@ -1,0 +1,32 @@
+-- Review notes for the content migration handoff. This file performs no writes.
+--
+-- Database access status: Supabase integration reported connected, but its live
+-- schema snapshot failed and the Supabase SQL MCP tool was not discoverable in
+-- this session. Do not apply the guarded metadata migration to production until
+-- the schema, intended database, unique slug key, publication policies, and
+-- current record timestamps/values have been reviewed.
+--
+-- Source contract: case-study article bodies are route components; the checked-in
+-- lib/case-study-data.ts manifest is now the canonical source for published
+-- archive metadata and route visibility. The archive no longer fetches and
+-- client-merges case_studies, which previously caused old database titles to
+-- replace corrected titles after first render.
+--
+-- Forward migration scope: update title, description, category, and featured for
+-- exactly the 17 pre-existing slugs. It leaves stable IDs, deck/prototype URLs,
+-- relations, publication flags, and other columns untouched. It captures exact
+-- prior metadata in a restricted backup table for rollback.
+--
+-- New routes: the five new slugs are in the checked-in manifest and generated
+-- as static route params. Their database records are intentionally not inserted
+-- here because the required insert fields/defaults, publication state, and
+-- unique slug constraint could not be verified. The preflight file reports
+-- existing/missing rows; prepare a separate idempotent insert/upsert only after
+-- a live schema review. No live database write was made in this session.
+--
+-- Arithmetic discrepancy to confirm with the author: the supplied prompt says
+-- 148,000 purchasers x INR 2,400 = INR 35.52 crore GMV, then reports 15% as
+-- INR 53.28 lakh. The multiplication is INR 53,280,000 = INR 5.328 crore
+-- (INR 532.8 lakh), not INR 53.28 lakh. The CRED page displays the arithmetic
+-- result and flags the input inconsistency; confirm the intended commission rate
+-- or source before treating it as a business case.

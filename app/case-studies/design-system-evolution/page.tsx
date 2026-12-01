@@ -4,9 +4,9 @@ import { Footer } from "@/components/footer"
 import { Navigation } from "@/components/navigation"
 
 export const metadata = {
-  title: "Design System Evolution | Yash Mahadik",
+  title: "Design systems as an internal product: adoption, governance, and trust | Yash Mahadik",
   description:
-    "A detailed case study on evolving a fragmented UI kit into trusted product infrastructure through strategy, governance, adoption, and measurable outcomes.",
+    "An illustrative operating-model proposal for measuring design/code parity, accessibility, adoption, ownership, and migration cost without claiming client outcomes.",
 }
 
 const contents = [
@@ -62,7 +62,7 @@ export default function DesignSystemEvolutionPage() {
           <div>
             <p className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-primary">Design systems / Product infrastructure</p>
             <h1 className="max-w-4xl text-balance font-serif text-4xl leading-tight tracking-tight md:text-6xl">
-              Design System Evolution: From UI Kit to Product Infrastructure
+              Design systems as an internal product: adoption, governance, and trust
             </h1>
             <p className="mt-7 max-w-3xl text-lg leading-relaxed text-muted-foreground">
               A design system is not a folder of reusable buttons. It is a product shared by designers and engineers, with users, service expectations, adoption barriers, and a roadmap of its own. This case study lays out how to evolve a useful-but-fragmented component library into dependable infrastructure without turning governance into a bottleneck.
@@ -104,6 +104,11 @@ export default function DesignSystemEvolutionPage() {
               <Point title="Interview across the contribution loop">Talk with frequent adopters, occasional users, maintainers, and teams who have opted out. Ask for the last time the system blocked progress. Distinguish a missing component from poor documentation, a release delay, an accessibility gap, or an unresponsive review process.</Point>
               <Point title="Trace the cost of inconsistency">Use small, observable samples: duplicated component variants, design-to-code mismatches, defect patterns, review comments, and time spent rebuilding common flows. Avoid broad claims about productivity until a baseline and measurement method are agreed.</Point>
               <p>The output is a service blueprint: discover a pattern, decide whether it belongs in the system, design and implement it, review it, release it, and support it in products. Every handoff that has no owner or predictable turnaround is a potential adoption failure.</p>
+              <div className="border-y border-border py-5">
+                <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">Illustrative worked example · form validation</p>
+                <p>A hypothetical organization has three validation patterns: errors appear only after submit, inline while typing, or on field blur. Audit each against keyboard use, screen-reader announcement, correction path, design/code parity, and local overrides. A shared pattern should be adopted only if it serves the important flows; an exception should record its rationale, owner, and review date, then be retired or renewed deliberately.</p>
+              </div>
+              <p>For each sampled component, record whether it is supported, whether design and code match, accessibility findings, eligible usage, local overrides, owner, and migration cost. Package downloads are not adoption; adoption is the share of eligible work using a supported pattern.</p>
             </Section>
 
             <Section id="north-star" eyebrow="03 / North star" title="Make the reliable path the easiest path.">

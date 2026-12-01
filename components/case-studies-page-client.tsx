@@ -1,7 +1,7 @@
 
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 
 import Link from "next/link"
 import Image from "next/image"
@@ -22,7 +22,6 @@ import {
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 
-import { createClient } from "@/lib/supabase/client"
 import { trackPortfolioEvent } from "@/lib/portfolio-analytics"
 
 import {
@@ -35,66 +34,12 @@ import {
 ========================================== */
 
 const categories = [
-  {
-    id: "all",
-    label: "All studies",
-    aliases: [],
-    color: "#929B98",
-  },
-  {
-    id: "hypotheses",
-    label: "Feature Hypotheses",
-    aliases: ["feature-hypothesis", "feature-hypotheses"],
-    color: "#B5A078",
-  },
-  {
-    id: "teardowns",
-    label: "Product Teardowns",
-    aliases: ["product-teardown", "product-teardowns"],
-    color: "#A395B3",
-  },
-  {
-    id: "design",
-    label: "Wireframing & Design",
-    aliases: [
-      "wireframing",
-      "wireframing-design",
-      "wireframing-and-design",
-    ],
-    color: "#819BB8",
-  },
-  {
-    id: "strategy",
-    label: "Product Strategy",
-    aliases: [
-      "prd",
-      "product-strategy",
-      "strategy",
-      "go-to-market",
-    ],
-    color: "#B5A078",
-  },
-  {
-    id: "analytics",
-    label: "Data & Analytics",
-    aliases: ["data-analytics", "analytics"],
-    color: "#86A397",
-  },
-  {
-    id: "market",
-    label: "Market Analysis",
-    aliases: ["market-analysis", "market-case-study"],
-    color: "#A395B3",
-  },
-  {
-    id: "development",
-    label: "New Product Development",
-    aliases: [
-      "new-product-development",
-      "product-journey",
-    ],
-    color: "#83A6A5",
-  },
+  { id: "all", label: "All studies", aliases: [], color: "#929B98" },
+  { id: "product-work", label: "Product work", aliases: ["product-work"], color: "#819BB8" },
+  { id: "independent-research", label: "Independent research", aliases: ["independent-research"], color: "#86A397" },
+  { id: "product-concept", label: "Product concepts", aliases: ["product-concept"], color: "#B5A078" },
+  { id: "retrospective", label: "Retrospectives", aliases: ["retrospective"], color: "#A395B3" },
+  { id: "strategy-essay", label: "Strategy essays", aliases: ["strategy-essay"], color: "#83A6A5" },
 ]
 
 function normalize(value: string) {
@@ -109,100 +54,16 @@ function normalizeRoute(route: string) {
 }
 
 function getCategory(study: CaseStudyEntry) {
-  const category = normalize(study.category)
+  const category = normalize(study.contentType || study.category)
 
   return (
-    categories.find((item) =>
-      item.aliases.includes(category)
-    )?.id || `other:${category}`
+    categories.find((item) => item.aliases.includes(category))?.id ||
+    `other:${category}`
   )
 }
 
 function getCategories(study: CaseStudyEntry) {
-  return Array.from(new Set([getCategory(study), ...(study.categories || [])]))
-}
-
-function getCategoryLabel(category: string) {
-  return (
-    categories.find((item) =>
-      item.aliases.includes(normalize(category))
-    )?.label ||
-    category ||
-    "Case Study"
-  )
-}
-
-/* ==========================================
-   SUPABASE DATA NORMALIZATION
-========================================== */
-
-function normalizeDatabaseStudy(
-  row: Record<string, unknown>
-): CaseStudyEntry | null {
-  const title =
-    typeof row.title === "string"
-      ? row.title.trim()
-      : ""
-
-  const slug =
-    typeof row.slug === "string"
-      ? row.slug.trim()
-      : ""
-
-  const description =
-    typeof row.description === "string"
-      ? row.description
-      : ""
-
-  const category =
-    typeof row.category === "string"
-      ? row.category
-      : ""
-
-  const storedLink =
-    typeof row.link === "string"
-      ? row.link
-      : typeof row.route === "string"
-        ? row.route
-        : ""
-
-  const link = storedLink.startsWith("/case-studies/")
-    ? storedLink.replace(/\/+$/, "")
-    : slug
-      ? `/case-studies/${slug}`
-      : ""
-
-  if (!title || !link) return null
-
-  if (
-    row.is_published === false ||
-    row.published === false ||
-    ["draft", "unpublished"].includes(
-      String(row.status ?? "").trim().toLowerCase()
-    )
-  ) {
-    return null
-  }
-
-  return {
-    id: slug || link.split("/").at(-1) || String(row.id),
-    title,
-    description,
-    category,
-    categoryLabel: getCategoryLabel(category),
-    bgColor: "bg-slate-50",
-    link,
-    contentClassification: getCategoryLabel(category),
-
-    ...(typeof row.featured === "boolean"
-      ? { featured: row.featured }
-      : {}),
-
-    ...(typeof row.ppt_link === "string" &&
-    /^https?:\/\//i.test(row.ppt_link)
-      ? { pptLink: row.ppt_link }
-      : {}),
-  }
+  return [getCategory(study)]
 }
 
 /* ==========================================
@@ -1927,8 +1788,10 @@ function StudyIllustration({
 
 function StudyVisual({
   study,
+  priority = false,
 }: {
   study: CaseStudyEntry
+  priority?: boolean
 }) {
   const identity = getIdentity(study)
 
@@ -1945,6 +1808,7 @@ function StudyVisual({
           alt={study.coverImageAlt || `Cover image for ${study.title}`}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
+          priority={priority}
           className="object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transform-none"
         />
       ) : (
@@ -2002,8 +1866,10 @@ function trackStudy(study: CaseStudyEntry) {
 
 function StudyCard({
   study,
+  priority = false,
 }: {
   study: CaseStudyEntry
+  priority?: boolean
 }) {
   const identity = getIdentity(study)
 
@@ -2018,7 +1884,7 @@ function StudyCard({
 
         {/* Every case study has a visual cover. */}
 
-        <StudyVisual study={study} />
+        <StudyVisual study={study} priority={priority} />
 
         <div className="flex flex-1 flex-col pt-4">
 
@@ -2086,8 +1952,7 @@ function StudyRow({
         <div className="min-w-0">
 
           <p className="mb-2 text-[10px] uppercase tracking-widest text-muted-foreground">
-            {identity.name && `${identity.name} / `}
-            {study.categoryLabel}
+            {study.contentType}
           </p>
 
           <h3 className="font-serif text-xl leading-snug group-hover:text-primary lg:text-[27px]">
@@ -2096,6 +1961,10 @@ function StudyRow({
 
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
             {study.description}
+          </p>
+
+          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+            {study.evidenceNote}
           </p>
 
           <span className="mt-2 inline-flex items-center gap-2 text-sm lg:hidden">
@@ -2271,6 +2140,7 @@ function FeaturedResearch({
           <StudyCard
             key={study.link}
             study={study}
+            priority={study.id === "instamart-pickup"}
           />
         ))}
 
@@ -2294,6 +2164,10 @@ const processStudy: CaseStudyEntry = {
   categoryLabel: "Personal Process",
   bgColor: "bg-indigo-50",
   link: "/case-studies/how-i-work",
+  contentClassification: "Strategy essay",
+  contentType: "Strategy essay",
+  projectStage: "Personal methodology",
+  evidenceNote: "Process guidance based on the published work-method guide.",
 }
 
 function HowIWork() {
@@ -2421,6 +2295,10 @@ function ResearchArchive({
         study.description,
         study.categoryLabel,
         study.contentClassification,
+        study.contentType,
+        study.projectStage,
+        study.evidenceNote,
+        ...(study.categories || []),
         getIdentity(study).name,
       ]
         .filter(Boolean)
@@ -2773,111 +2651,13 @@ function Conclusion() {
 /* ==========================================
    MAIN CASE STUDIES PAGE
 
-   Self-contained implementation.
-   Static entries are immediately visible.
-   Supabase entries are merged dynamically.
+   The checked-in manifest is the canonical source for published case-study
+   metadata and route availability. Database synchronization is prepared as
+   a separate reviewable migration.
 ========================================== */
 
 export function CaseStudiesPageClient() {
-  const [studies, setStudies] = useState<CaseStudyEntry[]>(
-    [...caseStudyEntries]
-  )
-
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
-  const [retry, setRetry] = useState(0)
-
-  useEffect(() => {
-    let cancelled = false
-
-    async function fetchStudies() {
-      setLoading(true)
-      setError(false)
-
-      try {
-        const supabase = createClient()
-
-        const records: Record<string, unknown>[] = []
-
-        const batchSize = 200
-        let offset = 0
-
-        while (true) {
-          const { data, error } = await supabase
-            .from("case_studies")
-            .select("*")
-            .order("created_at", { ascending: false })
-            .order("id", { ascending: true })
-            .range(offset, offset + batchSize - 1)
-
-          if (error) throw error
-          if (cancelled) return
-
-          const batch =
-            (data || []) as Record<string, unknown>[]
-
-          records.push(...batch)
-
-          if (batch.length < batchSize) break
-
-          offset += batchSize
-        }
-
-        const merged = new Map(
-          caseStudyEntries.map((study) => [
-            normalizeRoute(study.link),
-            study,
-          ])
-        )
-
-        for (const row of records) {
-          const study = normalizeDatabaseStudy(row)
-
-          if (!study) continue
-
-          const key = normalizeRoute(study.link)
-          const original = merged.get(key)
-
-          merged.set(key, {
-            ...original,
-            ...study,
-
-            featured:
-              study.featured ?? original?.featured,
-
-            pptLink:
-              study.pptLink ?? original?.pptLink,
-          })
-        }
-
-        if (!cancelled) {
-          setStudies(Array.from(merged.values()))
-        }
-
-      } catch (error) {
-        console.error(
-          "Error fetching case studies:",
-          error
-        )
-
-        if (!cancelled) {
-          setError(true)
-        }
-
-      } finally {
-        if (!cancelled) {
-          setLoading(false)
-        }
-      }
-    }
-
-    fetchStudies()
-
-    return () => {
-      cancelled = true
-    }
-
-  }, [retry])
+  const studies = caseStudyEntries
 
   const researchStudies = useMemo(
     () =>
@@ -2910,37 +2690,6 @@ export function CaseStudiesPageClient() {
           <FeaturedResearch
             studies={researchStudies}
           />
-
-          {loading && (
-            <p
-              role="status"
-              className="py-3 text-xs text-muted-foreground"
-            >
-              Loading additional research...
-            </p>
-          )}
-
-          {error && (
-            <div
-              role="status"
-              className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-3 text-xs text-muted-foreground"
-            >
-              <span>
-                Showing the existing research collection.
-                Additional studies could not be loaded.
-              </span>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setRetry((value) => value + 1)
-                }
-                className="min-h-11 underline underline-offset-4 hover:text-foreground"
-              >
-                Try again
-              </button>
-            </div>
-          )}
 
           <HowIWork />
 

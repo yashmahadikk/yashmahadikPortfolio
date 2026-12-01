@@ -9,7 +9,7 @@ const projects = [
     category: "AI ENTERTAINMENT",
     title: "Agar",
     subtitle: "AI Movies/Web Series Creation",
-    description: "AGAR converts passive streaming consumers — the 1.5 billion people on Netflix, YouTube, and Amazon Prime — into directors of personalized AI-generated films. You select your vibe, story direction, and world. AGAR generates a film made entirely for you. No camera. No crew. No studio.",
+    description: "AGAR is an AI-native cinema concept at MVP-stage exploration. The current feasibility question is which short, complete viewing experience can balance story quality, generation cost, retries, and user wait.",
     icon: Film,
     metrics: ["Generative AI", "Content Creation", "Visual Storytelling"],
     bgColor: "bg-cyan-100",
@@ -23,9 +23,9 @@ const projects = [
     category: "AI PRODUCTIVITY",
     title: "SprintUp",
     subtitle: "AI Project Manager",
-    description: "An autonomous AI project manager that eliminates the overhead of human-run project management cycles. SprintUp chases task updates, pings team members, creates and updates tasks, sets priorities, documents meetings, generates minutes, assigns tasks to the right person — then repeats the loop automatically. Shut down after ClickUp replicated core features and made them free.",
+    description: "SprintUp explored draft action extraction from meetings with source links and human approval. The project account attributes the stop decision to overlap with incumbent bundled capabilities; this retrospective examines that decision without claiming verified causality.",
     icon: Kanban,
-    metrics: ["25% Productivity Boost", "Workflow Automation", "Sprint Planning"],
+    metrics: ["Meeting capture", "Reviewable task drafts", "Postmortem"],
     bgColor: "bg-amber-100",
     company: "Devanagari Ventures",
     statusTag: "Shut down · ClickUp replicated core feature and went free",
@@ -35,9 +35,9 @@ const projects = [
     category: "COMPUTER VISION",
     title: "MeasureAI",
     subtitle: "AI Dimension Mapper",
-    description: "An AI-powered dimension mapping tool that captures up to 12 measurements in under 10 seconds — reducing a 15-minute manual measurement journey to a single scan. Built for furniture and retail, eliminating sizing errors and reducing return rates at scale.",
+    description: "A computer-vision dimension-mapping concept. The existing record does not define the samples and timing boundaries needed to reconcile capture time, inference time, end-to-end task time, and accuracy.",
     icon: Scan,
-    metrics: ["87% Efficiency Gain", "Computer Vision", "Sub-10 Sec"],
+    metrics: ["Computer vision", "Measurement scope unresolved", "Evaluation needed"],
     bgColor: "bg-emerald-100",
     company: "Devanagari Ventures",
   },
@@ -46,9 +46,9 @@ const projects = [
     category: "DATA AUTOMATION",
     title: "DataFlow",
     subtitle: "Enterprise Automation Platform",
-    description: "High-performance automation platform built for large-scale data operations in the IT & finance sector. Achieved 60% faster processing through intelligent pipeline optimisation and parallel processing architecture.",
+    description: "A data-automation platform for large-scale operations. The reported throughput, processing improvement, and uptime figures lack the workload, baseline, or SLA context needed to present them as verified results.",
     icon: Workflow,
-    metrics: ["60% Faster", "Large-Scale Ops", "Pipeline Optimization"],
+    metrics: ["Pipeline automation", "Benchmark scope unavailable", "SLA not verified"],
     bgColor: "bg-rose-100",
     company: "Devanagari Ventures",
   },
@@ -57,9 +57,9 @@ const projects = [
     category: "TRANSFORMATION",
     title: "AgileShift",
     subtitle: "Organization Transformation Framework",
-    description: "Comprehensive Agile transformation framework that successfully transitioned entire organizations. Achieved 100% adoption rate while significantly reducing time-to-market for product releases.",
+    description: "A transformation framework with unresolved population counts between archive and detail materials. Adoption and time-to-market outcomes are omitted until scope, baseline, and measurement definitions can be reconciled.",
     icon: Bot,
-    metrics: ["100% Adoption", "50-Person Org", "15-Week Rollout"],
+    metrics: ["Transformation framework", "Population scope unresolved", "Outcome definitions needed"],
     bgColor: "bg-violet-100",
     company: "QAI",
   },
@@ -68,9 +68,9 @@ const projects = [
     category: "PHYSICAL PRODUCT",
     title: "Electronic Soundbook",
     subtitle: "Screen-Free Learning for Toddlers",
-    description: "A product development journey building a screen-free alternative to smartphones for toddlers across five global markets. Zero redesigns post-DVT, multi-language support, and compliance across US, EU, UK, GCC, and India markets.",
+    description: "A physical-product journey from parent research through hardware, manufacturing, and market planning. The deck reports a $7 BOM target and later-stage figures; satisfaction and certification claims remain author-reported unless supporting records are available.",
     icon: Package,
-    metrics: ["$7 COGS", "5 Markets", "85% Parent Satisfaction Rate"],
+    metrics: ["$7 BOM target", "Multi-market planning", "Deck-reported outcomes"],
     bgColor: "bg-teal-100",
     company: "Funspire",
     pptLink: "https://canva.link/5pkm57zpt9t04qt",
@@ -92,7 +92,7 @@ export function PortfolioSection() {
         <div className="mb-12">
           <p className="text-primary text-sm font-semibold tracking-wider mb-2">WORK</p>
           <h2 className="text-4xl md:text-6xl font-serif italic text-foreground mb-6">
-            Products I have Built
+            Product work and concepts
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl">
             A portfolio of transformative projects spanning AI, automation, and organizational transformation. Each project demonstrates strategic vision and execution excellence.
@@ -109,7 +109,7 @@ export function PortfolioSection() {
                 className={`${project.bgColor} dark:bg-card p-8 rounded-lg h-full flex flex-col justify-between hover:shadow-lg transition-all duration-300 group`}
               >
                 <Link
-                  href={project.id === "electronic-soundbook" ? `/case-studies/electronic-soundbook` : `/work/${project.id}`}
+                  href={project.id === "electronic-soundbook" ? `/case-studies/electronic-soundbook` : project.id === "sprintup" ? `/case-studies/sprintup-postmortem` : `/work/${project.id}`}
                   className="no-underline flex flex-col flex-1 hover:scale-105 transition-transform"
                 >
                   {/* Header */}

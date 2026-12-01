@@ -48,7 +48,7 @@ export function HowIWorkClient() {
             How I Work: Rapid Prototyping with AI
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-            My repeatable process for building prototypes in an afternoon using version-by-version iteration, real data from message one, and logic before polish.
+            A practical guide to problem framing, version-by-version prototyping, real data early, and logic before polish. The method supports quick learning; it does not promise a fixed delivery time.
           </p>
           <div className="flex flex-wrap gap-4">
             <div className="bg-indigo-100 dark:bg-indigo-900/30 px-4 py-2 rounded-md">
@@ -91,13 +91,14 @@ export function HowIWorkClient() {
               />
             </div>
           </div>
+          <p className="mt-3 text-sm text-muted-foreground">If the embedded viewer is unavailable, <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">open the PDF directly</a>.</p>
 
           {/* Info Cards */}
           <div className="grid md:grid-cols-3 gap-6 mt-16">
             <div className="p-6 border border-border rounded-lg bg-slate-50 dark:bg-slate-900/50">
               <h3 className="font-semibold text-foreground mb-3">Quick Overview</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Learn my step-by-step methodology for turning ideas into working prototypes in hours instead of weeks.
+                Learn how I frame a problem, test assumptions with prototypes, and separate learning evidence from delivery claims.
               </p>
             </div>
             <div className="p-6 border border-border rounded-lg bg-slate-50 dark:bg-slate-900/50">
@@ -120,13 +121,11 @@ export function HowIWorkClient() {
       <section className="py-16 px-6 bg-slate-50 dark:bg-slate-900/30">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-serif text-foreground mb-8">Other Case Studies</h2>
-          <Link 
-            href="/case-studies"
-            className="inline-flex items-center gap-2 px-6 py-3 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-colors font-semibold"
-          >
-            <ArrowLeft size={18} />
-            Explore More Case Studies
-          </Link>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/case-studies/design-system-evolution" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Design systems as an internal product <ArrowLeft aria-hidden="true" size={15} className="ml-2 rotate-180" /></Link>
+            <Link href="/case-studies/product-strategy-deep-dive" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">From opportunity to testable strategy <ArrowLeft aria-hidden="true" size={15} className="ml-2 rotate-180" /></Link>
+            <Link href="/case-studies" className="inline-flex min-h-11 items-center gap-2 text-sm text-primary underline underline-offset-4"><ArrowLeft aria-hidden="true" size={15} /> Explore all case studies</Link>
+          </div>
         </div>
       </section>
     </main>

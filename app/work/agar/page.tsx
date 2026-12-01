@@ -26,7 +26,7 @@ export default function AgarProject() {
             Agar - AI Movies/Web Series Creation
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed mb-4">
-            AGAR is a personalized cinema platform for the 1.5 billion people who watch Netflix, YouTube, and Amazon Prime. Instead of watching what a studio imagined, you select your vibe, your story direction, your world — and AGAR generates a film made entirely for you. No camera. No crew. No budget. You are the director.
+            AGAR is an AI-native cinema concept: a viewer shapes a story and watches a personalized screen experience. The initial product question is narrower than a full film—what short, complete experience can meet a quality bar at a wait and cost users will accept? Generation cost, quality, and demand are still being investigated.
           </p>
           <p className="text-xl text-muted-foreground leading-relaxed mb-8">
             Currently building the MVP — optimizing video generation unit economics and time-to-generate to reach production viability.
@@ -41,6 +41,13 @@ export default function AgarProject() {
               View the deck
               <ArrowUpRight size={20} />
             </a>
+            <Link
+              href="/case-studies/agar-unit-economics"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-border text-foreground font-semibold hover:border-primary hover:text-primary transition-colors rounded-md"
+            >
+              Read the feasibility and economics study
+              <ArrowUpRight size={18} />
+            </Link>
             <a
               href="https://forms.gle/YH1cJnupbnoYiS1BA"
               target="_blank"
@@ -95,12 +102,12 @@ export default function AgarProject() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">My Role</h2>
           <div className="prose prose-lg text-muted-foreground">
-            <p>As Product Manager, I led the vision and roadmap for Agar, working closely with AI engineers and creative teams to build a platform that democratizes video content creation.</p>
-            <ul className="space-y-2 mt-6">
-              <li>Defined product strategy and go-to-market approach</li>
-              <li>Led user research to understand creator pain points</li>
-              <li>Prioritized features using data-driven decision making</li>
-              <li>Coordinated cross-functional teams for delivery</li>
+            <p>The concept is being assessed for feasibility; the current work is product discovery around a bounded first experience and its generation economics. No production-quality full-film capability, user demand result, or generation performance is claimed here.</p>
+            <ul className="mt-6 list-disc space-y-2 pl-5">
+              <li>Compare a short scene, short episodic segment, and long-form ambition.</li>
+              <li>Define a quality rubric for coherence, character continuity, visual stability, and watchability.</li>
+              <li>Model retries, discarded shots, assembly, storage, support, fees, and refunds.</li>
+              <li>Propose demand and willingness-to-wait validation before expanding scope.</li>
             </ul>
           </div>
         </div>

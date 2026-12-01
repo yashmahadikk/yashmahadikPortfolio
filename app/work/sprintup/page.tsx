@@ -26,7 +26,7 @@ export default function SprintUpProject() {
             SprintUp - AI Project Manager
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-            An autonomous AI project manager that eliminates the overhead of human-run project management cycles. SprintUp chases task updates, pings team members, creates and updates tasks, sets priorities, documents meetings, generates minutes, assigns tasks to the right person — then repeats the loop automatically. Shut down after ClickUp replicated core features and made them free.
+            SprintUp explored a narrower job: turn meeting commitments into draft tasks with links back to their source, then let a person approve creation in the team&apos;s existing project tool. The project account attributes the later stop decision to increasing overlap with capabilities bundled by an incumbent; that explanation is author-reported, not an independently verified competitive finding.
           </p>
         </div>
       </section>
@@ -43,24 +43,11 @@ export default function SprintUpProject() {
         </div>
       </section>
 
-      {/* Impact */}
-      <section className="py-16 px-6 bg-amber-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-foreground mb-8">Impact</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">25%</p>
-              <p className="text-muted-foreground">Productivity Boost</p>
-            </div>
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">40%</p>
-              <p className="text-muted-foreground">Faster Sprint Planning</p>
-            </div>
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">60%</p>
-              <p className="text-muted-foreground">Reduced Manual Updates</p>
-            </div>
-          </div>
+      <section className="py-12 px-6 bg-amber-50">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="mb-3 text-2xl font-bold text-foreground">Evidence status</h2>
+          <p className="leading-relaxed text-muted-foreground">The source materials include pilot-impact percentages without a defined sample, denominator, measurement window, or supporting records. They are not presented as verified outcomes. A credible first evaluation would separately measure action-item precision and recall, reviewer correction time, and approved tasks created successfully.</p>
+          <Link href="/case-studies/sprintup-postmortem" className="mt-4 inline-flex min-h-11 items-center text-primary underline underline-offset-4">Read the SprintUp postmortem</Link>
         </div>
       </section>
 
@@ -93,12 +80,12 @@ export default function SprintUpProject() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">My Role</h2>
           <div className="prose prose-lg text-muted-foreground">
-            <p>Led product development from concept to launch, focusing on making AI-powered project management accessible to teams of all sizes.</p>
-            <ul className="space-y-2 mt-6">
-              <li>Conducted extensive user research with 50+ engineering teams</li>
-              <li>Designed the AI recommendation engine architecture</li>
-              <li>Built Project Management Dashboard</li>
-              <li>Achieved 25% productivity improvement in pilot programs</li>
+            <p>The existing work record supports the product concept and a later author-reported stop decision. It does not provide enough source detail to claim a specific team count, verified launch, or measured productivity result.</p>
+            <ul className="mt-6 list-disc space-y-2 pl-5">
+              <li>Narrow the first release to meeting capture, draft action extraction, and human review.</li>
+              <li>Link each candidate task to a source timestamp so reviewers can verify context.</li>
+              <li>Measure extraction precision and recall separately, plus reviewer correction time.</li>
+              <li>Keep approved task creation idempotent and scoped to the user&apos;s connected project tool.</li>
             </ul>
           </div>
         </div>

@@ -1,23 +1,19 @@
 export function StatsSection() {
   const stats = [
     {
-      value: "87%",
-      label: "efficiency gain: AI measurement tool reducing customer journey from 15 minutes to 30 seconds",
+      label: "A dimension-mapping concept; capture time, inference time, task time, and accuracy need separate definitions.",
       product: "MeasureAI",
     },
     {
-      value: "60%",
-      label: "faster processing: Architected automation platform for large-scale data operations",
+      label: "A data-automation project whose throughput benchmark and uptime scope are not available in the current record.",
       product: "DataFlow",
     },
     {
-      value: "25%",
-      label: "productivity boost: Enterprise project management system unifying workflows",
+      label: "A meeting-to-task product definition; pilot percentages lack the sample and measurement detail needed to verify them.",
       product: "SprintUp",
     },
     {
-      value: "100%",
-      label: "Agile transformation: Successfully transitioned organization reducing time-to-market",
+      label: "A transformation framework with conflicting population counts that need reconciliation before an adoption claim.",
       product: "AgileShift",
     },
   ]
@@ -28,10 +24,10 @@ export function StatsSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
             <div key={index} className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-primary mb-4">
-                {stat.value}
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+              <h3 className="mb-3 text-xl font-semibold text-foreground">
+                {stat.product}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
                 {stat.label}
               </p>
               <p className="text-xs text-muted-foreground font-medium">

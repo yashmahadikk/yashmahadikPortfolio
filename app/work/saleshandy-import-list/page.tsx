@@ -11,9 +11,11 @@ export default function ImportListPage() {
     <SaleshandyFeaturePage
       title="Lead Finder: Import List"
       subtitle="Bring your existing prospect data into Saleshandy—and avoid paying twice for leads you already own."
-      description="Import List was designed for teams switching from prospecting platforms such as Apollo, Lusha, or Clay. Users could bring their existing lists into Saleshandy, match them against Lead Finder, and exclude owned records from future searches. Imported profiles could also support CRM workflows and active sequences, creating a reusable source of truth for prospect data."
+      description="Import List is designed for teams moving an existing prospect list into Saleshandy. The useful outcome is not a successful upload alone: users need to map and review rows, reconcile matches and errors, avoid buying records they already own, and reach a useful downstream prospecting action. The current product brief says import and matching are free; this page does not reinstate earlier credit calculations."
       prototypeUrl="https://csvelf.vercel.app"
       prdUrl="/work/saleshandy-import-list/prd"
+      caseStudyUrl="/case-studies/csv-import-activation"
+      caseStudyLabel="Read the activation case study"
       highlights={[
         "Import existing CSV prospect lists as part of a platform migration or team onboarding.",
         "Match imported records against Lead Finder and exclude them from future searches to prevent repurchasing data.",

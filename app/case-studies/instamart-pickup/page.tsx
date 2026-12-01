@@ -31,7 +31,8 @@ function calculatePickupEconomics(inputs: Assumptions) {
   const riderPayout = inputs.baseRiderPay + distancePay
   const avoidedRiderCost = riderPayout * inputs.avoidableShare / 100
   const retainedRiderCost = riderPayout - avoidedRiderCost
-  const pickupSiteCost = inputs.dailyPickupCost / inputs.dailyPickups
+  const hasVolume = inputs.dailyPickups > 0
+  const pickupSiteCost = hasVolume ? inputs.dailyPickupCost / inputs.dailyPickups : 0
   const extraPickupCost = inputs.pickupHandoff + inputs.pickupCredit + pickupSiteCost
 
   const deliveryContribution = baseContribution + inputs.deliveryFee - riderPayout
@@ -53,7 +54,9 @@ function calculatePickupEconomics(inputs: Assumptions) {
     newPickupContribution,
     switchedPickupLift,
     blendedLift,
-    dailyLift: blendedLift * inputs.dailyPickups,
+    hasVolume,
+    dailyFixedCost: inputs.dailyPickupCost,
+    dailyLift: hasVolume ? blendedLift * inputs.dailyPickups : -inputs.dailyPickupCost,
   }
 }
 
@@ -101,7 +104,7 @@ const groups: { label: string; controls: Control[] }[] = [
       { key: "pickupHandoff", label: "Staging and handoff cost per pickup", min: 0, max: 40, step: 1, unit: "money" },
       { key: "pickupCredit", label: "Extra pickup incentive", min: 0, max: 50, step: 1, unit: "money" },
       { key: "dailyPickupCost", label: "Extra daily site cost", min: 0, max: 3000, step: 50, unit: "money" },
-      { key: "dailyPickups", label: "Completed pickups per store per day", min: 5, max: 300, step: 5, unit: "orders" },
+      { key: "dailyPickups", label: "Completed pickups per store per day", min: 0, max: 300, step: 5, unit: "orders" },
       { key: "switchedShare", label: "Pickups that would have ordered delivery", min: 0, max: 100, step: 1, unit: "percent" },
     ],
   },
@@ -132,7 +135,9 @@ function displayValue(value: number, unit: Control["unit"]) {
 function PickupCalculator() {
   const [inputs, setInputs] = useState(defaultAssumptions)
   const result = calculatePickupEconomics(inputs)
-  const breakEven = describeBreakEvenMix(result.switchedPickupLift, result.newPickupContribution)
+  const breakEven = result.hasVolume
+    ? describeBreakEvenMix(result.switchedPickupLift, result.newPickupContribution)
+    : "No completed pickups: fixed site cost remains and per-order break-even is undefined."
   const outcomes = [
     { label: "Delivery contribution", value: result.deliveryContribution, detail: "Per delivery order" },
     { label: "New pickup contribution", value: result.newPickupContribution, detail: "Per order Instamart would otherwise miss" },
@@ -158,15 +163,15 @@ function PickupCalculator() {
 
       <div aria-hidden="true" className="sticky top-2 z-10 mt-5 flex items-center justify-between gap-2 rounded-lg border border-border bg-background px-3 py-2 shadow-sm md:hidden">
         <span className="text-xs font-medium text-muted-foreground">Change in contribution per pickup</span>
-        <span className="shrink-0 text-sm font-semibold tabular-nums text-foreground">{money(result.blendedLift, true)}</span>
+        <span className="shrink-0 text-sm font-semibold tabular-nums text-foreground">{result.hasVolume ? money(result.blendedLift, true) : "Not defined"}</span>
       </div>
 
       <div className="mt-6 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,0.86fr)]">
         <aside className="rounded-xl border border-border bg-background p-4 md:sticky md:top-8 md:col-start-2 md:row-start-1">
           <div aria-live="polite" aria-atomic="true">
             <h3 className="text-sm font-medium text-muted-foreground">Change in contribution per pickup</h3>
-            <p className="mt-1 text-3xl font-semibold tabular-nums text-foreground" data-pickup-result="blended">{money(result.blendedLift, true)}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{money(result.dailyLift, true)} per store per day at this volume.</p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums text-foreground" data-pickup-result="blended">{result.hasVolume ? money(result.blendedLift, true) : "Not defined"}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{money(result.dailyLift, true)} per store per day{result.hasVolume ? " at this volume" : " with no completed pickups and fixed site cost still incurred"}.</p>
             <p className="mt-2 text-sm text-muted-foreground">{breakEven}</p>
           </div>
 
@@ -175,7 +180,7 @@ function PickupCalculator() {
               <div key={label} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 py-3 text-sm">
                 <dt className="font-medium text-foreground">
                   {label}
-                  <span className="block text-xs font-normal text-muted-foreground">{detail}</span>
+                  <span className="block text-xs font-normal text-muted-foreground">{!result.hasVolume && label !== "Delivery contribution" ? "Per potential pickup; fixed site cost is not allocated at zero volume" : detail}</span>
                 </dt>
                 <dd className="font-semibold tabular-nums text-foreground">{money(value, true)}</dd>
               </div>
@@ -190,7 +195,8 @@ function PickupCalculator() {
               <div className="flex justify-between gap-3"><dt>Modeled rider payout</dt><dd>{money(result.riderPayout)}</dd></div>
               <div className="flex justify-between gap-3"><dt>Avoided when switched</dt><dd>{money(result.avoidedRiderCost)}</dd></div>
               <div className="flex justify-between gap-3"><dt>Rider cost still incurred after a switch</dt><dd>{money(result.retainedRiderCost)}</dd></div>
-              <div className="flex justify-between gap-3"><dt>Daily site cost per pickup</dt><dd>{money(result.pickupSiteCost)}</dd></div>
+              <div className="flex justify-between gap-3"><dt>Daily site cost per pickup</dt><dd>{result.hasVolume ? money(result.pickupSiteCost) : "Not defined at zero volume"}</dd></div>
+              {!result.hasVolume && <div className="flex justify-between gap-3"><dt>Fixed site cost still incurred per day</dt><dd>{money(result.dailyFixedCost)}</dd></div>}
             </dl>
           </details>
         </aside>
@@ -257,7 +263,7 @@ const subheading = "text-xl font-semibold text-foreground"
 
 const sections = [
   ["pickup-problem", "Problem and alternatives"],
-  ["pickup-evidence", "What the research validates"],
+  ["pickup-evidence", "What secondary research supports and leaves open"],
   ["pickup-objections", "Business-model trade-off"],
   ["pickup-calculator", "Unit economics simulator"],
   ["pickup-operations", "Dark-store operations"],
@@ -394,7 +400,7 @@ export default function InstamartPickupCaseStudyPage() {
           </section>
 
           <section id="pickup-evidence" aria-labelledby="pickup-evidence-heading" className="scroll-mt-8 space-y-6">
-            <h2 id="pickup-evidence-heading" className={sectionHeading}>What the research validates</h2>
+            <h2 id="pickup-evidence-heading" className={sectionHeading}>What secondary research supports and leaves open</h2>
             <div className="space-y-2">
               <h3 className={subheading}>Top-ups are a real occasion. Pickup demand is still an open question.</h3>
               <p>NIQ’s 2026 report lists top-ups at 36% in its India quick-commerce shopping-trip mix. That makes replenishment a sensible occasion to study. The figure includes existing quick-commerce behaviour across India. Mumbai could have a different mix, and the finding gives us no estimate of how many shoppers would switch their preferred mode or what they would pay. <a className={sourceLink} href={sources.niq}>NIQ, The Commerce Revolution</a></p>

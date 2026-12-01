@@ -26,7 +26,7 @@ export default function DataFlowProject() {
             DataFlow - Enterprise Automation Platform
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-            High-performance automation platform architected for large-scale data operations. Achieved 60% faster processing through intelligent pipeline optimization and parallel processing capabilities.
+            A data-automation platform concept for large-scale operations. The existing project summary mentions faster processing, high throughput, and a 99.9% uptime figure, but the benchmark conditions, comparison baseline, and SLA status are not available here, so those claims are not presented as established outcomes.
           </p>
         </div>
       </section>
@@ -43,24 +43,10 @@ export default function DataFlowProject() {
         </div>
       </section>
 
-      {/* Impact */}
-      <section className="py-16 px-6 bg-rose-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-foreground mb-8">Impact</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">60%</p>
-              <p className="text-muted-foreground">Faster Processing</p>
-            </div>
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">10M+</p>
-              <p className="text-muted-foreground">Records/Hour</p>
-            </div>
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">99.9%</p>
-              <p className="text-muted-foreground">Uptime SLA</p>
-            </div>
-          </div>
+      <section className="py-12 px-6 bg-rose-50">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="mb-3 text-2xl font-bold text-foreground">Evidence required before making a performance claim</h2>
+          <p className="leading-relaxed text-muted-foreground">A throughput benchmark needs the record shape, environment, concurrency, and failure policy. A processing-time improvement needs a comparable baseline and workload. An uptime SLA is a contractual commitment over a stated period, not the same thing as a benchmark. Those source details are not available in this portfolio record.</p>
         </div>
       </section>
 
@@ -93,12 +79,12 @@ export default function DataFlowProject() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">My Role</h2>
           <div className="prose prose-lg text-muted-foreground">
-            <p>Led the product strategy for transforming legacy batch processing into a modern, real-time data automation platform.</p>
-            <ul className="space-y-2 mt-6">
-              <li>Architected the pipeline optimization engine</li>
-              <li>Defined SLA requirements and monitoring dashboards</li>
-              <li>Managed stakeholder alignment across data and engineering teams</li>
-              <li>Delivered 60% performance improvement within 6 months</li>
+            <p>The available project summary describes an automation platform, but it does not include a benchmark specification or source record for the claimed performance change.</p>
+            <ul className="mt-6 list-disc space-y-2 pl-5">
+              <li>Define workload, record shape, concurrency, and failure behavior for throughput tests.</li>
+              <li>Compare performance against a reproducible baseline.</li>
+              <li>Separate benchmark results from an operational SLA target.</li>
+              <li>Reconcile the product identity with other similarly named project materials before combining claims.</li>
             </ul>
           </div>
         </div>

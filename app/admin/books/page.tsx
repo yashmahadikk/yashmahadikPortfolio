@@ -17,6 +17,8 @@ interface Book {
   created_at: string
 }
 
+type BookFormData = Omit<Book, 'id' | 'created_at'>
+
 const AVAILABLE_GENRES = [
   'Fiction',
   'Non-Fiction',
@@ -40,7 +42,7 @@ export default function BooksAdminPage() {
   const [loading, setLoading] = useState(true)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [showForm, setShowForm] = useState(false)
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<BookFormData>({
     title: '',
     author: '',
     description: '',

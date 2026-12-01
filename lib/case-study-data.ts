@@ -20,6 +20,7 @@ export interface CaseStudyEntry {
   categories?: string[]
   coverImage?: string
   coverImageAlt?: string
+  coverImageFit?: "contain" | "cover"
   featured?: boolean
   featuredRank?: number
   pptLink?: string
@@ -148,6 +149,8 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Product analysis and experiment proposal",
     evidenceNote: "Traffic and conversion assumptions are not verified audience measurements; proposed tests are unrun.",
     categories: ["media", "subscriptions", "experimentation"],
+    featured: true,
+    featuredRank: 4,
   },
   {
     id: "swiggy",
@@ -162,6 +165,8 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Product analysis and experiment proposal",
     evidenceNote: "Research percentages lack full sample and method details; no causal GOV lift is claimed.",
     categories: ["marketplace", "reviews", "trust"],
+    featured: true,
+    featuredRank: 5,
   },
   {
     id: "netflix",
@@ -289,8 +294,6 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Product decision and evaluation design",
     evidenceNote: "97% is a project target; no benchmark or production-index access is claimed.",
     categories: ["saleshandy", "data-quality", "evaluation"],
-    featured: true,
-    featuredRank: 3,
     prototypeUrl: "https://emaillookup.vercel.app",
     prdUrl: "/work/saleshandy-email-lookup/prd",
   },
@@ -307,8 +310,6 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Retrospective; dates and outcome evidence limited to existing project materials",
     evidenceNote: "The shutdown rationale is author-reported; pilot percentages are not treated as verified outcomes.",
     categories: ["sprintup", "founder-learning", "ai"],
-    featured: true,
-    featuredRank: 5,
     prdUrl: "/case-studies/sprintup",
     relatedSlugs: ["sprintup"],
   },
@@ -341,8 +342,6 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Product design and PRD; shipped status not assumed",
     evidenceNote: "Import/matching are described as free in the current product brief; no activation lift is claimed.",
     categories: ["saleshandy", "csv", "activation"],
-    featured: true,
-    featuredRank: 4,
     prototypeUrl: "https://csvelf.vercel.app",
     prdUrl: "/work/saleshandy-import-list/prd",
     relatedSlugs: ["email-lookup-confidence"],
@@ -360,6 +359,25 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Proposed retention investigation",
     evidenceNote: "No live-user activity, retention results, transcripts, or private deployment details are disclosed.",
     categories: ["research", "voice", "privacy"],
+  },
+  {
+    id: "wispr-flow-gtm",
+    title: "The microphone was already there — How Wispr Flow got 3M+ downloads across Android and iOS",
+    description: "How Wispr Flow turns voice input into a habit, and why desktop, mobile, creators and one subscription belong in the same GTM story.",
+    category: "strategy-essay",
+    categoryLabel: "Strategy essay",
+    bgColor: "bg-slate-50",
+    link: "/case-studies/wispr-flow-gtm",
+    contentClassification: "Strategy essay",
+    contentType: "Strategy essay",
+    projectStage: "Independent product and go-to-market analysis",
+    evidenceNote: "Public product and campaign evidence with strategic interpretation; no internal attribution, revenue, retention, or campaign-spend data is claimed.",
+    categories: ["voice", "go-to-market", "product-strategy"],
+    coverImage: "/illustrations/wispr-flow-cover.svg",
+    coverImageAlt: "Wispr Flow turns speech into structured writing across desktop and mobile",
+    coverImageFit: "contain",
+    featured: true,
+    featuredRank: 3,
   },
 ]
 

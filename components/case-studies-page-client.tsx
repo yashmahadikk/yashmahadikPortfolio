@@ -157,6 +157,12 @@ const identities: Record<
     visual: "market-entry",
   },
 
+  "wispr-flow-gtm": {
+    name: "Wispr Flow",
+    color: "#202D27",
+    visual: "voice",
+  },
+
   "electronic-soundbook": {
     name: "Electronic Soundbook",
     color: "#83A6A5",
@@ -1810,8 +1816,8 @@ function StudyVisual({
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
           priority={priority}
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transform-none"
-        />
+          className={`${study.coverImageFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transform-none`}
+          />
       ) : (
         <>
           <div

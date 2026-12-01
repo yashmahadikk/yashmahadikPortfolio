@@ -4,6 +4,7 @@ import { ArrowUpRight, ArrowDown, Bookmark, Globe, Search, Shuffle, X, FolderOpe
 import { createClient } from "@/lib/supabase/server"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { ScrollCue } from "@/components/scroll-cue"
 
 export const metadata = {
   title: "Curated Links | Yash Mahadik",
@@ -406,7 +407,8 @@ export default async function CuratedLinksPage({ searchParams }: { searchParams:
           </div>
           <div className="hidden w-full max-w-sm justify-self-end lg:block"><InternetIllustration/></div>
         </section>
-        <div id="collections" className="grid scroll-mt-24 gap-7 border-t border-border py-7 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12 lg:py-9 2xl:grid-cols-[260px_minmax(0,1fr)] 2xl:gap-16">
+        <ScrollCue href="#collections" label="curated collections" />
+        <div id="collections" className="grid scroll-mt-24 gap-7 border-t border-border py-7 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12 lg:py-7 2xl:grid-cols-[260px_minmax(0,1fr)] 2xl:gap-16">
           <aside className="hidden lg:block"><div className="sticky top-28">
             <p className="mb-4 text-[10px] uppercase tracking-[.18em] text-muted-foreground">Collections</p>
             <nav aria-label="Collections" className="max-h-[60vh] space-y-1 overflow-y-auto">{nav.map(n => <Link key={n.value} href={href(n.value,query)} prefetch={false} scroll={false} aria-current={active===n.value ? "page" : undefined} className={`flex min-h-11 items-center justify-between gap-3 rounded px-3 py-2 text-sm ${active===n.value ? "bg-muted font-medium" : "text-muted-foreground hover:bg-muted/50"}`}><span className="min-w-0 break-words whitespace-pre-wrap">{n.name}</span><span className="shrink-0 font-mono text-xs opacity-60">{n.count}</span></Link>)}</nav>

@@ -21,6 +21,7 @@ import {
 
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { ScrollCue } from "@/components/scroll-cue"
 
 import { trackPortfolioEvent } from "@/lib/portfolio-analytics"
 
@@ -2079,6 +2080,8 @@ function CaseStudiesHero({
         </a>
 
       </div>
+
+      <ScrollCue href="#featured" label="featured case studies" />
 
     </section>
   )

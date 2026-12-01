@@ -92,7 +92,7 @@ export const caseStudyEntries: CaseStudyEntry[] = [
   {
     id: "design-system-evolution",
     title: "Design systems as an internal product: adoption, governance, and trust",
-    description: "An explicitly illustrative operating-model proposal for measuring design/code parity, accessibility, adoption, ownership, and migration cost without inventing client results.",
+    description: "When should a form-error pattern become a shared default? WCAG and GOV.UK guidance inform a two-team pilot, an adoption measure, and a release decision.",
     category: "strategy-essay",
     categoryLabel: "Strategy essay",
     bgColor: "bg-slate-50",
@@ -106,7 +106,7 @@ export const caseStudyEntries: CaseStudyEntry[] = [
   {
     id: "product-strategy-deep-dive",
     title: "From competing opportunities to a testable product strategy",
-    description: "A methodology essay using a clearly hypothetical capacity-constrained product example to show sequencing, deferral, evidence thresholds, and stop/scale decisions.",
+    description: "One squad can improve the first handoff, encourage repeat use, or serve a new market. Research on collaboration tools shapes a test of which investment to make first.",
     category: "strategy-essay",
     categoryLabel: "Strategy essay",
     bgColor: "bg-slate-50",

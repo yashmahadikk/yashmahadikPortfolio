@@ -2,7 +2,7 @@
 
 import {useEffect,useId,useMemo,useState} from 'react'
 import Link from 'next/link'
-import {ArrowLeft,ArrowUpRight,Bookmark,ChevronDown,Download,Search,SlidersHorizontal,X,Landmark} from 'lucide-react'
+import {ArrowLeft,ArrowUpRight,Bookmark,ChevronDown,Download,Search,SlidersHorizontal,X,Globe2,Landmark} from 'lucide-react'
 
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -133,7 +133,7 @@ function displayCheque(f:Investor){return /\bfund\b/i.test(f.check)?'Not confirm
 function matchesStage(f:Investor,stage:string){return stage==='All stages'||(stage==='Seed'?/\bseed\b/i.test(f.stage.replace(/pre-seed/ig,'')):stage==='Pre-seed'?/pre-seed|pre-idea/i.test(f.stage):stage==='Early-stage'?/early-stage|pre-seed|\bseed\b/i.test(f.stage):f.stage.toLowerCase().includes(stage.toLowerCase()))}
 function csvFor(rows:Investor[]){const quote=(s:string)=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replace(/"/g,'""')+'"';return [['Investor','Geography','Region','Stage','Indicative cheque','Recommendation','Sectors','Investment thesis','Website','Data status'],...rows.map(f=>[f.name,f.geography,regionLabels[f.region],f.stage,displayCheque(f),recommendationLabels[f.recommendation],f.sectors.join('; '),f.thesis,f.url,f.original?'Original research; verify before outreach':'New research; verify terms before outreach'])].map(row=>row.map(quote).join(',')).join('\r\n')}
 
-
+const STORE='portfolio-investor-shortlist-v1'
 const control='min-h-11 w-full rounded-sm border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const button='inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-border bg-background px-3 text-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40'
 const eyebrow='text-[10px] font-medium uppercase tracking-[.16em] text-muted-foreground'
@@ -145,7 +145,9 @@ function Filter({label,value,onChange,options}:{label:string;value:string;onChan
 function Profile({fund}:{fund:Investor}){return <div className="grid gap-4 border-t border-border bg-muted/20 px-4 py-5 md:grid-cols-[1.5fr_1fr] md:px-6"><div><p className={eyebrow}>Investment thesis</p><p className="mt-2 text-sm leading-relaxed">{fund.thesis}</p><div className="mt-3 flex flex-wrap gap-1.5">{fund.sectors.map(s=><span className="rounded-sm border border-border px-2 py-1 text-xs text-muted-foreground" key={s}>{s}</span>)}</div></div><div className="space-y-3"><div><p className={eyebrow}>Research notes</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{fund.original?'Retained from the original research. Historical figures and portfolio claims have not been re-verified.':'New directory entry. Confirm current stage, cheque and investment mandate with the fund.'} Recommendation is editorial, not a prediction of funding success.</p>{displayCheque(fund)!==fund.check&&<p className="mt-1 text-xs text-muted-foreground">Original research recorded fund size, not a cheque size: {fund.check}.</p>}</div><a href={fund.url} target="_blank" rel="noopener noreferrer" className={button}>Investor website <ArrowUpRight size={15}/></a></div></div>}
 
 function InvestorDatabase(){
- const [query,setQuery]=useState(''),[region,setRegion]=useState('all'),[stage,setStage]=useState('All stages'),[sector,setSector]=useState('all'),[recommendation,setRecommendation]=useState('all'),[sort,setSort]=useState('priority'),[savedOnly,setSavedOnly]=useState(false),[saved,setSaved]=useState<string[]>([]),[expanded,setExpanded]=useState<string|null>(null),[showFilters,setShowFilters]=useState(false),[limit,setLimit]=useState(24)
+ const [query,setQuery]=useState(''),[region,setRegion]=useState('all'),[stage,setStage]=useState('All stages'),[sector,setSector]=useState('all'),[recommendation,setRecommendation]=useState('all'),[sort,setSort]=useState('priority'),[savedOnly,setSavedOnly]=useState(false),[saved,setSaved]=useState<string[]>([]),[loaded,setLoaded]=useState(false),[expanded,setExpanded]=useState<string|null>(null),[showFilters,setShowFilters]=useState(false),[limit,setLimit]=useState(24)
+ useEffect(()=>{try{const raw=JSON.parse(localStorage.getItem(STORE)||'[]');if(Array.isArray(raw))setSaved(raw.filter(x=>typeof x==='string'&&investors.some(f=>f.name===x)))}catch{}finally{setLoaded(true)}},[])
+ useEffect(()=>{if(loaded)try{localStorage.setItem(STORE,JSON.stringify(saved))}catch{}},[saved,loaded])
  useEffect(()=>{setLimit(24);setExpanded(null)},[query,region,stage,sector,recommendation,sort,savedOnly])
  const result=useMemo(()=>{const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);return investors.filter(f=>(!savedOnly||saved.includes(f.name))&&(region==='all'||f.region===region)&&(sector==='all'||f.sectors.includes(sector))&&(recommendation==='all'||f.recommendation===recommendation)&&matchesStage(f,stage)&&terms.every(t=>[f.name,f.geography,regionLabels[f.region],f.stage,f.check,f.thesis,...f.sectors,recommendationLabels[f.recommendation]].join(' ').toLowerCase().includes(t))).sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):recommendationOrder.indexOf(a.recommendation)-recommendationOrder.indexOf(b.recommendation)||a.name.localeCompare(b.name))},[query,region,stage,sector,recommendation,sort,savedOnly,saved])
  const stats=[{label:'Investors',value:investors.length},{label:'India category',value:investors.filter(f=>f.region==='IN').length},{label:'International & SEA',value:investors.filter(f=>f.region!=='IN').length},{label:'Strongly recommended',value:investors.filter(f=>f.recommendation==='strong').length}]

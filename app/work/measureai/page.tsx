@@ -26,7 +26,7 @@ export default function MeasureAIProject() {
             MeasureAI - AI Dimension Mapper
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-            An AI-powered dimension mapping tool that captures up to 12 measurements in under 10 seconds — reducing a 15-minute manual measurement journey to a single scan. Built for furniture and retail, eliminating sizing errors and reducing return rates at scale.
+            A computer-vision dimension-mapping concept for furniture and retail workflows. Existing summaries mix capture time, inference time, end-to-end task time, and accuracy; without the underlying sample and definitions, I am not presenting a percentage lift or verified performance result.
           </p>
         </div>
       </section>
@@ -43,24 +43,15 @@ export default function MeasureAIProject() {
         </div>
       </section>
 
-      {/* Impact */}
-      <section className="py-16 px-6 bg-emerald-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-foreground mb-8">Impact</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">97%</p>
-              <p className="text-muted-foreground">Time Reduction</p>
-            </div>
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">15min</p>
-              <p className="text-muted-foreground">To 30 Seconds</p>
-            </div>
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">87%</p>
-              <p className="text-muted-foreground">Efficiency Gain</p>
-            </div>
-          </div>
+      <section className="py-12 px-6 bg-emerald-50">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="mb-3 text-2xl font-bold text-foreground">What a useful evaluation must separate</h2>
+          <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
+            <li>Time to capture an image, model inference time, and complete task time.</li>
+            <li>Measurement error by object type, dimensions, device, and lighting conditions.</li>
+            <li>Sample size, ground-truth method, and how often a person corrects the result.</li>
+            <li>Return reduction only after a controlled test links measurement quality to purchase outcomes.</li>
+          </ul>
         </div>
       </section>
 
@@ -77,7 +68,7 @@ export default function MeasureAIProject() {
             <div className="flex flex-col items-start">
               <Clock className="text-primary mb-4" size={32} />
               <h3 className="font-bold text-foreground mb-2">Instant Processing</h3>
-              <p className="text-muted-foreground">Sub-second measurement results with 99.2% accuracy rate.</p>
+              <p className="text-muted-foreground">Inference latency and measurement accuracy need separate definitions, samples, and ground truth before a performance claim is made.</p>
             </div>
             <div className="flex flex-col items-start">
               <Target className="text-primary mb-4" size={32} />
@@ -93,12 +84,12 @@ export default function MeasureAIProject() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">My Role</h2>
           <div className="prose prose-lg text-muted-foreground">
-            <p>Drove the transformation of a manual measurement process into an AI-powered automated solution, dramatically improving customer experience and operational efficiency.</p>
-            <ul className="space-y-2 mt-6">
-              <li>Identified the 15-minute bottleneck through customer journey mapping</li>
-              <li>Partnered with ML engineers to develop the computer vision model</li>
-              <li>Designed the intuitive measurement interface</li>
-              <li>Achieved 87% efficiency improvement in first 3 months</li>
+            <p>The current project record describes a dimension-mapping concept but does not include the study, model, or evaluation records needed to verify performance or outcomes.</p>
+            <ul className="mt-6 list-disc space-y-2 pl-5">
+              <li>Define capture, inference, and end-to-end task-time boundaries.</li>
+              <li>Document the ground-truth method and measurement error by object and device.</li>
+              <li>Record correction rates, failure cases, and sample composition.</li>
+              <li>Connect any later return-rate claim to an eligible population and controlled evidence.</li>
             </ul>
           </div>
         </div>

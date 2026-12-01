@@ -26,7 +26,7 @@ export default function AgileShiftProject() {
             AgileShift - Organization Transformation Framework
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-            Comprehensive Agile transformation framework that successfully transitioned entire organizations. Achieved 100% adoption rate while significantly reducing time-to-market for product releases.
+            A transformation framework for moving teams toward iterative product delivery. The archive and detail page use different population counts, and the project materials do not reconcile them; adoption and time-to-market figures are therefore omitted as verified outcomes.
           </p>
         </div>
       </section>
@@ -43,24 +43,10 @@ export default function AgileShiftProject() {
         </div>
       </section>
 
-      {/* Impact */}
-      <section className="py-16 px-6 bg-violet-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-foreground mb-8">Impact</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">100%</p>
-              <p className="text-muted-foreground">Agile Adoption</p>
-            </div>
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">40%</p>
-              <p className="text-muted-foreground">Reduced TTM</p>
-            </div>
-            <div className="text-center">
-              <p className="text-5xl font-bold text-primary mb-2">200+</p>
-              <p className="text-muted-foreground">Team Members Trained</p>
-            </div>
-          </div>
+      <section className="py-12 px-6 bg-violet-50">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="mb-3 text-2xl font-bold text-foreground">Measurement record</h2>
+          <p className="leading-relaxed text-muted-foreground">The project archive describes a 50-person organization while this page refers to 200+ people trained. They may refer to different scopes, but no source here resolves the difference. I have removed the adoption and delivery-speed percentages rather than infer a reconciliation. A future report should define the eligible population, adoption event, baseline, and time-to-market measure.</p>
         </div>
       </section>
 
@@ -93,12 +79,12 @@ export default function AgileShiftProject() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-bold text-foreground mb-8">My Role</h2>
           <div className="prose prose-lg text-muted-foreground">
-            <p>Spearheaded the organization-wide Agile transformation, creating frameworks, training programs, and measurement systems for sustainable change.</p>
-            <ul className="space-y-2 mt-6">
-              <li>Designed the phased transformation roadmap</li>
-              <li>Created training curriculum for 200+ team members</li>
-              <li>Established Agile Centers of Excellence</li>
-              <li>Achieved 100% adoption with 40% time-to-market improvement</li>
+            <p>The project record presents a transformation framework, but its reported organization and participant counts do not reconcile and its adoption and time-to-market measures are undefined.</p>
+            <ul className="mt-6 list-disc space-y-2 pl-5">
+              <li>Reconcile whether organization size and training reach describe different populations.</li>
+              <li>Define the eligible teams and observable behavior used to count adoption.</li>
+              <li>Specify the time-to-market baseline, start/end events, and cohort before comparing outcomes.</li>
+              <li>Report a verified scope and period before retaining impact figures.</li>
             </ul>
           </div>
         </div>

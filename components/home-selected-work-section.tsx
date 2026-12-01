@@ -15,16 +15,18 @@ const featuredProjects = [
     href: "/work/saleshandy-import-list",
     prototype: "https://csvelf.vercel.app",
     prd: "/work/saleshandy-import-list/prd",
+    caseStudy: "/case-studies/csv-import-activation",
   },
   {
     id: "saleshandy-email-lookup",
     category: "SALESHANDY · LEAD FINDER",
     title: "Email Lookup",
-    description: "Designed an email-based people lookup that matches against Saleshandy's own database of 918 million profiles—without relying on third-party data vendors. The matching approach parses name and company-domain clues, including partial-name patterns with n-gram tokenization, and was reported to reach at least 97% accuracy.",
-    mobileDescription: "Designed an email lookup that matches against Saleshandy's 918 million profiles, with reported accuracy of at least 97%.",
+    description: "Designed first-party identity matching from work-email clues. The project targeted at least 97% matching precision, but no evaluation dataset or results are available here; lookup is distinct from deliverability verification.",
+    mobileDescription: "First-party email-to-person matching; 97% is a target, not a verified result, and this is not deliverability verification.",
     href: "/work/saleshandy-email-lookup",
     prototype: "https://emaillookup.vercel.app",
     prd: "/work/saleshandy-email-lookup/prd",
+    caseStudy: "/case-studies/email-lookup-confidence",
   },
 ]
 
@@ -79,6 +81,13 @@ export function HomeSelectedWorkSection() {
                   className="inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <FileText aria-hidden="true" size={15} /> PRD
+                </Link>
+                <Link
+                  href={project.caseStudy}
+                  onClick={() => trackPortfolioEvent("case_study_card_click", { study: project.id })}
+                  className="inline-flex min-h-11 items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <FileText aria-hidden="true" size={15} /> Case study
                 </Link>
               </div>
             </article>

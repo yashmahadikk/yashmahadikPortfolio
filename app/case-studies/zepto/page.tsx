@@ -1,459 +1,105 @@
+import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowLeft, Target, Users, TrendingUp, Lightbulb, CheckCircle, AlertTriangle, BarChart3, Bell, Smartphone, Clock } from "lucide-react"
+import { ArrowLeft, ArrowUpRight } from "lucide-react"
+import { Footer } from "@/components/footer"
+import { NotificationPolicyPreview } from "@/components/notification-policy-preview"
+import { Navigation } from "@/components/navigation"
 
-export const metadata = {
-  title: "Zepto Case Study | Yash Mahadik",
-  description: "Product Teardown: App Notifications Strategy for Quick Commerce - A comprehensive analysis"
+export const metadata: Metadata = {
+  title: "Zepto notifications: earning repeat orders without notification fatigue | Yash Mahadik",
+  description: "An independent product teardown of promotional notification relevance, user control, and a proposed test of incremental completed orders.",
 }
+
+const sections = [["context", "The notification job"], ["audit", "A useful audit"], ["options", "Alternatives"], ["experiment", "Proposed experiment"], ["decision", "Decision and guardrails"]]
 
 export default function ZeptoCaseStudyPage() {
   return (
-    <main className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-        <div className="max-w-6xl mx-auto px-6 py-4">
-          <Link href="/case-studies" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
-            <ArrowLeft size={18} />
-            Back to Case Studies
-          </Link>
-        </div>
-      </nav>
+    <div className="min-h-screen bg-background text-foreground">
+      <Navigation />
+      <main className="mx-auto w-full max-w-[1600px] px-5 pb-16 pt-24 md:px-8 md:pt-28 lg:px-12">
+        <article className="mx-auto max-w-6xl">
+          <Link href="/case-studies" className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><ArrowLeft aria-hidden="true" size={16} /> Back to case studies</Link>
+          <header className="border-b border-border pb-8 md:pb-10">
+            <p className="mb-4 font-mono text-xs uppercase tracking-widest text-primary">Independent product research · Quick commerce</p>
+            <h1 className="max-w-4xl text-balance font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">Zepto notifications: earning repeat orders without notification fatigue</h1>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">The opportunity is not to send more notifications or maximize opens. It is to help an opted-in customer notice a relevant, useful reason to complete an order—while keeping essential updates reliable and promotional messages easy to control.</p>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">Evidence boundary:</span> The earlier page included undated market, order, rider, and user figures, plus illustrative personas. Those are removed as current facts. This is a product teardown and proposed experiment, not an observed campaign result.</p>
+          </header>
+          <div className="grid gap-10 pt-8 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-14">
+            <nav aria-label="On this page" className="h-fit lg:sticky lg:top-24"><p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">On this page</p><ol className="flex flex-col gap-2 border-l border-border pl-4">{sections.map(([id, label]) => <li key={id}><a href={`#${id}`} className="text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{label}</a></li>)}</ol></nav>
+            <div className="min-w-0 max-w-[74ch]">
+              <section className="mb-8 border-b border-border pb-7"><p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">60-second read</p><p className="text-lg leading-relaxed text-foreground">Separate transactional messages from discretionary promotions. Test a simple relevance rule or user-selected reminder before adding learned targeting. Assign opted-in users to a narrowly scoped promotional intervention, measure incremental completed orders and contribution per eligible user, and protect notification controls and customer trust.</p></section>
 
-      {/* Hero */}
-      <section className="pt-32 pb-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-primary text-sm font-semibold tracking-wider mb-4">ZEPTO | QUICK COMMERCE</p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-6 leading-tight">
-            Turning Notifications Into Revenue: A Product Teardown of Zepto&apos;s Push Strategy
-          </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-            A deep analysis of how quick commerce platforms can leverage AI-driven personalization and interactive notifications to boost engagement and conversion.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <div className="bg-purple-100 px-4 py-2 rounded-md">
-              <span className="text-purple-700 font-semibold">Market Share: 23%</span>
-            </div>
-            <div className="bg-emerald-100 px-4 py-2 rounded-md">
-              <span className="text-emerald-700 font-semibold">6.2M Monthly Users</span>
-            </div>
-          </div>
-        </div>
-      </section>
+              <section id="context" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">01 / Product context</p>
+                <h2 className="mb-5 font-serif text-3xl">Transactional reliability and promotional relevance are different jobs</h2>
+                <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
+                  <p>An order confirmation, substitution request, delivery update, or safety notice supports a transaction already in progress. A promotion, replenishment prompt, or personalized offer is discretionary. A test that suppresses promotional messages must not suppress essential order updates or make it harder to resolve an active order.</p>
+                  <p>Quick-commerce moments can be time-sensitive, but relevance should come from a real context the product can explain. A saved item, a user-selected reminder, or a legitimate price change can provide a reason to notify. A model that predicts an open without demonstrating customer value is not the right first investment.</p>
+                  <p>The original personas are best treated as illustrative situations, not research participants. One might want a selected household reminder; another might want fewer offers. The product should let a real customer express those preferences instead of assuming they fit a named persona.</p>
+                </div>
+              </section>
 
-      {/* Business Overview */}
-      <section className="py-16 px-6 bg-purple-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">Business Context</h2>
-          
-          <div className="grid md:grid-cols-2 gap-8 mb-8">
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="font-semibold text-foreground mb-4">Company Overview</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><strong>Founded:</strong> 2021</li>
-                <li><strong>App Downloads:</strong> 50M+</li>
-                <li><strong>Orders:</strong> 62M monthly</li>
-                <li><strong>Monthly Transacting Customers:</strong> 6.2M</li>
-                <li><strong>Monthly Active Riders:</strong> 85K</li>
-                <li><strong>Dark Stores:</strong> 490+</li>
-                <li><strong>Revenue:</strong> Rs. 2100 Cr</li>
-              </ul>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="font-semibold text-foreground mb-4">Value Proposition</h3>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2">
-                  <Clock className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>~10 minutes delivery - Solves last minute needs</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Target className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>Variety of daily use products - solves discovery cost</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Smartphone className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>Flexible payment options - solves payment anxiety</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <TrendingUp className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>Competitive pricing - easy on the wallet</span>
-                </li>
-              </ul>
-            </div>
-          </div>
+              <section id="audit" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">02 / Audit method</p>
+                <h2 className="mb-5 font-serif text-3xl">Audit every message as a decision, not a send event</h2>
+                <p className="mb-5 leading-relaxed text-muted-foreground">A useful audit records enough context to understand whether the message earned attention. Use real examples only when they were captured; otherwise mark the example hypothetical. The table below is a proposed schema, not a synthetic campaign-performance chart.</p>
+                <div className="overflow-x-auto border border-border">
+                  <table className="w-full min-w-[680px] text-left text-sm">
+                    <caption className="sr-only">Proposed notification audit fields</caption>
+                    <thead className="bg-muted text-foreground"><tr><th scope="col" className="p-3">Field</th><th scope="col" className="p-3">What to record</th><th scope="col" className="p-3">Why it matters</th></tr></thead>
+                    <tbody className="divide-y divide-border text-muted-foreground">
+                      <tr><th scope="row" className="p-3 text-foreground">Timestamp and type</th><td className="p-3">When sent; transaction, promotion, reminder, or service notice</td><td className="p-3">Separates essential from optional communication</td></tr>
+                      <tr><th scope="row" className="p-3 text-foreground">Purchase context</th><td className="p-3">Relevant order, saved item, or explicit reminder</td><td className="p-3">Shows the reason the message was sent</td></tr>
+                      <tr><th scope="row" className="p-3 text-foreground">Relevance rationale</th><td className="p-3">Rule or user preference that matched</td><td className="p-3">Makes targeting explainable and auditable</td></tr>
+                      <tr><th scope="row" className="p-3 text-foreground">Action and control</th><td className="p-3">Action offered, frequency, mute, and opt-out state</td><td className="p-3">Connects the prompt to user agency</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
 
-          <div className="bg-white p-6 rounded-lg shadow-sm">
-            <h3 className="font-semibold text-foreground mb-4">Market Share (Quick Commerce)</h3>
-            <div className="grid grid-cols-4 gap-4 text-center">
-              <div>
-                <p className="text-3xl font-bold text-emerald-600">43%</p>
-                <p className="text-sm text-muted-foreground">Blinkit</p>
-              </div>
-              <div>
-                <p className="text-3xl font-bold text-orange-500">28%</p>
-                <p className="text-sm text-muted-foreground">Swiggy Instamart</p>
-              </div>
-              <div className="bg-primary/5 rounded-lg p-2">
-                <p className="text-3xl font-bold text-primary">23%</p>
-                <p className="text-sm text-muted-foreground">Zepto</p>
-              </div>
-              <div>
-                <p className="text-3xl font-bold text-slate-400">6%</p>
-                <p className="text-sm text-muted-foreground">Others</p>
-              </div>
+              <section id="options" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">03 / Alternatives</p>
+                <h2 className="mb-5 font-serif text-3xl">Earn a baseline before investing in ML</h2>
+                <div className="overflow-x-auto border border-border">
+                  <table className="w-full min-w-[620px] text-left text-sm">
+                    <caption className="sr-only">Notification targeting alternatives and trade-offs</caption>
+                    <thead className="bg-muted text-foreground"><tr><th scope="col" className="p-3">Approach</th><th scope="col" className="p-3">Advantage</th><th scope="col" className="p-3">Trade-off</th></tr></thead>
+                    <tbody className="divide-y divide-border text-muted-foreground">
+                      <tr><th scope="row" className="p-3 text-foreground">Rules-based reminder</th><td className="p-3">Simple, explainable, low operational complexity</td><td className="p-3">May miss individual context or inventory changes</td></tr>
+                      <tr><th scope="row" className="p-3 text-foreground">User-selected reminder</th><td className="p-3">Explicit intent and clear user control</td><td className="p-3">Requires setup and preference maintenance</td></tr>
+                      <tr><th scope="row" className="p-3 text-foreground">Learned send time/content</th><td className="p-3">Can adapt to patterns if enough clean data exists</td><td className="p-3">Adds model, privacy, explainability, and drift risk</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-5 leading-relaxed text-muted-foreground">Start with rules and explicit controls. Consider machine learning only after a stable baseline shows incremental value, data quality is adequate, and targeting does not undermine customer trust.</p>
+              </section>
+
+              <section className="scroll-mt-28 border-t border-border py-9">
+                <NotificationPolicyPreview />
+              </section>
+
+              <section id="experiment" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">04 / Proposed experiment</p>
+                <h2 className="mb-5 font-serif text-3xl">Measure incremental completed orders, not opens</h2>
+                <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
+                  <p>Enroll eligible, opted-in users and randomize at the user level between the existing promotional strategy and one narrowly defined intervention. Keep transaction messages identical and outside the promotional holdout. Log assignment and exposure so that non-delivery, duplicate sends, and cross-device assignment do not blur the comparison.</p>
+                  <p>The primary measure is incremental completed orders per eligible user over a predeclared observation period, paired with contribution per eligible user after discounts and variable costs. Notification opens and sessions are diagnostics, not success. Guardrails include promotional disablement, app uninstall where measurable, complaint rate, discount spend, and repeated-purchase timing effects.</p>
+                </div>
+              </section>
+
+              <section id="decision" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">05 / Decision</p>
+                <h2 className="mb-5 font-serif text-3xl">Protect the customer&apos;s control loop</h2>
+                <p className="leading-relaxed text-muted-foreground">The recommendation is to establish a message audit, separate transactional delivery from promotional frequency, and test one explainable relevance rule. Expand only if the intervention increases completed orders and contribution per eligible customer without increasing fatigue, complaint, or discount cost beyond an agreed guardrail. No winning variant is claimed because no experiment results are supplied.</p>
+                <aside className="mt-5 border-l-2 border-primary bg-muted/60 px-4 py-3 text-sm leading-relaxed text-foreground">What would change this decision? Evidence that user-selected controls or a measured relevance model produce incremental contribution without reducing trust or suppressing important service updates.</aside>
+                <Link href="/case-studies/instamart-pickup" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-primary underline underline-offset-4">Related: quick-commerce fulfilment trade-offs <ArrowUpRight aria-hidden="true" size={15} /></Link>
+              </section>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* User Personas */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">User Personas</h2>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
-                  <span className="text-xl font-bold text-blue-600">RM</span>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">Rahul Mehta</h3>
-                  <p className="text-sm text-muted-foreground">34, Marketing Manager, Mumbai</p>
-                </div>
-              </div>
-              <p className="text-sm text-muted-foreground mb-4">Single, job demands long hours, leaving little time for traditional shopping. Prefers convenience, speed, and hassle-free experience.</p>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="text-sm font-semibold text-foreground mb-2">Goals</h4>
-                  <ul className="text-xs text-muted-foreground space-y-1">
-                    <li>Orders in small quantity to avoid waste</li>
-                    <li>Orders during break time (lunch/post office)</li>
-                    <li>Looks for promotional offers and restock reminders</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-foreground mb-2">Pain Points</h4>
-                  <ul className="text-xs text-muted-foreground space-y-1">
-                    <li>Hates too many notifications - turned off promos</li>
-                    <li>Forgets to order frequently used items</li>
-                    <li>Frustrated with longer delivery at surge times</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center">
-                  <span className="text-xl font-bold text-pink-600">PS</span>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">Priya Singh</h3>
-                  <p className="text-sm text-muted-foreground">30, Home-maker, Bangalore</p>
-                </div>
-              </div>
-              <p className="text-sm text-muted-foreground mb-4">Mother of two young children, manages household while husband works. Juggles childcare, chores, and grocery shopping while staying within budget.</p>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="text-sm font-semibold text-foreground mb-2">Goals</h4>
-                  <ul className="text-xs text-muted-foreground space-y-1">
-                    <li>Weekly grocery - baby products & household items</li>
-                    <li>Seeks particular brand for quality</li>
-                    <li>Seeks good deals/discounts with large purchases</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-foreground mb-2">Pain Points</h4>
-                  <ul className="text-xs text-muted-foreground space-y-1">
-                    <li>Frustrated with too many irrelevant notifications</li>
-                    <li>Forgets to order items, wants reminders</li>
-                    <li>Frustrated with lack of particular brand availability</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* User Journey */}
-      <section className="py-16 px-6 bg-slate-50 dark:bg-slate-900/20">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">User Journey Mapping</h2>
-          
-          <div className="overflow-x-auto">
-            <div className="flex gap-4 min-w-max pb-4">
-              {[
-                { stage: "Notification", thought: "Not sure if this is useful but let me check", emotion: "Curious" },
-                { stage: "Home Page", thought: "Checks pending cart, deals, searches products", emotion: "Exploring" },
-                { stage: "Product Discovery", thought: "Hope they add people ratings for items", emotion: "Hopeful" },
-                { stage: "Add to Cart", thought: "Why no easy comparison option?", emotion: "Frustrated" },
-                { stage: "Checkout", thought: "Thanks for pricing transparency", emotion: "Satisfied" },
-                { stage: "Waiting", thought: "Why is delivery taking longer than promised?", emotion: "Anxious" },
-                { stage: "Delivery", thought: "Why is my package unsealed?", emotion: "Concerned" },
-                { stage: "Feedback", thought: "Why rate if I don&apos;t see it on app?", emotion: "Skeptical" }
-              ].map((item, i) => (
-                <div key={i} className="bg-white p-4 rounded-lg shadow-sm min-w-[160px]">
-                  <div className="w-8 h-8 rounded-full bg-primary text-white text-sm flex items-center justify-center mb-3">
-                    {i + 1}
-                  </div>
-                  <h4 className="font-semibold text-foreground text-sm mb-2">{item.stage}</h4>
-                  <p className="text-xs text-muted-foreground mb-2 italic">&quot;{item.thought}&quot;</p>
-                  <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded">{item.emotion}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Current State Analysis */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">Current Notification Strategy Analysis</h2>
-          
-          <div className="grid md:grid-cols-2 gap-8 mb-8">
-            <div>
-              <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-                <CheckCircle className="text-emerald-500" size={20} />
-                Design Strengths
-              </h3>
-              <ul className="space-y-3 text-muted-foreground text-sm">
-                <li className="flex items-start gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0 mt-2"></span>
-                  <span><strong>Consistency:</strong> Maintains visual identity aligned with app branding</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0 mt-2"></span>
-                  <span><strong>Clarity:</strong> Concise messages, avoiding information overload</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0 mt-2"></span>
-                  <span><strong>Actionability:</strong> Clear CTAs driving user engagement</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0 mt-2"></span>
-                  <span><strong>User-Centric:</strong> Focus on delivering value</span>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-                <AlertTriangle className="text-amber-500" size={20} />
-                Areas for Improvement
-              </h3>
-              <ul className="space-y-3 text-muted-foreground text-sm">
-                <li className="flex items-start gap-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-500 flex-shrink-0 mt-2"></span>
-                  <span><strong>Limited Personalization:</strong> User data not fully leveraged</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-500 flex-shrink-0 mt-2"></span>
-                  <span><strong>Primarily Informative:</strong> Just prompts to open app</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-500 flex-shrink-0 mt-2"></span>
-                  <span><strong>Limited Customization:</strong> Standardized notification set</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Recommendations */}
-      <section className="py-16 px-6 bg-purple-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">Strategic Recommendations</h2>
-          
-          <div className="space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Lightbulb className="text-primary" size={24} />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-2">1. AI-Driven Personalization</h3>
-                  <p className="text-muted-foreground text-sm mb-4">Implement AI-driven personalization that considers a broader range of factors beyond basic purchase history.</p>
-                  <div className="bg-slate-50 p-4 rounded-lg">
-                    <p className="text-sm text-muted-foreground"><strong>Example:</strong> If a user typically orders snacks in the afternoon, Zepto could send a notification at 2 PM with a discount on their favorite snacks.</p>
-                  </div>
-                  <p className="text-sm text-emerald-600 mt-3">Impact: Likely to increase user engagement by making notifications more relevant to immediate needs</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Bell className="text-primary" size={24} />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-2">2. Interactive Notifications</h3>
-                  <p className="text-muted-foreground text-sm mb-4">Introduce interactive notifications allowing users to perform actions directly from the notification itself.</p>
-                  <div className="bg-slate-50 p-4 rounded-lg">
-                    <p className="text-sm text-muted-foreground"><strong>Example:</strong> Users could reorder a past purchase, apply a discount code, or rate their last delivery without opening the app.</p>
-                  </div>
-                  <p className="text-sm text-emerald-600 mt-3">Impact: Quicker decision-making and higher conversion rates</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Smartphone className="text-primary" size={24} />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-2">3. Notification Preference Control</h3>
-                  <p className="text-muted-foreground text-sm mb-4">Give users choice for notification types (order updates, promotional offers, restock reminders) and preferred frequency.</p>
-                  <div className="bg-slate-50 p-4 rounded-lg">
-                    <p className="text-sm text-muted-foreground"><strong>Example:</strong> User chooses promotional notifications only once a week but real-time updates on order status.</p>
-                  </div>
-                  <p className="text-sm text-emerald-600 mt-3">Impact: Reduce notification fatigue and increase user satisfaction</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Metrics Framework */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">Metrics Framework</h2>
-          
-          <div className="bg-white p-8 rounded-lg shadow-sm border border-slate-200">
-            <div className="space-y-8">
-              <div>
-                <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-                  <Target className="text-primary" size={20} />
-                  North Star Metric
-                </h3>
-                <div className="bg-primary/5 p-4 rounded-lg">
-                  <p className="font-medium text-foreground">Active User (DAU)</p>
-                  <p className="text-sm text-muted-foreground">Percentage of active users who regularly engage with Zepto&apos;s notifications</p>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-                  <BarChart3 className="text-emerald-500" size={20} />
-                  L1 Metrics
-                </h3>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="bg-slate-50 p-4 rounded-lg">
-                    <p className="font-medium text-foreground">Click Through Rate (CTR)</p>
-                    <p className="text-xs text-muted-foreground">Per notification type - measures content, timing, and relevance effectiveness</p>
-                  </div>
-                  <div className="bg-slate-50 p-4 rounded-lg">
-                    <p className="font-medium text-foreground">Conversion Rate</p>
-                    <p className="text-xs text-muted-foreground">Users who completed desired action (add to cart etc)</p>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-                  <TrendingUp className="text-blue-500" size={20} />
-                  L2 Metrics
-                </h3>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="bg-slate-50 p-4 rounded-lg">
-                    <p className="font-medium text-foreground">Retention Rate</p>
-                    <p className="text-xs text-muted-foreground">Users who continue using app after notifications (7-day, 30-day)</p>
-                  </div>
-                  <div className="bg-slate-50 p-4 rounded-lg">
-                    <p className="font-medium text-foreground">Engagement Time Post-Notification</p>
-                    <p className="text-xs text-muted-foreground">How long users stay within app after notification</p>
-                  </div>
-                  <div className="bg-slate-50 p-4 rounded-lg">
-                    <p className="font-medium text-foreground">Session Frequency</p>
-                    <p className="text-xs text-muted-foreground">Avg sessions after notification within specific timeframe</p>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-                  <AlertTriangle className="text-red-500" size={20} />
-                  Counter/Failure Metric
-                </h3>
-                <div className="bg-red-50 p-4 rounded-lg border border-red-100">
-                  <p className="font-medium text-foreground">Opt-out Rate</p>
-                  <p className="text-xs text-muted-foreground">Percentage of users who don&apos;t find notifications solving their purpose. High number means overstepping user preferences.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Tech Considerations */}
-      <section className="py-16 px-6 bg-slate-50 dark:bg-slate-900/20">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">Technical Considerations</h2>
-          
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="font-semibold text-foreground mb-4">Current Tech Stack</h3>
-              <ul className="space-y-3 text-muted-foreground text-sm">
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="text-emerald-500 flex-shrink-0 mt-0.5" size={16} />
-                  <span>Real-time data processing for timely messaging</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="text-emerald-500 flex-shrink-0 mt-0.5" size={16} />
-                  <span>Scalability to handle large user volumes</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle className="text-emerald-500 flex-shrink-0 mt-0.5" size={16} />
-                  <span>Analytics integration for performance monitoring</span>
-                </li>
-              </ul>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="font-semibold text-foreground mb-4">Required Enhancements</h3>
-              <ul className="space-y-3 text-muted-foreground text-sm">
-                <li className="flex items-start gap-2">
-                  <Lightbulb className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>Advanced ML targeting for highly personalized notifications</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Lightbulb className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>Interactive notification SDK integration</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Lightbulb className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>User preference management system</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-2xl font-serif text-foreground mb-4">Interested in discussing this analysis?</h2>
-          <p className="text-muted-foreground mb-8">I&apos;d love to walk you through the full teardown and strategic recommendations.</p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4">
-            <Link
-              href="/#contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 bg-primary text-primary-foreground font-semibold text-sm md:text-base hover:bg-primary/90 transition-colors rounded-md"
-            >
-              Get In Touch
-            </Link>
-            <Link
-              href="/case-studies"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 bg-transparent text-foreground font-semibold text-sm md:text-base border border-border rounded-md hover:border-primary hover:text-primary transition-colors"
-            >
-              View More Case Studies
-            </Link>
-          </div>
-        </div>
-      </section>
-    </main>
+        </article>
+      </main>
+      <Footer />
+    </div>
   )
 }

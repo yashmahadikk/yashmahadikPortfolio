@@ -1,259 +1,98 @@
+import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowLeft, Sparkles, Zap, Users, Workflow, Brain, TrendingUp, Code } from "lucide-react"
+import { ArrowLeft, ArrowUpRight } from "lucide-react"
+import { Footer } from "@/components/footer"
+import { Navigation } from "@/components/navigation"
 
-export const metadata = {
-  title: "Notion AI Feature Development | Yash Mahadik",
-  description: "New Product Development: How Notion AI Transformed from Document Editor to AI Workspace"
+export const metadata: Metadata = {
+  title: "Contextual AI in a workspace: value, trust, and cost of completing a task | Yash Mahadik",
+  description: "A strategy and evaluation essay comparing manual retrieval, keyword search, and contextual AI for authorized workspace knowledge.",
 }
+
+const sections = [["task", "Choose a narrow task"], ["alternatives", "Compare the paths"], ["trust", "Trust and permissions"], ["evaluation", "Evaluate task completion"], ["economics", "Price the value unit"]]
 
 export default function NotionCaseStudyPage() {
   return (
-    <main className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-        <div className="max-w-6xl mx-auto px-6 py-4">
-          <Link href="/case-studies" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
-            <ArrowLeft size={18} />
-            Back to Case Studies
-          </Link>
-        </div>
-      </nav>
+    <div className="min-h-screen bg-background text-foreground">
+      <Navigation />
+      <main className="mx-auto w-full max-w-[1600px] px-5 pb-16 pt-24 md:px-8 md:pt-28 lg:px-12">
+        <article className="mx-auto max-w-6xl">
+          <Link href="/case-studies" className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><ArrowLeft aria-hidden="true" size={16} /> Back to case studies</Link>
+          <header className="border-b border-border pb-8 md:pb-10">
+            <p className="mb-4 font-mono text-xs uppercase tracking-widest text-primary">Strategy essay · Workspace AI</p>
+            <h1 className="max-w-4xl text-balance font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">Contextual AI in a workspace: value, trust, and cost of completing a task</h1>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">An AI answer is useful only when it helps someone finish work using information they are authorized to see. This analysis compares manual retrieval, keyword search, and contextual AI for a narrow task rather than attributing company outcomes to a broad feature strategy.</p>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">Evidence boundary:</span> Historical product details and pricing need dated sources. No internal Notion roadmap, AI-credit policy, revenue, usage, or evaluation result is asserted here.</p>
+          </header>
+          <div className="grid gap-10 pt-8 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-14">
+            <nav aria-label="On this page" className="h-fit lg:sticky lg:top-24"><p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">On this page</p><ol className="flex flex-col gap-2 border-l border-border pl-4">{sections.map(([id, label]) => <li key={id}><a href={`#${id}`} className="text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{label}</a></li>)}</ol></nav>
+            <div className="min-w-0 max-w-[74ch]">
+              <section className="mb-8 border-b border-border pb-7"><p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">60-second read</p><p className="text-lg leading-relaxed text-foreground">Start with a question across a user-authorized project space, cite the source passages, and let the user correct or open them. Compare against manual retrieval and keyword search. Measure task correctness, source faithfulness, correction burden, and cost—not feature clicks or company-level financial claims.</p></section>
 
-      {/* Hero */}
-      <section className="pt-32 pb-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-primary text-sm font-semibold tracking-wider mb-4">NOTION | PRODUCTIVITY SOFTWARE</p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif italic text-foreground mb-6 leading-tight">
-            From Document Editor to AI-Powered Workspace: Notion&apos;s Feature Roadmap
-          </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-            New product feature strategy for Notion AI—seamless AI integration into workflows. How Notion expanded from a document tool into a $10B+ AI-first workspace platform through strategic feature development.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <div className="bg-gray-100 dark:bg-gray-900/40 px-4 py-2 rounded-md">
-              <span className="text-gray-700 dark:text-gray-300 font-semibold">$10B Valuation</span>
-            </div>
-            <div className="bg-purple-100 dark:bg-purple-900/40 px-4 py-2 rounded-md">
-              <span className="text-purple-700 dark:text-purple-300 font-semibold">8M+ Users</span>
-            </div>
-            <div className="bg-blue-100 dark:bg-blue-900/40 px-4 py-2 rounded-md">
-              <span className="text-blue-700 dark:text-blue-300 font-semibold">AI Feature Launch 2023</span>
-            </div>
-          </div>
-        </div>
-      </section>
+              <section id="task" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">01 / Product task</p>
+                <h2 className="mb-5 font-serif text-3xl">Answer one question from notes the user can already access</h2>
+                <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
+                  <p>A bounded example is: “What decision did the project team make about the launch date, and where is it recorded?” The user can find the answer manually, search project notes with keywords, or ask an assistant to retrieve relevant context and summarize it. The job is to reach a correct, attributable answer with less effort—not to generate text for its own sake.</p>
+                  <p>This narrow task makes the failure modes observable. A summary may omit a qualification. A search result may miss a paraphrase. An AI answer may blend two decisions, rely on a stale note, or cite a document that no longer reflects the current plan. If a simple retrieval task is not reliable, adding general writing features will not repair the trust gap.</p>
+                </div>
+              </section>
 
-      {/* Challenge */}
-      <section className="py-16 px-6 bg-gray-50 dark:bg-gray-900/20">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">The Challenge</h2>
-          
-          <div className="grid md:grid-cols-2 gap-8 mb-8">
-            <div className="bg-white dark:bg-card p-6 rounded-lg shadow-sm">
-              <h3 className="font-semibold text-foreground mb-4">Notion's Strength</h3>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2">
-                  <Workflow className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>Infinitely flexible database-first architecture</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Users className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>Strong community and 8M+ loyal users</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Code className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>Open API and developer ecosystem</span>
-                </li>
-              </ul>
-            </div>
-            <div className="bg-white dark:bg-card p-6 rounded-lg shadow-sm">
-              <h3 className="font-semibold text-foreground mb-4">The Problem to Solve</h3>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2">
-                  <Brain className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>Repetitive tasks: Writing, summarization, formatting</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <TrendingUp className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>Keeping up with ChatGPT/Claude momentum</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Zap className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                  <span>Making AI accessible without leaving Notion</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+              <section id="alternatives" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">02 / Alternatives</p>
+                <h2 className="mb-5 font-serif text-3xl">Use AI only when it improves the whole task</h2>
+                <div className="overflow-x-auto border border-border">
+                  <table className="w-full min-w-[600px] text-left text-sm">
+                    <caption className="sr-only">Workspace retrieval approach trade-offs</caption>
+                    <thead className="bg-muted text-foreground"><tr><th scope="col" className="p-3">Approach</th><th scope="col" className="p-3">Strength</th><th scope="col" className="p-3">Limit</th></tr></thead>
+                    <tbody className="divide-y divide-border text-muted-foreground">
+                      <tr><th scope="row" className="p-3 text-foreground">Manual retrieval</th><td className="p-3">Direct control and source inspection</td><td className="p-3">Can require substantial navigation</td></tr>
+                      <tr><th scope="row" className="p-3 text-foreground">Keyword search</th><td className="p-3">Fast, inspectable, lower generation cost</td><td className="p-3">May miss paraphrase or relationships</td></tr>
+                      <tr><th scope="row" className="p-3 text-foreground">Contextual AI</th><td className="p-3">Can synthesize multiple relevant passages</td><td className="p-3">Adds hallucination, latency, and permission risks</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
 
-      {/* Strategy */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">Feature Development Strategy</h2>
-          
-          <div className="space-y-12">
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-4 flex items-center gap-2">
-                <Sparkles size={24} className="text-primary" />
-                1. Contextual AI Integration
-              </h3>
-              <p className="text-muted-foreground mb-4">
-                Rather than a separate AI tool, Notion integrated AI directly into the workflow. Users could highlight text and get suggestions for completion, expansion, or summarization. This kept users in Notion, didn't require them to learn new interfaces, and felt native to their existing workflows.
-              </p>
-              <div className="bg-gray-50 p-4 rounded-lg border border-border">
-                <p className="text-sm font-semibold text-foreground mb-2">Key Features Released</p>
-                <ul className="space-y-1 text-sm text-muted-foreground">
-                  <li>• Auto-complete for text and data</li>
-                  <li>• Summarization for long documents</li>
-                  <li>• Tone adjustment (formal, casual, etc.)</li>
-                  <li>• Question answering from your workspace</li>
-                  <li>• Brainstorming and idea generation</li>
+              <section id="trust" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">03 / Trust and permissions</p>
+                <h2 className="mb-5 font-serif text-3xl">A useful answer cannot widen access</h2>
+                <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
+                  <p>Retrieval must honor the user&apos;s existing document and workspace permissions at the moment of the request. A model should not receive content the user could not open, and a generated summary should not reveal restricted notes through a citation or paraphrase. If permission changes during indexing or generation, the system needs a clear policy for stale access.</p>
+                  <p>Show source links close to claims, identify when evidence is missing or contradictory, and let users correct a wrong answer. Stale content, duplicate notes, and ambiguous decisions should be visible limitations—not silently merged into a confident narrative. Latency, model cost, and failure recovery also belong in the product decision.</p>
+                </div>
+              </section>
+
+              <section id="evaluation" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">04 / Proposed evaluation</p>
+                <h2 className="mb-5 font-serif text-3xl">Score correctness and provenance separately</h2>
+                <p className="mb-5 leading-relaxed text-muted-foreground">Create a consented evaluation set of realistic questions and authorized source documents. Define a correctness rubric before review: whether the answer matches the documented decision, preserves important qualifications, and cites the supporting passage. Include unanswerable questions, conflicting notes, stale content, and documents the user cannot access. Use independent reviewers for ambiguous cases.</p>
+                <ul className="list-disc flex flex-col gap-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                  <li>Task completion and time to a correct answer, compared with manual and keyword baselines.</li>
+                  <li>Claim-level source support, omission rate, and unsupported-answer rate.</li>
+                  <li>User correction time, answer abandonment, and latency percentiles.</li>
+                  <li>Permission leakage tests and performance on unavailable or contradictory evidence.</li>
                 </ul>
-              </div>
-            </div>
+              </section>
 
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-4 flex items-center gap-2">
-                <Code size={24} className="text-primary" />
-                2. Database-Level AI
-              </h3>
-              <p className="text-muted-foreground mb-4">
-                Notion's database infrastructure became a playground for AI. New properties like "AI-generated summary" or "sentiment analysis" turned tables into intelligent workspaces. This added significant value for teams managing CRMs, project trackers, and content databases.
-              </p>
-            </div>
+              <section id="economics" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">05 / Value and cost</p>
+                <h2 className="mb-5 font-serif text-3xl">Price the completed task, not an unverified feature story</h2>
+                <p className="leading-relaxed text-muted-foreground">Compare the value of a correctly completed task with inference, retrieval, storage, support, and correction costs. Do not invent company margins or assume that contextual AI can be priced as an add-on without evidence. Historical product pricing belongs with a date and source. A helpful answer is not proof of incremental ARR or lower churn.</p>
+              </section>
 
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-4 flex items-center gap-2">
-                <Users size={24} className="text-primary" />
-                3. Transparent, User-Controlled Pricing
-              </h3>
-              <p className="text-muted-foreground mb-4">
-                Rather than adding AI as a mystery tax, Notion created a transparent "Add-On" model. Users earned AI credits through various actions (sharing templates, inviting team members, etc.) or purchased them directly. This transparency prevented price shock and maintained trust.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-4 flex items-center gap-2">
-                <Zap size={24} className="text-primary" />
-                4. Iterative Launch & Feedback
-              </h3>
-              <p className="text-muted-foreground">
-                Notion AI didn't launch as a complete suite. It rolled out incrementally, with each feature tested with power users first, gathering feedback, then expanding. This approach prevented over-building the wrong features and kept existing users engaged during the rollout.
-              </p>
+              <section id="decision" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">06 / Decision</p>
+                <h2 className="mb-5 font-serif text-3xl">What would change this recommendation?</h2>
+                <p className="leading-relaxed text-muted-foreground">I would expand the scope only if a bounded set of authorized tasks shows a meaningful improvement over search, with source-faithful answers, manageable correction time, acceptable latency and cost, and no permission leakage. If keyword search is already enough, keep it simple. If the answer is wrong or untraceable, do not conceal that with a more polished interface.</p>
+                <aside className="mt-5 border-l-2 border-primary bg-muted/60 px-4 py-3 text-sm leading-relaxed text-foreground">The product strategy here is an evaluation proposal, not an account of Notion&apos;s internal strategy or a measured feature outcome.</aside>
+                <Link href="/case-studies/product-strategy-deep-dive" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-primary underline underline-offset-4">Related: product strategy methodology <ArrowUpRight aria-hidden="true" size={15} /></Link>
+              </section>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Impact */}
-      <section className="py-16 px-6 bg-purple-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">Projected Impact</h2>
-          
-          <div className="grid md:grid-cols-3 gap-6 mb-8">
-            <div className="bg-white p-6 rounded-lg shadow-sm text-center">
-              <p className="text-4xl font-bold text-primary mb-2">35%</p>
-              <p className="text-muted-foreground text-sm">Expected increase in daily active features</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-sm text-center">
-              <p className="text-4xl font-bold text-primary mb-2">$50M+</p>
-              <p className="text-muted-foreground text-sm">Estimated incremental ARR from AI features</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-sm text-center">
-              <p className="text-4xl font-bold text-primary mb-2">28%</p>
-              <p className="text-muted-foreground text-sm">Projected reduction in churn from enterprise features</p>
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-lg shadow-sm">
-            <h3 className="font-semibold text-foreground mb-4">Why This Approach Works</h3>
-            <ul className="space-y-3 text-sm text-muted-foreground">
-              <li className="flex items-start gap-2">
-                <Workflow className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                <span>Contextual AI feels like a natural extension, not a separate tool</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Users className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                <span>Existing users get AI superpowers without learning new interfaces</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Brain className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                <span>AI adds the "thinking" layer that Notion was missing</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <TrendingUp className="text-primary flex-shrink-0 mt-0.5" size={16} />
-                <span>Captures more user time and stickiness through productivity gains</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Competitive Landscape */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">Competitive Positioning</h2>
-          
-          <p className="text-muted-foreground mb-8">
-            Notion positioned Notion AI against both ChatGPT-style interfaces and enterprise knowledge management tools. By keeping AI native to Notion's workspace, users never had to leave their "system of record" to get intelligence. This contextualized AI feel became Notion's competitive advantage.
-          </p>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-gray-50 p-6 rounded-lg border border-border">
-              <h3 className="font-semibold text-foreground mb-3">ChatGPT / Claude</h3>
-              <p className="text-sm text-muted-foreground">General purpose, requires switching context</p>
-            </div>
-            <div className="bg-purple-50 p-6 rounded-lg border border-purple-200">
-              <h3 className="font-semibold text-foreground mb-3">Notion AI (Notion's Advantage)</h3>
-              <p className="text-sm text-muted-foreground">Contextual, knows your workspace, integrated workflow</p>
-            </div>
-            <div className="bg-gray-50 p-6 rounded-lg border border-border">
-              <h3 className="font-semibold text-foreground mb-3">Microsoft Copilot</h3>
-              <p className="text-sm text-muted-foreground">Enterprise-focused, tied to Microsoft ecosystem</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Lessons */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-serif text-foreground mb-8">Strategic Lessons</h2>
-          
-          <div className="space-y-4">
-            <div className="bg-white p-6 rounded-lg border border-border">
-              <p className="font-semibold text-foreground mb-2">AI should be contextual, not modal</p>
-              <p className="text-muted-foreground text-sm">Users don't want to switch to ChatGPT. They want intelligence where they work. Notion's approach of integrating AI into the workspace feels natural.</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg border border-border">
-              <p className="font-semibold text-foreground mb-2">Transparency builds trust</p>
-              <p className="text-muted-foreground text-sm">By creating a clear credit system rather than hidden AI costs, Notion maintained user trust during a sensitive feature rollout.</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg border border-border">
-              <p className="font-semibold text-foreground mb-2">Iteration &gt; Big Bang Launch</p>
-              <p className="text-muted-foreground text-sm">Rolling out features incrementally allowed Notion to gather feedback and avoid building expensive features users didn't want.</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg border border-border">
-              <p className="font-semibold text-foreground mb-2">Platform advantages compound</p>
-              <p className="text-muted-foreground text-sm">Notion's existing database architecture and API ecosystem made AI integration faster and more natural than it would be for point solutions.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-muted-foreground mb-6">
-            Notion's AI strategy shows how product companies can integrate emerging technologies without losing focus on their core value proposition. By making AI contextual and maintaining user control, Notion positioned itself as an AI-first workspace rather than a tool that bolted AI on as an afterthought.
-          </p>
-          <Link href="/case-studies" className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-semibold rounded-md hover:bg-primary/90 transition-colors">
-            <ArrowLeft size={18} />
-            Back to All Case Studies
-          </Link>
-        </div>
-      </section>
-    </main>
+        </article>
+      </main>
+      <Footer />
+    </div>
   )
 }

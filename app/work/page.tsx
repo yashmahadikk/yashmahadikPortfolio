@@ -44,9 +44,9 @@ const projects: Project[] = [
     description:
       "Identify the right prospect from an email address using first-party data and intelligent matching.",
     metrics: [
-      "918M Profile Database",
-      "97%+ Reported Accuracy",
-      "No Vendor Data",
+      "First-party matching",
+      "97% target; evaluation not supplied",
+      "Identity lookup ≠ deliverability verification",
     ],
     accent: "#8196B5",
     href: "/work/saleshandy-email-lookup",
@@ -72,14 +72,14 @@ const projects: Project[] = [
     title: "SprintUp",
     category: "AGENTIC AI · PRODUCTIVITY",
     description:
-      "An autonomous AI project manager that coordinates teams, manages tasks and automates project execution.",
+      "SprintUp began as a proposal to turn meeting commitments into reviewable draft tasks. The project account attributes its later stop decision to overlap with capabilities bundled by an incumbent.",
     metrics: [
-      "25% Productivity Boost",
-      "Workflow Automation",
-      "Sprint Planning",
+      "Meeting capture",
+      "Source-linked draft actions",
+      "Retrospective",
     ],
     accent: "#B5A078",
-    href: "/work/sprintup",
+    href: "/case-studies/sprintup-postmortem",
   },
   {
     id: "measureai",
@@ -88,9 +88,9 @@ const projects: Project[] = [
     description:
       "AI-powered dimension mapping that replaces manual measurements with a single intelligent scan.",
     metrics: [
-      "87% Efficiency Gain",
-      "Computer Vision",
-      "Sub-10 Sec",
+      "Computer vision concept",
+      "Task and capture time need definition",
+      "Evaluation scope not supplied",
     ],
     accent: "#82A397",
     href: "/work/measureai",
@@ -102,9 +102,9 @@ const projects: Project[] = [
     description:
       "An enterprise automation platform that accelerates large-scale data processing through intelligent pipelines.",
     metrics: [
-      "60% Faster Processing",
-      "Large-Scale Operations",
-      "Pipeline Optimization",
+      "Data-processing platform",
+      "Throughput benchmark not supplied",
+      "SLA status not verified",
     ],
     accent: "#B396A2",
     href: "/work/dataflow",
@@ -116,9 +116,9 @@ const projects: Project[] = [
     description:
       "A structured transformation framework that helps organizations adopt agile practices and improve product delivery.",
     metrics: [
-      "100% Adoption",
-      "50-Person Organization",
-      "15-Week Rollout",
+      "Transformation framework",
+      "Population scope unresolved",
+      "Adoption and time-to-market definitions needed",
     ],
     accent: "#A395B3",
     href: "/work/agileshift",
@@ -130,9 +130,9 @@ const projects: Project[] = [
     description:
       "A screen-free learning experience for toddlers, designed for multiple languages and five global markets.",
     metrics: [
-      "$7 COGS",
-      "5 Markets",
-      "85% Parent Satisfaction",
+      "$7 unit-cost target",
+      "Multi-market planning in source deck",
+      "Satisfaction figure author-reported; scope unclear",
     ],
     accent: "#83A6A5",
     href: "/case-studies/electronic-soundbook",

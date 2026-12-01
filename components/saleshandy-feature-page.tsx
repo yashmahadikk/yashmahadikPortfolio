@@ -10,6 +10,8 @@ type SaleshandyFeaturePageProps = {
   description: string
   prototypeUrl: string
   prdUrl: string
+  caseStudyUrl?: string
+  caseStudyLabel?: string
   highlights: string[]
 }
 
@@ -19,6 +21,8 @@ export function SaleshandyFeaturePage({
   description,
   prototypeUrl,
   prdUrl,
+  caseStudyUrl,
+  caseStudyLabel = "Read the case study",
   highlights,
 }: SaleshandyFeaturePageProps) {
   return (
@@ -49,11 +53,14 @@ export function SaleshandyFeaturePage({
               ))}
             </ul>
           </div>
-          <SaleshandyFeatureActions
-            prototypeUrl={prototypeUrl}
-            prdUrl={prdUrl}
-            project={title === "Email Lookup" ? "saleshandy-email-lookup" : "saleshandy-import-list"}
-          />
+          <div className="flex flex-col gap-4">
+            <SaleshandyFeatureActions
+              prototypeUrl={prototypeUrl}
+              prdUrl={prdUrl}
+              project={title === "Email Lookup" ? "saleshandy-email-lookup" : "saleshandy-import-list"}
+            />
+            {caseStudyUrl && <Link href={caseStudyUrl} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{caseStudyLabel}<ArrowLeft aria-hidden="true" size={15} className="rotate-180" /></Link>}
+          </div>
         </div>
       </section>
       <Footer />

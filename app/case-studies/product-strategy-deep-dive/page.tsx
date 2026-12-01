@@ -4,9 +4,9 @@ import { Footer } from "@/components/footer"
 import { Navigation } from "@/components/navigation"
 
 export const metadata = {
-  title: "Product Strategy Deep Dive | Yash Mahadik",
+  title: "From competing opportunities to a testable product strategy | Yash Mahadik",
   description:
-    "A long-form product strategy case study on moving from a broad ambition to a focused, testable roadmap tied to customer and business outcomes.",
+    "An illustrative methodology essay about choosing one product bet under a fixed capacity constraint, sequencing evidence, and defining stop/scale rules.",
 }
 
 const contents = [
@@ -62,10 +62,10 @@ export default function ProductStrategyDeepDivePage() {
           <div>
             <p className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-primary">Product strategy / Opportunity to execution</p>
             <h1 className="max-w-4xl text-balance font-serif text-4xl leading-tight tracking-tight md:text-6xl">
-              Product Strategy Deep Dive: Turning Ambition Into a Focused Roadmap
+              From competing opportunities to a testable product strategy
             </h1>
             <p className="mt-7 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-              A product strategy is a set of choices about which customers to serve, what valuable problem to solve, how to win, and what the organization will deliberately not do. This case study walks through a practical strategy process that connects customer evidence to business outcomes and turns uncertainty into a sequence of testable decisions.
+              This methodology essay follows one fictional B2B collaboration product through a fixed next-quarter capacity constraint: one product squad can pursue one major bet while protecting reliability work. The example compares core activation, recurring use, and an adjacent segment, then makes the trade-offs and evidence thresholds explicit.
             </p>
             <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
               Framing note: this is an illustrative strategy deep dive, not a claim about a named company or achieved business results. Metrics and experiments are examples to adapt and validate with real customer and market data.
@@ -130,6 +130,12 @@ export default function ProductStrategyDeepDivePage() {
               <Point title="Capabilities to build">Identify the product, operational, technical, and go-to-market capabilities that make the promise real. Capabilities are not a generic list of competencies; they are the specific things the company must reliably do better.</Point>
               <Point title="What to defer">Write down attractive opportunities the team will not pursue in this horizon, and why. This reduces hidden commitments and provides a principled response when new requests appear.</Point>
               <p>A useful strategy can be stated in a few testable sentences. If a team cannot explain the choice without relying on slogans, the work is not finished. Invite dissent early, surface conflicting assumptions, and distinguish evidence-based disagreement from differences in risk tolerance.</p>
+              <Point title="Illustrative choice under fixed capacity">In the fictional example, prioritize core activation because the assumed capacity is one major bet and the team cannot yet support a second audience. Defer recurring-use mechanics until a real recurring job is evidenced; defer the adjacent segment until service needs and willingness to switch are understood. This is an example of reasoning, not an employer roadmap.</Point>
+              <div className="border-y border-border py-5">
+                <p className="mb-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">Decision log template · illustrative entry</p>
+                <p><strong className="text-foreground">Choice:</strong> improve core activation. <strong className="text-foreground">Assumption:</strong> target users fail to reach first value because one reversible step is unclear. <strong className="text-foreground">Evidence needed:</strong> task observation and baseline completion by eligible cohort. <strong className="text-foreground">Review rule:</strong> stop or reframe if the friction is not present or the treatment harms completion quality.</p>
+              </div>
+              <p>Evidence that would reverse the choice: research showing activation is already reliable while a distinct, frequent recurring job is poorly served and customers have a credible reason to return. The choice is intentionally revisable rather than hidden inside a weighted score.</p>
             </Section>
 
             <Section id="bets" eyebrow="05 / Strategic bets" title="Connect initiatives to a chain of value.">

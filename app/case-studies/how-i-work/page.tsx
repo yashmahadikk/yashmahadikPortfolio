@@ -1,10 +1,8 @@
-import Link from "next/link"
-import { ArrowLeft, Download } from "lucide-react"
 import { HowIWorkClient } from "@/components/how-i-work-client"
 
 export const metadata = {
-  title: "How I Work: Rapid Prototyping with AI | Yash Mahadik",
-  description: "My repeatable process for building prototypes in an afternoon using version-by-version iteration, real data from message one, and logic before polish."
+  title: "How I Work: product discovery and rapid prototyping | Yash Mahadik",
+  description: "A practical guide to problem framing, version-by-version prototyping, real data early, and logic before polish. Includes the original PDF and links to two methodology essays."
 }
 
 export default function HowIWorkCaseStudyPage() {

@@ -1,302 +1,86 @@
-'use client'
-
+import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
-import { Navigation } from "@/components/navigation"
+import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { Footer } from "@/components/footer"
+import { Navigation } from "@/components/navigation"
+
+export const metadata: Metadata = {
+  title: "SprintUp: turning meeting commitments into reviewable tasks | Yash Mahadik",
+  description: "The original SprintUp product definition narrows meeting intelligence to draft actions, source timestamps, human review, and approved task creation.",
+}
+
+const sections = [["problem", "The product problem"], ["scope", "First release"], ["flow", "Trustworthy execution"], ["architecture", "Build and buy"], ["measurement", "Evaluation"], ["risks", "Risks and decision"]]
 
 export default function SprintUpPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
-
-      {/* Hero Section */}
-      <section className="py-16 md:py-24 px-6 pt-32">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-sm font-semibold tracking-wider text-primary mb-2">SPRINTUP | PRD</p>
-          <h1 className="text-4xl md:text-5xl font-serif italic text-foreground mb-6">
-            Voice-Activated Project Management for Engineering Teams
-          </h1>
-          <p className="text-lg text-muted-foreground mb-8">
-            A comprehensive Product Requirements Document for SprintUp — an AI-powered platform that eliminates post-meeting admin overhead by automatically converting verbal commitments and blockers into actionable tickets. Achieve 70% reduction in administrative work and reclaim 2+ hours per sprint per developer.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <div className="flex flex-col">
-              <span className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Type</span>
-              <span className="text-sm font-medium">B2B SaaS / Development Productivity</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Market</span>
-              <span className="text-sm font-medium">Agile Software Development Teams</span>
-            </div>
-          </div>
-          <div className="pt-4">
-            <a
-              href="https://docs.google.com/document/d/1FiJ5XTT9VRfQ_OwUkULP6cbIpZL1zYyEOLrXMsoo36Q/edit?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              Read Full In-Depth PRD
-              <ArrowUpRight size={18} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-16 px-6 bg-muted/30">
-        <div className="max-w-4xl mx-auto space-y-12">
-
-          {/* Problem Statement */}
-          <div>
-            <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-4">Problem Statement</h2>
-            <p className="text-base text-muted-foreground mb-4">
-              Software development teams are hemorrhaging time on invisible administrative work. Every sprint, engineers spend 2–3 hours transcribing stand-ups, manually creating tickets from verbal discussions, updating project boards, and documenting decisions — none of which produces a single line of code. This "invisible tax" compounds across team size and sprint cycles, silently destroying velocity, accelerating burnout, and frustrating the engineers who built their careers to solve problems, not fill out forms.
-            </p>
-            <p className="text-base text-muted-foreground">
-              The core failure is structural: the tools that manage development work (Jira, Asana, Linear) were designed to store tasks, not generate them. They sit passively while engineers manually bridge the gap between what was said in a meeting and what needs to happen on the board. SprintUp eliminates that gap entirely.
-            </p>
-          </div>
-
-          {/* Key Pain Points */}
-          <div>
-            <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-4">Key Pain Points</h2>
-            <ul className="space-y-3">
-              <li className="flex gap-3">
-                <span className="text-primary font-bold">•</span>
-                <span className="text-muted-foreground"><strong>No voice-to-action capability:</strong> All existing PM tools require 100% manual data entry. Nothing listens, nothing acts.</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-primary font-bold">•</span>
-                <span className="text-muted-foreground"><strong>Post-meeting admin tax:</strong> A 30-minute stand-up typically generates 20 additional minutes of ticket updates per engineer.</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-primary font-bold">•</span>
-                <span className="text-muted-foreground"><strong>Action item decay:</strong> Verbal commitments and blockers go untracked within 24 hours (55% of cases).</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-primary font-bold">•</span>
-                <span className="text-muted-foreground"><strong>Context-switching penalty:</strong> 23 minutes on average to restore full focus after interruptions.</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-primary font-bold">•</span>
-                <span className="text-muted-foreground"><strong>Poor documentation quality:</strong> Manual notes are incomplete and inconsistent; critical decisions get lost.</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Quantified Metrics */}
-          <div>
-            <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-4">Quantified Pain Points</h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-red-50 p-6 rounded-lg">
-                <p className="text-3xl font-bold text-red-600 mb-2">62%</p>
-                <p className="text-sm text-muted-foreground">of developers report admin overhead consuming 2–3 hours per sprint</p>
-              </div>
-              <div className="bg-orange-50 p-6 rounded-lg">
-                <p className="text-3xl font-bold text-orange-600 mb-2">55%</p>
-                <p className="text-sm text-muted-foreground">of verbal commitments go untracked within 24 hours</p>
-              </div>
-              <div className="bg-yellow-50 p-6 rounded-lg">
-                <p className="text-3xl font-bold text-yellow-600 mb-2">57%</p>
-                <p className="text-sm text-muted-foreground">report burnout symptoms with admin overhead as top-3 factor</p>
-              </div>
-              <div className="bg-amber-50 p-6 rounded-lg">
-                <p className="text-3xl font-bold text-amber-600 mb-2">48%</p>
-                <p className="text-sm text-muted-foreground">cite context-switching as primary productivity killer</p>
-              </div>
+      <main className="mx-auto w-full max-w-[1600px] px-5 pb-16 pt-24 md:px-8 md:pt-28 lg:px-12">
+        <article className="mx-auto max-w-6xl">
+          <Link href="/case-studies" className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><ArrowLeft aria-hidden="true" size={16} /> Back to case studies</Link>
+          <header className="border-b border-border pb-8 md:pb-10">
+            <p className="mb-4 font-mono text-xs uppercase tracking-widest text-primary">Product concept · Original PRD</p>
+            <h1 className="max-w-4xl text-balance font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">SprintUp: turning meeting commitments into reviewable tasks</h1>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">The first release should capture or import a meeting, draft action items with source timestamps, and require human review before creating tasks in a team&apos;s existing project tool. Autonomous project management and predictive sprint modeling are later bets, not prerequisites.</p>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground"><span className="font-semibold text-foreground">Evidence boundary:</span> This page describes a product definition. The PRD includes productivity and capture targets without a visible sample, denominator, or measurement record; they are not presented as results.</p>
+            <a href="https://docs.google.com/document/d/1FiJ5XTT9VRfQ_OwUkULP6cbIpZL1zYyEOLrXMsoo36Q/edit?usp=sharing" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Read the original PRD <ArrowUpRight aria-hidden="true" size={15} /></a>
+          </header>
+          <div className="grid gap-10 pt-8 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-14">
+            <nav aria-label="On this page" className="h-fit lg:sticky lg:top-24"><p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">On this page</p><ol className="flex flex-col gap-2 border-l border-border pl-4">{sections.map(([id, label]) => <li key={id}><a href={`#${id}`} className="text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{label}</a></li>)}</ol></nav>
+            <div className="min-w-0 max-w-[74ch]">
+              <section className="mb-8 border-b border-border pb-7"><p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">60-second read</p><p className="text-lg leading-relaxed text-foreground">Meetings create context, decisions, and commitments that are easy to lose when someone must re-enter them manually. SprintUp should first make extraction reviewable and reversible. A confidence score should route work to a person, never silently authorize a task assignment.</p></section>
+              <section id="problem" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">01 / Product problem</p>
+                <h2 className="mb-5 font-serif text-3xl">Bridge the gap between conversation and the project board</h2>
+                <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
+                  <p>A person says they will investigate an issue, another teammate offers to follow up, and someone mentions a blocker. Those statements are not necessarily tasks. Turning them into work requires context: who owns the action, whether a date was actually agreed, which project it belongs to, and whether the speaker intended a commitment or was only discussing an option.</p>
+                  <p>The product opportunity is to preserve the source and reduce transcription effort, not to claim that all project tools require manual entry or that automation can infer intent perfectly. SprintUp is scoped as a product definition at a particular stage; a prototype or PRD does not validate the workflow or business.</p>
+                </div>
+              </section>
+              <section id="scope" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">02 / First-release scope</p>
+                <h2 className="mb-5 font-serif text-3xl">A narrow loop with a human decision point</h2>
+                <ol className="flex flex-col gap-4">
+                  <li className="border-l-2 border-primary pl-4"><h3 className="font-semibold text-foreground">Capture or import with consent</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Explain what is recorded, who can access it, and how deletion works. Support a text or transcript import when live audio is not appropriate.</p></li>
+                  <li className="border-l-2 border-primary pl-4"><h3 className="font-semibold text-foreground">Draft candidate actions</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Extract only statements with evidence of an action. Preserve a timestamp or source excerpt so the reviewer can reopen the relevant moment.</p></li>
+                  <li className="border-l-2 border-primary pl-4"><h3 className="font-semibold text-foreground">Review and correct</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Let a person edit title, description, assignee, and date. Leave ambiguous fields blank instead of inventing values.</p></li>
+                  <li className="border-l-2 border-primary pl-4"><h3 className="font-semibold text-foreground">Create only approved tasks</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Check permissions, avoid duplicates, and confirm the destination before writing into the connected project tool.</p></li>
+                </ol>
+              </section>
+              <section id="flow" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">03 / Trustworthy execution</p>
+                <h2 className="mb-5 font-serif text-3xl">Preserve provenance and safe recovery</h2>
+                <p className="mb-5 leading-relaxed text-muted-foreground">The system should distinguish extracted text from a confirmed task. Each draft retains source timestamps and a review state. On creation, use idempotency so retries do not create duplicate tickets. If permissions are revoked or an integration fails, preserve the reviewed draft and explain what did not happen.</p>
+                <div className="overflow-x-auto border border-border">
+                  <table className="w-full min-w-[620px] text-left text-sm">
+                    <caption className="sr-only">SprintUp failure modes and safe product responses</caption>
+                    <thead className="bg-muted text-foreground"><tr><th scope="col" className="p-3">Failure mode</th><th scope="col" className="p-3">Product response</th></tr></thead>
+                    <tbody className="divide-y divide-border text-muted-foreground"><tr><th scope="row" className="p-3 text-foreground">False action item</th><td className="p-3">Keep as an editable draft; reviewer can discard it</td></tr><tr><th scope="row" className="p-3 text-foreground">Wrong owner or date</th><td className="p-3">Require confirmation; do not silently assign</td></tr><tr><th scope="row" className="p-3 text-foreground">Sensitive meeting content</th><td className="p-3">Consent, access controls, retention, and deletion are explicit</td></tr><tr><th scope="row" className="p-3 text-foreground">Duplicate task or retry</th><td className="p-3">Idempotent create and a visible existing-task check</td></tr><tr><th scope="row" className="p-3 text-foreground">Integration failure</th><td className="p-3">Retain approved draft and explain retry state</td></tr></tbody>
+                  </table>
+                </div>
+              </section>
+              <section id="architecture" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">04 / Build and buy</p>
+                <h2 className="mb-5 font-serif text-3xl">Build the product boundary, buy commodity infrastructure</h2>
+                <p className="leading-relaxed text-muted-foreground">A compact architecture needs consented input, transcription, extraction with evidence links, a review surface, task integration, retry/idempotency, and deletion. The team should compare managed transcription and language services with in-house components on data handling, latency, quality, and cost. A small product does not need a fine-tuned model, multiple databases, microservices, or a dedicated GPU fleet by default; add complexity only when measured constraints justify it.</p>
+              </section>
+              <section id="measurement" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">05 / Evaluation</p>
+                <h2 className="mb-5 font-serif text-3xl">Precision, recall, and review time answer different questions</h2>
+                <p className="mb-5 leading-relaxed text-muted-foreground">Evaluate on consented, representative meeting material with a defined labeling guide. Measure action-item precision and recall separately; high recall can flood reviewers with false tasks, while high precision can miss important commitments. Report reviewer correction time, successful approved tasks, duplicate rate, wrong-owner/date correction, and integration success.</p>
+                <p className="leading-relaxed text-muted-foreground">The PRD reports productivity, velocity, capture, and survey percentages without visible provenance. They remain targets or author-reported claims—not measured outcomes in this portfolio. The next product decision should be based on task quality and reviewer burden before raw extracted text volume.</p>
+              </section>
+              <section id="risks" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">06 / Decision</p>
+                <h2 className="mb-5 font-serif text-3xl">The product is useful only when people can trust the draft</h2>
+                <p className="leading-relaxed text-muted-foreground">The first release should stop at approved task creation. Autonomous task management, priority changes, and predictive sprint modeling depend on stronger evidence and trust than a meeting transcript alone can provide. What would change this scope is a measured workflow showing that reviewable drafts save effort while maintaining acceptable precision, recall, correction time, and integration reliability.</p>
+                <Link href="/case-studies/sprintup-postmortem" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-primary underline underline-offset-4">Read the later SprintUp postmortem <ArrowUpRight aria-hidden="true" size={15} /></Link>
+              </section>
             </div>
           </div>
-
-          {/* Objectives */}
-          <div>
-            <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-4">Primary Objectives</h2>
-            <ul className="space-y-3">
-              <li className="flex gap-3">
-                <span className="text-primary font-bold">1.</span>
-                <span className="text-muted-foreground">Reduce administrative overhead by <strong>70%</strong>, reclaiming 2+ hours per sprint per developer</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-primary font-bold">2.</span>
-                <span className="text-muted-foreground">Improve sprint velocity by <strong>20%</strong> through maximized actual development time</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-primary font-bold">3.</span>
-                <span className="text-muted-foreground">Achieve <strong>95%+ action item capture rate</strong> from verbal discussions</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-primary font-bold">4.</span>
-                <span className="text-muted-foreground">Eliminate post-meeting documentation through automated summaries and decision logs</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-primary font-bold">5.</span>
-                <span className="text-muted-foreground">Improve developer satisfaction scores (ASAT) by <strong>30%</strong> within 6 months</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Three Pillars */}
-          <div>
-            <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-6">Solution: Three Product Pillars</h2>
-            <div className="space-y-6">
-              <div className="bg-indigo-50 p-8 rounded-lg">
-                <h3 className="text-xl font-serif italic text-foreground mb-3">Pillar 1: Voice-to-Ticket Automation</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  The core engine. Real-time NLP identifies actionable intents and auto-generates draft tickets directly on the SprintUp board. Engineering managers approve all tickets in one click.
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• Multi-speaker intent recognition trained on developer vocabulary</li>
-                  <li>• Auto-populated ticket fields: title, description, assignee, priority</li>
-                  <li>• Real-time blocker detection with Slack alerts</li>
-                  <li>• One-click batch approval for entire meeting's tickets</li>
-                </ul>
-              </div>
-
-              <div className="bg-blue-50 p-8 rounded-lg">
-                <h3 className="text-xl font-serif italic text-foreground mb-3">Pillar 2: Meeting Intelligence Dashboard</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  A native project board that understands conversations. Every ticket and decision is hyperlinked to its source timestamp in searchable transcripts.
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• Live-synced Kanban and Scrum board views</li>
-                  <li>• Full searchable transcript linked to ticket creation points</li>
-                  <li>• AI-generated meeting summary distributed within 3 minutes</li>
-                  <li>• Developer Focus Mode: strips board to priority tasks only</li>
-                </ul>
-              </div>
-
-              <div className="bg-cyan-50 p-8 rounded-lg">
-                <h3 className="text-xl font-serif italic text-foreground mb-3">Pillar 3: Predictive Velocity Modeling</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Proactive sprint health insights using clean, real-time data from voice automation. Predicts sprint completion probability and flags risks early.
-                </p>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• Time-to-completion scoring per ticket and sprint</li>
-                  <li>• Sentiment analysis on complex discussions as early warning</li>
-                  <li>• Automatic capacity recalculation with blocker adjustments</li>
-                  <li>• Sprint health dashboard for managers and CTOs</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* Technical Architecture */}
-          <div>
-            <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-4">Technical Architecture</h2>
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-3">Frontend Stack</h3>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• <strong>Next.js 14</strong> with App Router for optimal performance and nested layouts</li>
-                  <li>• <strong>Zustand</strong> for local UI state; <strong>React Query</strong> for server state and live data</li>
-                  <li>• <strong>WebSockets (Socket.io)</strong> for real-time board updates during meetings</li>
-                  <li>• <strong>Shadcn/UI + Tailwind</strong> for component foundation</li>
-                  <li>• <strong>dnd-kit</strong> for performant Kanban drag-and-drop</li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-3">Microservices Architecture</h3>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li><strong>Auth Service:</strong> JWT tokens, SAML/OAuth 2.0 for enterprise SSO</li>
-                  <li><strong>Board Service:</strong> CRUD operations, WebSocket sync for live updates</li>
-                  <li><strong>Transcription Service:</strong> OpenAI Whisper v3 (self-hosted GPU), domain-tuned for developer vocabulary</li>
-                  <li><strong>NLP Intent Engine:</strong> Fine-tuned DeBERTa-v3 for task/blocker/decision classification</li>
-                  <li><strong>Meeting Intelligence:</strong> Claude API for summary generation and decision extraction</li>
-                  <li><strong>Prediction Service:</strong> XGBoost/LightGBM for explainable velocity forecasting</li>
-                  <li><strong>Integration Service:</strong> Bi-directional sync with Jira, Linear, GitHub</li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-3">Data Infrastructure</h3>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• <strong>PostgreSQL:</strong> Primary relational data with read replicas</li>
-                  <li>• <strong>MongoDB:</strong> Unstructured transcripts, summaries, decision logs</li>
-                  <li>• <strong>Redis:</strong> JWT cache, session state, pub/sub for real-time events</li>
-                  <li>• <strong>ClickHouse:</strong> Analytics and telemetry data warehouse</li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold text-foreground mb-3">AI/ML Infrastructure</h3>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• <strong>AWS EC2 P4d (NVIDIA A100)</strong> for GPU compute, auto-scaling via EKS</li>
-                  <li>• <strong>NVIDIA Triton Inference Server</strong> for low-latency model serving with dynamic batching</li>
-                  <li>• <strong>Anthropic Claude API</strong> for post-meeting intelligence generation</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* User Personas */}
-          <div>
-            <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-6">Primary User Personas</h2>
-            <div className="space-y-6">
-              <div className="border-l-4 border-primary pl-6">
-                <h3 className="text-lg font-semibold text-foreground mb-2">Engineering Manager (Primary)</h3>
-                <p className="text-sm text-muted-foreground mb-3">Leading 5–15 person scrum team, accountable for velocity metrics and sprint outcomes.</p>
-                <p className="text-xs text-primary font-medium">Trigger: "My team is spending more time on tickets than on code."</p>
-              </div>
-
-              <div className="border-l-4 border-primary pl-6">
-                <h3 className="text-lg font-semibold text-foreground mb-2">Senior Engineer / Tech Lead (Secondary)</h3>
-                <p className="text-sm text-muted-foreground mb-3">High-impact IC context-switching between deep coding and team coordination.</p>
-                <p className="text-xs text-primary font-medium">Trigger: "I said I'd do something in standup and it never got tracked."</p>
-              </div>
-
-              <div className="border-l-4 border-primary pl-6">
-                <h3 className="text-lg font-semibold text-foreground mb-2">CTO / VP Engineering (Economic Buyer)</h3>
-                <p className="text-sm text-muted-foreground mb-3">Responsible for engineering output, team health, and technology ROI.</p>
-                <p className="text-xs text-primary font-medium">Trigger: "I need to show the board we're shipping faster without adding headcount."</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Market Opportunity */}
-          <div>
-            <h2 className="text-2xl md:text-3xl font-serif italic text-foreground mb-4">Market Opportunity</h2>
-            <div className="bg-indigo-50 p-8 rounded-lg">
-              <p className="text-muted-foreground mb-4">
-                <strong>Developer Productivity Crisis:</strong> 30–40% of a developer's week is consumed by meetings, administrative tasks, and context-switching. 57% of developers report burnout symptoms with administrative overhead as a top-3 contributing factor.
-              </p>
-              <p className="text-muted-foreground mb-4">
-                <strong>Market Gap:</strong> The global project management software market is multi-billion dollars but dominated by tools that excel at displaying work without reducing the effort of managing it. No major player has built voice intelligence natively into the project tracking workflow.
-              </p>
-              <p className="text-muted-foreground">
-                <strong>Demand Signal:</strong> Rapid adoption of tools like Otter.ai, Fireflies, and Notion AI demonstrates clear appetite for AI-assisted meeting intelligence, but none close the loop from transcript to tracked action items.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-12 md:py-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-xl md:text-3xl font-serif italic text-foreground mb-6">
-            Interested in discussing this PRD?
-          </h2>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4">
-            <Link
-              href="/#contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 bg-primary text-primary-foreground font-semibold text-sm md:text-base hover:bg-primary/90 transition-colors rounded-md"
-            >
-              Get In Touch
-            </Link>
-            <Link
-              href="/case-studies"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 bg-transparent text-foreground font-semibold text-sm md:text-base border border-border rounded-md hover:border-primary hover:text-primary transition-colors"
-            >
-              Explore Other Case Studies
-            </Link>
-          </div>
-        </div>
-      </section>
-
+        </article>
+      </main>
       <Footer />
-    </main>
+    </div>
   )
 }

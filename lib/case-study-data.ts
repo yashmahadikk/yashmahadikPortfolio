@@ -375,7 +375,7 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     categories: ["fintech", "home-loans", "product-strategy"],
     coverImage: "/illustrations/principalfirst-cover.svg",
     coverImageAlt: "PrincipalFirst repayment crossover chart comparing conventional and principal-first home loan interest allocation",
-    coverImageFit: "contain",
+    coverImageFit: "cover",
     featured: true,
     featuredRank: 4,
   },

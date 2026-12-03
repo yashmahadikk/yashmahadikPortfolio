@@ -157,6 +157,12 @@ const identities: Record<
     visual: "market-entry",
   },
 
+  "principalfirst-home-loan": {
+    name: "PrincipalFirst",
+    color: "#137E74",
+    visual: "finance",
+  },
+
   "wispr-flow-gtm": {
     name: "Wispr Flow",
     color: "#202D27",

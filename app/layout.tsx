@@ -10,6 +10,7 @@ import './globals.css'
 const figtree = Figtree({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://yashmahadik.vercel.app'),
   title: 'Yash Mahadik | Product Manager & Builder',
   description: 'Product portfolio featuring product management experience, selected work, case studies, and perspectives on building thoughtful products.',
   generator: 'Yash',

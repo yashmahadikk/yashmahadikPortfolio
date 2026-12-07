@@ -16,7 +16,6 @@ import {
   List,
   Presentation,
   BookOpen,
-  ChevronDown,
 } from "lucide-react"
 
 import { Navigation } from "@/components/navigation"
@@ -2399,9 +2398,13 @@ function FeaturedResearch({
 }: {
   studies: CaseStudyEntry[]
 }) {
-  const selected = studies.filter(
-    (study) => study.featured
-  )
+  const selected = studies
+    .filter((study) => study.featured)
+    .sort(
+      (a, b) =>
+        (a.featuredRank ?? Number.MAX_SAFE_INTEGER) -
+        (b.featuredRank ?? Number.MAX_SAFE_INTEGER)
+    )
 
   const featured = selected.length
     ? selected
@@ -2445,7 +2448,7 @@ function FeaturedResearch({
           <StudyCard
             key={study.link}
             study={study}
-            priority={study.id === "instamart-pickup"}
+            priority={study.id === "openai-chatgpt-product-case-study"}
           />
         ))}
 
@@ -2541,7 +2544,6 @@ function ResearchArchive({
   const [query, setQuery] = useState("")
   const [active, setActive] = useState("all")
   const [view, setView] = useState<"grid" | "list">("grid")
-  const [limit, setLimit] = useState(12)
 
   const availableCategories = useMemo(() => {
     const known = categories.map((category) => ({
@@ -2617,12 +2619,11 @@ function ResearchArchive({
     })
   }, [studies, active, query])
 
-  const visible = filtered.slice(0, limit)
+  const visible = filtered
 
   function clearFilters() {
     setQuery("")
     setActive("all")
-    setLimit(12)
   }
 
   return (
@@ -2665,8 +2666,7 @@ function ResearchArchive({
             value={query}
             onChange={(event) => {
               setQuery(event.target.value)
-              setLimit(12)
-            }}
+                    }}
             placeholder="Search companies, topics, problems..."
             aria-label="Search case studies"
             className="min-h-12 w-full rounded-md border border-border bg-background py-3 pl-10 pr-11 text-base outline-none focus:border-primary md:text-sm"
@@ -2678,8 +2678,7 @@ function ResearchArchive({
               aria-label="Clear search"
               onClick={() => {
                 setQuery("")
-                setLimit(12)
-              }}
+                        }}
               className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted-foreground"
             >
               <X size={15} />
@@ -2741,8 +2740,7 @@ function ResearchArchive({
             aria-pressed={active === category.id}
             onClick={() => {
               setActive(category.id)
-              setLimit(12)
-            }}
+                    }}
             className={`inline-flex min-h-12 shrink-0 items-center gap-2 whitespace-nowrap border-b-2 text-xs transition-colors md:text-sm ${
               active === category.id
                 ? "border-foreground font-medium text-foreground"
@@ -2816,48 +2814,6 @@ function ResearchArchive({
 
           )}
 
-          {/* Load more */}
-
-          <div className="mt-10 flex flex-col items-center gap-4">
-
-            <p className="text-xs text-muted-foreground">
-              Showing {visible.length} of {filtered.length} studies
-            </p>
-
-            <div
-              role="progressbar"
-              aria-label="Case studies displayed"
-              aria-valuemin={0}
-              aria-valuemax={filtered.length}
-              aria-valuenow={visible.length}
-              className="h-1 w-36 overflow-hidden rounded-full bg-muted"
-            >
-
-              <div
-                className="h-full rounded-full bg-primary/60"
-                style={{
-                  width: `${
-                    (visible.length / filtered.length) * 100
-                  }%`,
-                }}
-              />
-
-            </div>
-
-            {limit < filtered.length && (
-              <button
-                type="button"
-                onClick={() =>
-                  setLimit((value) => value + 12)
-                }
-                className="inline-flex min-h-12 items-center gap-2 rounded-md border border-border px-6 text-sm hover:bg-muted"
-              >
-                Load more studies
-                <ChevronDown size={14} />
-              </button>
-            )}
-
-          </div>
 
         </>
       ) : (

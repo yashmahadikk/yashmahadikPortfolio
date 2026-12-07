@@ -129,6 +129,11 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Research synthesis and illustrative unit-economics model",
     evidenceNote: "Model outputs use stated assumptions; they are not observed Swiggy results.",
     categories: ["strategy", "analytics", "quick-commerce"],
+    featured: true,
+    featuredRank: 3,
+    coverImage: "/case-studies/instamart-pickup-cover.png",
+    coverImageAlt: "An Indian neighborhood grocer hands a prepared order to a customer while a delivery rider waits nearby",
+    coverImageFit: "cover",
   },
   {
     id: "the-hindu",
@@ -143,6 +148,8 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Product analysis and experiment proposal",
     evidenceNote: "Traffic and conversion assumptions are not verified audience measurements; proposed tests are unrun.",
     categories: ["media", "subscriptions", "experimentation"],
+    featured: true,
+    featuredRank: 7,
   },
   {
     id: "swiggy",
@@ -171,6 +178,11 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Independent technical/product analysis",
     evidenceNote: "No Netflix system implementation, proprietary data, or model benchmark is claimed.",
     categories: ["recommendations", "machine-learning", "evaluation"],
+    featured: true,
+    featuredRank: 8,
+    coverImage: "/case-studies/netflix-recommendation-cover.png",
+    coverImageAlt: "A viewer considers a varied set of film recommendations on a screen",
+    coverImageFit: "cover",
   },
   {
     id: "harley-davidson",
@@ -367,7 +379,7 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     coverImageAlt: "Editorial illustration of a creator comparing two video edits on a timeline while a viewer follows a timestamped link",
     coverImageFit: "cover",
     featured: true,
-    featuredRank: 3,
+    featuredRank: 2,
   },
   {
     id: "lane-basket-quick-commerce",
@@ -385,8 +397,6 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     coverImage: "/case-studies/lane-basket-quick-commerce-cover.png",
     coverImageAlt: "Illustrated grocery handoff from a neighborhood shop to a customer through a delivery rider",
     coverImageFit: "cover",
-    featured: true,
-    featuredRank: 2,
   },
   {
     id: "lane-basket-local-business-plan",
@@ -404,6 +414,8 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     coverImage: "/case-studies/lane-basket-local-plan-cover.png",
     coverImageAlt: "Illustration of a neighborhood grocer with a delivery bag and handwritten business ledger",
     coverImageFit: "cover",
+    featured: true,
+    featuredRank: 6,
   },
   {
     id: "openai-chatgpt-product-case-study",
@@ -437,6 +449,11 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Financial modelling and product strategy case study",
     evidenceNote: "Illustrative financial modelling and secondary research; no banking partnership, launch, regulatory approval, customer research, or realised financial outcomes are claimed.",
     categories: ["fintech", "home-loans", "product-strategy"],
+    featured: true,
+    featuredRank: 4,
+    coverImage: "/case-studies/principalfirst-home-loan-cover.png",
+    coverImageAlt: "A first-time home-buying couple review a floor plan and principal-first loan model",
+    coverImageFit: "cover",
   },
   {
     id: "wispr-flow-gtm",
@@ -451,6 +468,8 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Independent product and go-to-market analysis",
     evidenceNote: "Public product and campaign evidence with strategic interpretation; no internal attribution, revenue, retention, or campaign-spend data is claimed.",
     categories: ["voice", "go-to-market", "product-strategy"],
+    featured: true,
+    featuredRank: 5,
   },
 ]
 

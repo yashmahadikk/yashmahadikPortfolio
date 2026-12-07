@@ -87,7 +87,7 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Product development; reported beta and production stages",
     evidenceNote: "Research and execution figures are attributed to the project deck; raw records are not included here.",
     featured: true,
-    featuredRank: 2,
+    featuredRank: 4,
     pptLink: "https://canva.link/5pkm57zpt9t04qt",
   },
   {
@@ -132,7 +132,7 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     evidenceNote: "Model outputs use stated assumptions; they are not observed Swiggy results.",
     categories: ["strategy", "analytics", "quick-commerce"],
     featured: true,
-    featuredRank: 1,
+    featuredRank: 3,
   },
   {
     id: "the-hindu",
@@ -148,7 +148,7 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     evidenceNote: "Traffic and conversion assumptions are not verified audience measurements; proposed tests are unrun.",
     categories: ["media", "subscriptions", "experimentation"],
     featured: true,
-    featuredRank: 4,
+    featuredRank: 7,
   },
   {
     id: "swiggy",
@@ -164,7 +164,7 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     evidenceNote: "Research percentages lack full sample and method details; no causal GOV lift is claimed.",
     categories: ["marketplace", "reviews", "trust"],
     featured: true,
-    featuredRank: 5,
+    featuredRank: 8,
   },
   {
     id: "netflix",
@@ -375,7 +375,7 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     coverImageAlt: "Editorial illustration of a creator comparing two video edits on a timeline while a viewer follows a timestamped link",
     coverImageFit: "cover",
     featured: true,
-    featuredRank: 6,
+    featuredRank: 9,
   },
   {
     id: "lane-basket-quick-commerce",
@@ -393,6 +393,8 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     coverImage: "/case-studies/lane-basket-quick-commerce-cover.png",
     coverImageAlt: "Illustrated grocery handoff from a neighborhood shop to a customer through a delivery rider",
     coverImageFit: "cover",
+    featured: true,
+    featuredRank: 2,
   },
   {
     id: "lane-basket-local-business-plan",
@@ -427,6 +429,8 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     coverImage: "/case-studies/openai-chatgpt-cover.png",
     coverImageAlt: "Hand-drawn illustration of a person using a conversational AI product on a laptop, with a notebook beside it",
     coverImageFit: "cover",
+    featured: true,
+    featuredRank: 1,
   },
   {
     id: "principalfirst-home-loan",
@@ -442,7 +446,7 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     evidenceNote: "Illustrative financial modelling and secondary research; no banking partnership, launch, regulatory approval, customer research, or realised financial outcomes are claimed.",
     categories: ["fintech", "home-loans", "product-strategy"],
     featured: true,
-    featuredRank: 4,
+    featuredRank: 6,
   },
   {
     id: "wispr-flow-gtm",
@@ -458,7 +462,7 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     evidenceNote: "Public product and campaign evidence with strategic interpretation; no internal attribution, revenue, retention, or campaign-spend data is claimed.",
     categories: ["voice", "go-to-market", "product-strategy"],
     featured: true,
-    featuredRank: 3,
+    featuredRank: 5,
   },
 ]
 

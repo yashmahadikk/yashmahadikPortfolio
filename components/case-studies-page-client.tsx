@@ -2399,9 +2399,13 @@ function FeaturedResearch({
 }: {
   studies: CaseStudyEntry[]
 }) {
-  const selected = studies.filter(
-    (study) => study.featured
-  )
+  const selected = studies
+    .filter((study) => study.featured)
+    .sort(
+      (a, b) =>
+        (a.featuredRank ?? Number.MAX_SAFE_INTEGER) -
+        (b.featuredRank ?? Number.MAX_SAFE_INTEGER)
+    )
 
   const featured = selected.length
     ? selected
@@ -2445,7 +2449,7 @@ function FeaturedResearch({
           <StudyCard
             key={study.link}
             study={study}
-            priority={study.id === "instamart-pickup"}
+            priority={study.id === "openai-chatgpt-product-case-study"}
           />
         ))}
 

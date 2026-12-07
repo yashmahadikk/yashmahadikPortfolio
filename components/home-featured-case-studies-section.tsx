@@ -58,7 +58,7 @@ export function HomeFeaturedCaseStudiesSection() {
                 <Link
                   href={study.link}
                   onClick={trackClick}
-                  className="group flex min-h-20 items-center justify-between gap-4 border-b border-border py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+                  className="group flex flex-col border-b border-border py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
                 >
                   <HomePortfolioCover
                     id={study.id}
@@ -66,13 +66,14 @@ export function HomeFeaturedCaseStudiesSection() {
                     coverImage={study.coverImage}
                     coverImageAlt={study.coverImageAlt}
                     coverImageFit={study.coverImageFit}
-                    compact
                   />
-                  <span className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{study.categoryLabel}</span>
-                    <span className="text-base font-serif leading-snug text-foreground group-hover:text-primary">{study.title}</span>
+                  <span className="flex items-start justify-between gap-4 pt-4">
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{study.categoryLabel}</span>
+                      <span className="text-xl font-serif leading-snug text-foreground group-hover:text-primary">{study.title}</span>
+                    </span>
+                    <ArrowRight aria-hidden="true" size={18} className="mt-1 shrink-0 text-primary" />
                   </span>
-                  <ArrowRight aria-hidden="true" size={18} className="shrink-0 text-primary" />
                 </Link>
                 <Link
                   href={study.link}

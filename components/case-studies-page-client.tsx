@@ -160,13 +160,13 @@ const identities: Record<
   "principalfirst-home-loan": {
     name: "PrincipalFirst",
     color: "#137E74",
-    visual: "finance",
+    visual: "principalfirst-cover",
   },
 
   "wispr-flow-gtm": {
     name: "Wispr Flow",
     color: "#202D27",
-    visual: "voice",
+    visual: "wispr-cover",
   },
 
   "electronic-soundbook": {
@@ -178,7 +178,7 @@ const identities: Record<
   instamart: {
     name: "Instamart",
     color: "#C79A76",
-    visual: "pickup",
+    visual: "instamart-cover",
   },
 
   "how-i-work": {
@@ -1537,6 +1537,296 @@ function StudyIllustration({
           </g>
 
           <FigureLabel text="SCREEN-FREE INTERACTIVE LEARNING" />
+        </g>
+      )
+
+    /* WISPR FLOW COVER */
+
+    case "wispr-cover":
+      return (
+        <g>
+          <text
+            x="18"
+            y="21"
+            fontSize="7"
+            letterSpacing="1.2"
+            opacity=".55"
+          >
+            INPUT / OUTPUT
+          </text>
+
+          <g
+            stroke={c}
+            strokeWidth="2"
+            strokeLinecap="round"
+            opacity=".82"
+          >
+            {[18, 24, 31, 39, 47, 54, 62].map((x, i) => (
+              <path
+                key={x}
+                d={`M${x} ${82 - [8, 15, 25, 12, 20, 11, 6][i]} V${82 + [8, 15, 25, 12, 20, 11, 6][i]}`}
+              />
+            ))}
+          </g>
+
+          <path
+            d="M72 82 H92 Q101 82 108 75"
+            stroke={c}
+            strokeWidth="1.5"
+            fill="none"
+            strokeDasharray="4 4"
+          />
+
+          <rect
+            x="105"
+            y="38"
+            width="154"
+            height="101"
+            rx="6"
+            fill="currentColor"
+            fillOpacity=".035"
+            stroke="currentColor"
+            strokeOpacity=".3"
+          />
+          <path
+            d="M105 61 H259"
+            stroke="currentColor"
+            strokeOpacity=".18"
+          />
+          <circle cx="118" cy="50" r="2.5" fill="currentColor" opacity=".3" />
+          <circle cx="127" cy="50" r="2.5" fill="currentColor" opacity=".3" />
+          <circle cx="136" cy="50" r="2.5" fill="currentColor" opacity=".3" />
+          <text x="151" y="53" fontSize="8" opacity=".7">
+            Desktop
+          </text>
+          <text x="120" y="78" fontSize="8" opacity=".55">
+            Speak naturally
+          </text>
+          <Lines x={120} y={90} w={107} count={3} />
+          <rect
+            x="120"
+            y="120"
+            width="52"
+            height="7"
+            rx="3.5"
+            fill={c}
+            fillOpacity=".5"
+          />
+
+          <path
+            d="M259 82 H273 Q280 82 284 88"
+            stroke={c}
+            strokeWidth="1.5"
+            fill="none"
+            strokeDasharray="4 4"
+          />
+
+          <rect
+            x="282"
+            y="48"
+            width="49"
+            height="104"
+            rx="7"
+            fill="currentColor"
+            fillOpacity=".035"
+            stroke="currentColor"
+            strokeOpacity=".3"
+          />
+          <rect
+            x="288"
+            y="60"
+            width="37"
+            height="66"
+            rx="3"
+            fill={c}
+            fillOpacity=".12"
+          />
+          <Lines x={294} y={72} w={25} count={3} />
+          <rect
+            x="294"
+            y="111"
+            width="17"
+            height="5"
+            rx="2.5"
+            fill={c}
+            fillOpacity=".65"
+          />
+          <circle cx="306.5" cy="141" r="3" fill="currentColor" opacity=".35" />
+
+          <FigureLabel text="VOICE INPUT → STRUCTURED WRITING" />
+        </g>
+      )
+
+    /* PRINCIPALFIRST COVER */
+
+    case "principalfirst-cover":
+      return (
+        <g>
+          <text
+            x="18"
+            y="18"
+            fontSize="6.5"
+            letterSpacing="1.1"
+            opacity=".55"
+          >
+            PRINCIPALFIRST / INDEPENDENT PRODUCT RESEARCH
+          </text>
+          <text x="18" y="31" fontSize="8" opacity=".72">
+            The repayment crossover
+          </text>
+
+          <g stroke="currentColor" opacity=".12">
+            {[48, 75, 102, 129].map((y) => (
+              <path key={y} d={`M46 ${y} H342`} />
+            ))}
+            {[105, 165, 225, 285].map((x) => (
+              <path key={x} d={`M${x} 42 V142`} />
+            ))}
+          </g>
+
+          <path d="M46 42 V142 H342" stroke="currentColor" opacity=".45" />
+          <text x="23" y="51" fontSize="7" opacity=".55">100%</text>
+          <text x="26" y="104" fontSize="7" opacity=".55">50%</text>
+          <text x="30" y="143" fontSize="7" opacity=".55">0%</text>
+          <text x="46" y="154" fontSize="7" opacity=".55">Year 1</text>
+          <text x="305" y="154" fontSize="7" opacity=".55">Year 20</text>
+
+          <path
+            d="M48 53 C103 56 143 63 184 77 C231 92 280 112 340 131"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            fill="none"
+          />
+          <path
+            d="M48 132 C103 124 142 110 184 77 C228 54 281 48 340 45"
+            stroke={c}
+            strokeWidth="1.7"
+            fill="none"
+          />
+
+          <circle cx="184" cy="77" r="4" fill={c} stroke="currentColor" />
+          <path
+            d="M184 77 V42"
+            stroke={c}
+            strokeDasharray="3 3"
+            opacity=".7"
+          />
+          <rect
+            x="191"
+            y="59"
+            width="82"
+            height="22"
+            rx="3"
+            fill={c}
+            fillOpacity=".14"
+            stroke={c}
+            strokeOpacity=".55"
+          />
+          <text x="232" y="73" fontSize="7.5" textAnchor="middle">
+            Crossover point
+          </text>
+
+          <path d="M247 54 H267" stroke={c} strokeWidth="1.5" />
+          <text x="273" y="57" fontSize="7.5" fill="currentColor" opacity=".7">
+            Principal-first
+          </text>
+          <path d="M247 112 H267" stroke="currentColor" strokeWidth="1.5" />
+          <text x="273" y="115" fontSize="7.5" opacity=".7">
+            Conventional
+          </text>
+
+          <FigureLabel text="INTEREST ALLOCATION OVER LOAN TERM" />
+        </g>
+      )
+
+    /* INSTAMART PICKUP COVER */
+
+    case "instamart-cover":
+      return (
+        <g>
+          <text
+            x="18"
+            y="19"
+            fontSize="6.5"
+            letterSpacing="1.1"
+            opacity=".55"
+          >
+            INSTAMART / ORDER FULFILMENT
+          </text>
+
+          <rect
+            x="22"
+            y="52"
+            width="84"
+            height="69"
+            rx="4"
+            fill={c}
+            fillOpacity=".1"
+            stroke={c}
+            strokeOpacity=".75"
+          />
+          <path
+            d="M22 69 H106 M35 52 V121 M52 52 V121 M69 52 V121 M86 52 V121"
+            stroke={c}
+            strokeOpacity=".35"
+          />
+          <path d="M31 52 L39 38 H89 L97 52Z" fill={c} fillOpacity=".25" stroke={c} />
+          <text x="64" y="91" fontSize="8" textAnchor="middle">
+            Dark store
+          </text>
+          <text x="64" y="105" fontSize="7" textAnchor="middle" opacity=".65">
+            Order picked
+          </text>
+
+          <path
+            d="M106 86 H139 V52 H166 M139 86 V123 H166"
+            stroke={c}
+            strokeWidth="1.5"
+            fill="none"
+          />
+          <circle cx="139" cy="86" r="3.5" fill={c} />
+
+          <rect
+            x="170"
+            y="30"
+            width="166"
+            height="48"
+            rx="5"
+            fill="currentColor"
+            fillOpacity=".035"
+            stroke="currentColor"
+            strokeOpacity=".28"
+          />
+          <circle cx="186" cy="54" r="9" fill={c} fillOpacity=".2" stroke={c} />
+          <path d="M182 57 L185 50 L190 55 L194 51" stroke={c} fill="none" />
+          <text x="203" y="51" fontSize="9">
+            Delivery
+          </text>
+          <text x="203" y="64" fontSize="7" opacity=".6">
+            Rider to doorstep
+          </text>
+
+          <rect
+            x="170"
+            y="101"
+            width="166"
+            height="48"
+            rx="5"
+            fill="currentColor"
+            fillOpacity=".035"
+            stroke="currentColor"
+            strokeOpacity=".28"
+          />
+          <circle cx="186" cy="125" r="9" fill={c} fillOpacity=".2" stroke={c} />
+          <path d="M181 122 H191 V132 H181Z M183 122 V118 H189 V122" stroke={c} fill="none" />
+          <text x="203" y="122" fontSize="9">
+            Pickup
+          </text>
+          <text x="203" y="135" fontSize="7" opacity=".6">
+            Customer collects
+          </text>
+
+          <FigureLabel text="DELIVERY CONVENIENCE ↔ PICKUP ECONOMICS" />
         </g>
       )
 

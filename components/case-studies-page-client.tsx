@@ -1,13 +1,14 @@
 
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 import Link from "next/link"
 import Image from "next/image"
 
 import {
   ArrowUpRight,
+  ArrowLeft,
   ArrowRight,
   ArrowDown,
   Search,
@@ -2407,17 +2408,42 @@ function FeaturedResearch({
     )
 
   const featured = selected.length
-    ? selected
+    ? selected.slice(0, 9)
     : studies.slice(0, 3)
+  const featuredTrackRef = useRef<HTMLDivElement>(null)
+  const [canScrollPrevious, setCanScrollPrevious] = useState(false)
+  const [canScrollNext, setCanScrollNext] = useState(featured.length > 3)
+
+  useEffect(() => {
+    const track = featuredTrackRef.current
+    if (!track) return
+
+    const updateControls = () => {
+      setCanScrollPrevious(track.scrollLeft > 1)
+      setCanScrollNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 1)
+    }
+
+    updateControls()
+    window.addEventListener("resize", updateControls)
+    return () => window.removeEventListener("resize", updateControls)
+  }, [featured.length])
+
+  function slideFeatured(direction: -1 | 1) {
+    const track = featuredTrackRef.current
+    if (!track) return
+
+    track.scrollBy({
+      left: direction * track.clientWidth,
+      behavior: "smooth",
+    })
+  }
 
   return (
     <section
       id="featured"
       className="scroll-mt-24 border-t border-border py-7 lg:py-9"
     >
-
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-
         <div>
           <p className="mb-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
             01 / Selected research
@@ -2432,28 +2458,66 @@ function FeaturedResearch({
           </p>
         </div>
 
-        <a
-          href="#archive"
-          className="inline-flex min-h-11 items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground"
-        >
-          View all {studies.length} case studies
-          <ArrowRight size={13} />
-        </a>
+        <div className="flex items-center gap-2">
+          <a
+            href="#archive"
+            className="inline-flex min-h-11 items-center gap-2 px-2 text-xs font-medium text-muted-foreground hover:text-foreground"
+          >
+            View all {studies.length} case studies
+            <ArrowRight size={13} />
+          </a>
 
+          <button
+            type="button"
+            aria-label="Previous featured case studies"
+            onClick={() => slideFeatured(-1)}
+            disabled={!canScrollPrevious}
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Next featured case studies"
+            onClick={() => slideFeatured(1)}
+            disabled={!canScrollNext}
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-
-        {featured.map((study) => (
-          <StudyCard
+      <div
+        id="featured-studies"
+        ref={featuredTrackRef}
+        role="region"
+        aria-label="Featured case studies"
+        aria-roledescription="carousel"
+        tabIndex={0}
+        onScroll={(event) => {
+          const track = event.currentTarget
+          setCanScrollPrevious(track.scrollLeft > 1)
+          setCanScrollNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 1)
+        }}
+        className="grid auto-cols-[100%] grid-flow-col gap-7 overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory pb-2 sm:auto-cols-[calc((100%-1.75rem)/2)] lg:auto-cols-[calc((100%-3.5rem)/3)]"
+      >
+        {featured.map((study, index) => (
+          <div
             key={study.link}
-            study={study}
-            priority={study.id === "openai-chatgpt-product-case-study"}
-          />
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${featured.length}: ${study.title}`}
+            className="min-w-0 snap-start"
+          >
+            <StudyCard
+              study={study}
+              priority={study.id === "openai-chatgpt-product-case-study"}
+            />
+          </div>
         ))}
-
       </div>
-
     </section>
   )
 }

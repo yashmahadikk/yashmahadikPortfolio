@@ -371,6 +371,8 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Independent product decision case study",
     evidenceNote: "Public announcements and attributed creator perspectives with original analysis; no internal YouTube experiments, incident reports, interviews, or proprietary rollout metrics are claimed.",
     categories: ["youtube", "creator-tools", "experimentation"],
+    featured: true,
+    featuredRank: 6,
   },
   {
     id: "principalfirst-home-loan",

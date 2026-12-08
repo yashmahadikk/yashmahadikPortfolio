@@ -13,7 +13,10 @@ const sections = [
   ["problem", "The reader's job"],
   ["evidence", "What is known—and not known"],
   ["choice", "The product choice"],
+  ["journey", "A reader journey worth continuing"],
+  ["operating-model", "Editorial operating model"],
   ["experiment", "A test that respects editorial trust"],
+  ["measurement", "Measurement plan and decision rules"],
   ["economics", "Illustrative arithmetic, not a forecast"],
   ["decision", "Decision and what would change it"],
 ]
@@ -86,8 +89,37 @@ export default function TheHinduCaseStudy() {
                 </div>
               </section>
 
+              <section id="journey" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">04 / Reader journey</p>
+                <h2 className="mb-5 font-serif text-3xl">Design for a meaningful continuation, not an endless scroll</h2>
+                <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
+                  <p>The continuation moment begins before a module is visible. The article should make it clear when a reader has reached the end, preserve a comfortable reading rhythm, and offer a small number of options that answer different needs. A reader who wants background should see an explainer; a reader following a live story should see the latest development; a reader who has finished should be able to leave without friction.</p>
+                  <p>The recommendation itself should state its editorial rationale in plain language: for example, why this is the next development, the key background, or a contrasting perspective. That explanation gives the reader a way to assess relevance before clicking and gives editors a concrete quality standard beyond click-through rate.</p>
+                </div>
+                <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                  <div className="border border-border p-4"><p className="font-mono text-xs uppercase tracking-widest text-primary">Context</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">What has the reader just completed, and which topic or format is in view?</p></div>
+                  <div className="border border-border p-4"><p className="font-mono text-xs uppercase tracking-widest text-primary">Choice</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Can the recommendation explain its relevance, freshness, and editorial role?</p></div>
+                  <div className="border border-border p-4"><p className="font-mono text-xs uppercase tracking-widest text-primary">Outcome</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Did the reader engage with the next story in a way that suggests it was useful?</p></div>
+                </div>
+              </section>
+
+              <section id="operating-model" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">05 / Operating model</p>
+                <h2 className="mb-5 font-serif text-3xl">Recommendation quality needs editorial ownership</h2>
+                <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
+                  <p>A useful product surface needs a practical operating rhythm. Editors should be able to define eligible stories, retire recommendations when a development changes, and flag sensitive contexts where automated adjacency is not appropriate. Product and engineering should make those choices visible rather than hiding them in a ranking rule.</p>
+                  <p>The first release can use a small, deliberate inventory instead of attempting universal personalization. A short weekly review of surfaced stories, expired links, topic diversity, and reader feedback would make it possible to improve the underlying recommendation criteria before scaling the surface.</p>
+                </div>
+                <ul className="mt-5 list-disc flex flex-col gap-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                  <li>Define who can publish, approve, and retire a recommendation.</li>
+                  <li>Set freshness expectations by content type rather than applying one time limit to every article.</li>
+                  <li>Record editorial exceptions and sensitive-story exclusions so they can be audited later.</li>
+                  <li>Review a sample of recommendations alongside their stated rationale, not only their click rate.</li>
+                </ul>
+              </section>
+
               <section id="experiment" className="scroll-mt-28 border-t border-border py-9">
-                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">04 / Proposed experiment</p>
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">06 / Proposed experiment</p>
                 <h2 className="mb-5 font-serif text-3xl">Measure useful reading, not clicks alone</h2>
                 <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
                   <p>Define eligible readers and articles before random assignment. Compare the existing article-end experience with one focused recommendation treatment. Log exposure and assignment at the reader level where consent and platform rules permit, and account for repeat visits so a person does not silently cross between variants. The sample size and duration should follow a power calculation, baseline variance, business cycles, and the minimum meaningful effect—not an arbitrary two-week window.</p>
@@ -101,8 +133,28 @@ export default function TheHinduCaseStudy() {
                 </ul>
               </section>
 
+              <section id="measurement" className="scroll-mt-28 border-t border-border py-9">
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">07 / Measurement plan</p>
+                <h2 className="mb-5 font-serif text-3xl">Make the result interpretable before the first reader sees it</h2>
+                <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
+                  <p>Before launch, write a measurement brief that fixes the unit of analysis, eligibility criteria, attribution window, and the definition of qualified reading. This prevents a late shift from reader-level outcomes to more flattering session metrics. It also makes clear how consented identity, anonymous sessions, and repeat visits are handled.</p>
+                  <p>The team should precommit to a small set of decision rules. A recommendation module is worth expanding only when the confidence interval supports a practically meaningful improvement in qualified continuation or later return and guardrails stay within agreed limits. If the result is inconclusive, the next question is whether the intervention, the audience, or the measurement design needs to change—not whether to report the most favorable cut.</p>
+                </div>
+                <div className="mt-6 overflow-x-auto border border-border">
+                  <table className="w-full min-w-[620px] text-left text-sm">
+                    <caption className="sr-only">Proposed metrics for the article-end recommendation experiment</caption>
+                    <thead className="bg-muted text-foreground"><tr><th scope="col" className="p-3">Measure</th><th scope="col" className="p-3">Decision use</th><th scope="col" className="p-3">Interpretation risk</th></tr></thead>
+                    <tbody className="divide-y divide-border text-muted-foreground">
+                      <tr><th scope="row" className="p-3 text-foreground">Qualified next read</th><td className="p-3">Primary evidence of useful continuation</td><td className="p-3">Needs a transparent consumption threshold</td></tr>
+                      <tr><th scope="row" className="p-3 text-foreground">Later return</th><td className="p-3">Signals whether the surface supports a reading habit</td><td className="p-3">Can be influenced by news cycles and acquisition source</td></tr>
+                      <tr><th scope="row" className="p-3 text-foreground">Editorial and trust guardrails</th><td className="p-3">Protects the publication&apos;s long-term reader relationship</td><td className="p-3">Requires a mix of qualitative and behavioral signals</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
               <section id="economics" className="scroll-mt-28 border-t border-border py-9">
-                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">05 / Illustrative arithmetic</p>
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">08 / Illustrative arithmetic</p>
                 <h2 className="mb-5 font-serif text-3xl">Correct arithmetic does not validate its assumptions</h2>
                 <div className="flex flex-col gap-4 leading-relaxed text-muted-foreground">
                   <p>The earlier model used 4.6 million eligible readers and a movement from 0.4% to 0.9% conversion. That difference is 0.5 percentage points. Under those stated assumptions, 4.6 million × 0.5 percentage points yields 23,000 incremental subscribers. At ₹750 per subscriber per year, the simple gross subscription revenue is ₹17,250,000, or ₹1.725 crore for one modeled year.</p>
@@ -111,7 +163,7 @@ export default function TheHinduCaseStudy() {
               </section>
 
               <section id="decision" className="scroll-mt-28 border-t border-border py-9">
-                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">06 / Decision</p>
+                <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">09 / Decision</p>
                 <h2 className="mb-5 font-serif text-3xl">Proceed only when reader value and editorial fit are visible</h2>
                 <p className="leading-relaxed text-muted-foreground">The recommended next step is a scoped article-end test after confirming the audience denominator, eligibility rule, editorial ownership, and instrumentation. Expand only if readers find the next story useful and trust does not worsen. Stop or redesign if the treatment drives shallow clicks, narrows topic diversity, slows pages, or pressures editors to optimize for a metric that conflicts with reader value.</p>
                 <aside className="mt-5 border-l-2 border-primary bg-muted/60 px-4 py-3 text-sm leading-relaxed text-foreground">What would change this decision? Verified event-level data showing a meaningful reader segment with unmet continuation intent, and a recommendation workflow that can meet editorial quality standards.</aside>

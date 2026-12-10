@@ -563,6 +563,9 @@ export const caseStudyEntries: CaseStudyEntry[] = [
     projectStage: "Independent product and go-to-market analysis",
     evidenceNote: "Public product and campaign evidence with strategic interpretation; no internal attribution, revenue, retention, or campaign-spend data is claimed.",
     categories: ["voice", "go-to-market", "product-strategy"],
+    coverImage: "/case-studies/wispr-flow-gtm-cover.png",
+    coverImageAlt: "An editorial illustration of a writer using voice input to draft across desktop and mobile",
+    coverImageFit: "cover",
     featured: true,
     featuredRank: 5,
   }

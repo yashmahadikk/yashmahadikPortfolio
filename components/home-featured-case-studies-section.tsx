@@ -19,7 +19,7 @@ export function HomeFeaturedCaseStudiesSection() {
         </header>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6">
-          {featuredCaseStudies.map((study, index) => {
+          {featuredCaseStudies.slice(0, 6).map((study, index) => {
             const trackClick = () => trackPortfolioEvent("case_study_card_click", { study: study.id })
 
             if (index === 0) {

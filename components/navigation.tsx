@@ -119,7 +119,7 @@ export function Navigation() {
           {primaryMobileLinks.map((item) => {
             const active = isActive(item.href)
             return (
-              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`flex min-h-11 min-w-0 items-center justify-center px-0.5 text-center text-[11px] font-medium leading-tight transition-colors min-[375px]:text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "text-foreground underline decoration-2 underline-offset-4" : "text-muted-foreground hover:text-foreground"}`}>
+              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`flex min-h-11 min-w-0 items-center justify-center px-0.5 text-center text-[11px] leading-tight transition-colors min-[375px]:text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "font-bold italic text-foreground" : "font-medium text-muted-foreground hover:text-foreground"}`}>
                 {item.label}
               </Link>
             )

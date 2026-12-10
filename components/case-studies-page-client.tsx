@@ -169,6 +169,36 @@ const identities: Record<
     visual: "wispr-cover",
   },
 
+  "calendly-aarrr": {
+    name: "Calendly",
+    color: "#78926E",
+    visual: "growth-loop",
+  },
+
+  "claude-code-vs-codex": {
+    name: "Coding agents",
+    color: "#8B7A68",
+    visual: "agent-review",
+  },
+
+  "indiamart-buy-leads": {
+    name: "IndiaMART",
+    color: "#9A835C",
+    visual: "supplier-marketplace",
+  },
+
+  "linkedin-job-search": {
+    name: "LinkedIn",
+    color: "#7898B8",
+    visual: "job-search",
+  },
+
+  "rapido-accessible-pickup": {
+    name: "Rapido",
+    color: "#B88E46",
+    visual: "accessible-pickup",
+  },
+
   "electronic-soundbook": {
     name: "Electronic Soundbook",
     color: "#83A6A5",
@@ -2070,6 +2100,63 @@ function StudyIllustration({
         />
       )
 
+    case "growth-loop":
+      return <ProcessDiagram steps={["Guest books", "Host signs up", "First booking", "Team plan"]} color={c} />
+
+    case "agent-review":
+      return (
+        <g>
+          <Frame title="Product change review" />
+          <Node x={38} y={62} w={82} label="Product rule" color={c} />
+          <Connection d="M120 78 H151" color={c} />
+          <Node x={151} y={62} w={66} label="Agent" color={c} />
+          <Connection d="M217 78 H248" color={c} />
+          <Node x={248} y={62} w={74} label="Review" color={c} />
+          <path d="M80 128 H290" stroke={c} strokeDasharray="4 4" />
+          <text x="185" y="148" fontSize="9" textAnchor="middle">Trust depends on the ledger</text>
+          <FigureLabel text="SPECIFY → BUILD → VERIFY" />
+        </g>
+      )
+
+    case "supplier-marketplace":
+      return (
+        <g>
+          <Node x={16} y={72} w={82} label="Buyer brief" color={c} />
+          <Connection d="M98 88 H136" color={c} />
+          <circle cx="151" cy="88" r="12" fill={c} fillOpacity=".18" stroke={c} />
+          <Connection d="M163 88 H192 V52 H214 M163 88 H192 V124 H214" color={c} />
+          <Node x={214} y={36} w={118} label="Supplier wave" color={c} />
+          <Node x={214} y={108} w={118} label="Useful offer" color={c} />
+          <FigureLabel text="ACCESS WITH BUYER CONTROL" />
+        </g>
+      )
+
+    case "job-search":
+      return (
+        <g>
+          <Frame title="Job search" />
+          <rect x="44" y="58" width="272" height="26" rx="4" fill={c} fillOpacity=".12" stroke={c} />
+          <text x="59" y="75" fontSize="9">Product manager · Mumbai or remote</text>
+          {[0, 1, 2].map((item) => <g key={item}><rect x="44" y={96 + item * 19} width="272" height="13" rx="2" fill="currentColor" fillOpacity=".05" /><circle cx="58" cy={102 + item * 19} r="4" fill={c} opacity=".6" /><rect x="70" y={100 + item * 19} width={item === 2 ? 124 : 170} height="3" rx="1.5" fill="currentColor" opacity=".35" /></g>)}
+          <FigureLabel text="DISCOVER → FILTER → MONITOR" />
+        </g>
+      )
+
+    case "accessible-pickup":
+      return (
+        <g>
+          <path d="M25 136 H335" stroke="currentColor" strokeOpacity=".25" />
+          <rect x="48" y="58" width="85" height="65" rx="4" fill={c} fillOpacity=".12" stroke={c} />
+          <text x="91" y="83" textAnchor="middle" fontSize="9">Gate 2</text>
+          <text x="91" y="99" textAnchor="middle" fontSize="8" opacity=".65">Desk side</text>
+          <path d="M133 92 H184" stroke={c} strokeDasharray="4 4" />
+          <path d="M188 105 H253 L270 91 H300 L320 105 V120 H188Z" fill={c} fillOpacity=".16" stroke={c} />
+          <circle cx="218" cy="122" r="10" fill="none" stroke={c} /><circle cx="295" cy="122" r="10" fill="none" stroke={c} />
+          <text x="253" y="65" textAnchor="middle" fontSize="9">Captain confirms the point</text>
+          <FigureLabel text="NAME THE SAME MEETING POINT" />
+        </g>
+      )
+
     default:
       return (
         <ProcessDiagram
@@ -2408,7 +2495,7 @@ function FeaturedResearch({
     )
 
   const featured = selected.length
-    ? selected.slice(0, 9)
+    ? selected
     : studies.slice(0, 3)
   const featuredTrackRef = useRef<HTMLDivElement>(null)
   const [canScrollPrevious, setCanScrollPrevious] = useState(false)
